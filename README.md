@@ -31,7 +31,7 @@ The same escrow and payout engine runs any kind of distributed work:
 
 | | Feature | Status |
 |---|---|---|
-| ✅ | Task management (quests, criteria, deadlines, proof requirements) | Available |
+| ✅ | Bounty management (criteria, deadlines, proof requirements) | Available |
 | ✅ | Smart escrow in a Soroban contract | Available |
 | ✅ | Automated verification (GitHub webhooks, oracle, reviewer approval) | Available |
 | ✅ | Automatic payouts in Stellar assets | Available |
@@ -60,30 +60,61 @@ The same escrow and payout engine runs any kind of distributed work:
 
 Learn more: [Stellar Developers](https://developers.stellar.org/) | [Soroban Documentation](https://developers.stellar.org/docs/smart-contracts)
 
+## What makes BountyChain different
+
+Most bounty platforms are a payments page bolted onto a task list. BountyChain is built around what only Stellar can do cheaply and globally:
+
+| | What it means | Built on | Issue |
+|---|---|---|---|
+| 🏷️ **Bounties from a GitHub label** | Add `bounty:50-USDC` to an issue and the reward is locked in escrow | GitHub App + Soroban escrow | [#4](https://github.com/Grantyz/BountyChain/issues/4) |
+| ⚡ **Paid the moment the PR is merged** | A merged PR that closes the issue releases the reward automatically | GitHub webhooks + contract payout | [#5](https://github.com/Grantyz/BountyChain/issues/5) |
+| 🎁 **Pay contributors who have no wallet yet** | The reward waits as a claimable balance until they sign in with GitHub | Stellar claimable balances | [#6](https://github.com/Grantyz/BountyChain/issues/6) |
+| 🔗 **One verified GitHub ↔ Stellar identity** | Payouts always reach the right person | SEP-10 + GitHub OAuth | [#7](https://github.com/Grantyz/BountyChain/issues/7) |
+| 👥 **Co-authors share the reward** | `Co-authored-by:` trailers split the payout in one transaction | Soroban multi-recipient payout | [#8](https://github.com/Grantyz/BountyChain/issues/8) |
+| 💱 **Fund in one asset, get paid in another** | Sponsor funds in XLM or EURC; contributor receives USDC or a local stablecoin | Path payments | [#9](https://github.com/Grantyz/BountyChain/issues/9) |
+| 🏦 **Cash out to local currency** | Bank transfer, mobile money or MoneyGram | Anchors (SEP-24) | [#10](https://github.com/Grantyz/BountyChain/issues/10) |
+| 🔐 **No seed phrases** | Fingerprint or face ID wallet | Passkey smart wallets | [#11](https://github.com/Grantyz/BountyChain/issues/11) |
+| ⛽ **No XLM needed** | BountyChain covers reserves and fees for new contributors | Sponsored reserves + fee bumps | [#12](https://github.com/Grantyz/BountyChain/issues/12) |
+| 🪪 **Portable contributor passport** | A verifiable history of paid work that any platform or employer can read | On-chain payout records | [#13](https://github.com/Grantyz/BountyChain/issues/13) |
+| 📑 **Milestone escrow** | Freelance contracts and grants paid milestone by milestone | Soroban escrow | [#14](https://github.com/Grantyz/BountyChain/issues/14) |
+| 🌱 **Matching-fund rounds** | Community donations to open source matched from a pool (quadratic funding) | Soroban round contract | [#15](https://github.com/Grantyz/BountyChain/issues/15) |
+| 🗝️ **Multisig treasuries** | Organisation and DAO funds released only with M-of-N approval | Stellar multisig / Soroban | [#16](https://github.com/Grantyz/BountyChain/issues/16) |
+| 🔍 **Reviewers get paid too** | Part of a bounty goes to the maintainers who reviewed the PR | GitHub reviews + split payout | [#17](https://github.com/Grantyz/BountyChain/issues/17) |
+| 📊 **Public bounty explorer** | Open bounties, total paid and top contributors, all verifiable on-chain | Indexer / subgraph | [#18](https://github.com/Grantyz/BountyChain/issues/18) |
+
 ## Architecture
 
 ```
-┌─────────────────┐      ┌──────────────────┐      ┌─────────────────┐
-│  FrontEnd/my-app │      │   BackEnd        │      │  contracts/      │
-│  Next.js         │◄────►│   NestJS         │◄────►│  bounty-chain      │
-│  (App Router)    │      │  (REST + TypeORM)│      │  Soroban (Rust)  │
-│ • Dashboard      │      │ • Auth & RBAC    │      │ • Quest registry │
-│ • Quest browser  │      │ • Quest/Payout   │      │ • Escrow/Payout  │
-│ • Submissions    │      │ • Webhooks/Jobs  │      │ • Reputation     │
-│ • Wallet connect │      │ • Postgres+Redis │      │ • Dispute/Oracle │
-└─────────────────┘      └──────────────────┘      └─────────────────┘
+┌──────────────────┐      ┌──────────────────────┐      ┌──────────────────────┐
+│  FrontEnd/my-app │      │   BackEnd            │      │  contracts/          │
+│  Next.js         │◄────►│   NestJS             │◄────►│  bounty-chain        │
+│  (App Router)    │      │  (REST + TypeORM)    │      │  Soroban (Rust)      │
+│ • Bounty board   │      │ • Auth & RBAC        │      │ • Bounty registry    │
+│ • Submissions    │      │ • Bounties & payouts │      │ • Escrow & payout    │
+│ • Payout history │      │ • GitHub webhooks    │      │ • Reputation         │
+│ • Wallet connect │      │ • Postgres + Redis   │      │ • Disputes & oracle  │
+└──────────────────┘      └──────────────────────┘      └──────────────────────┘
+          ▲                          ▲                             │
+          │                          │ webhooks                    ▼
+          │                  ┌───────┴───────┐            ┌──────────────────┐
+          └──────────────────┤    GitHub     │            │  Stellar network │
+                             │ issues & PRs  │            │  USDC · XLM      │
+                             └───────────────┘            └──────────────────┘
 ```
 
-- **FrontEnd/my-app** — Next.js (App Router) web client; wallet connect, quest browsing, submissions, dashboards. Tested with Vitest + Playwright (a11y).
-- **BackEnd** — NestJS API using **TypeORM** (PostgreSQL) and **Redis/BullMQ** for background jobs; auth, quests, submissions, payouts, webhooks, notifications, moderation, analytics, etc. Tested with Jest.
-- **contracts/bounty-chain** — the Soroban (Rust) smart contract: quest registry, escrow, payout, reputation, disputes, oracle. Tested with `cargo test`.
+- **FrontEnd/my-app**: Next.js (App Router) web client with the bounty board, submissions, payout history, reputation and wallet connect. Tested with Vitest and Playwright (a11y).
+- **BackEnd**: NestJS API using **TypeORM** (PostgreSQL) and **Redis/BullMQ** for background jobs: auth, bounties, submissions, payouts, GitHub webhooks, notifications, moderation and analytics. Tested with Jest.
+- **contracts/bounty-chain**: the Soroban (Rust) smart contract: bounty registry, escrow, payout, reputation, disputes and oracle. Tested with `cargo test`.
+
+> In the code, a bounty is still called a **quest** (for example the `quests` module and `register_quest` in the contract). The terms mean the same thing.
 
 ### High-Level Flow
 
-1. An admin creates a quest (the API persists off-chain metadata; the contract registers the reward logic and escrow).
-2. A contributor submits proof; the API verifies it (webhooks / API checks) and invokes the contract.
-3. The contract validates, transitions state, and releases the payout in Stellar assets.
-4. The UI reflects on-chain state + off-chain metadata; the contributor's reputation/XP updates.
+1. **Fund:** a maintainer or client creates a bounty and locks the reward (USDC, XLM or any Stellar asset) in the Soroban escrow. The API stores the description, criteria and linked GitHub issue.
+2. **Work:** a contributor completes the task, such as opening a pull request that closes the issue.
+3. **Verify:** the API checks the proof (GitHub webhook for a merged PR, CI coverage, an oracle, or reviewer approval) and calls the contract.
+4. **Pay:** the contract releases the reward from escrow to the contributor's Stellar address in about five seconds, for a fraction of a cent.
+5. **Build reputation:** the payout is recorded on-chain and the contributor's reputation, XP and badges update.
 
 ## Repository Structure
 
@@ -186,7 +217,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
 ## Smart Contract
 
-The Soroban contract lives in `contracts/bounty-chain/`. Its authoritative public interface is `contracts/bounty-chain/src/lib.rs` (quest registration, submission, approval, claim/payout, reputation, disputes, oracle) — see `contracts/bounty-chain/docs/` for details.
+The Soroban contract lives in `contracts/bounty-chain/`. Its authoritative public interface is `contracts/bounty-chain/src/lib.rs` (bounty registration, submission, approval, claim/payout, reputation, disputes, oracle) — see `contracts/bounty-chain/docs/` for details.
 
 ```bash
 cd contracts/bounty-chain
