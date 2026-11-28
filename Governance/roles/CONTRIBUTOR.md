@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document describes what it means to be a contributor to StellarEarn: what
+This document describes what it means to be a contributor to BountyChain: what
 is expected of you, what you may do, and how the role grows into the other roles
 in [../ROLES.md](../ROLES.md). It complements
 [`CONTRIBUTING.md`](../../CONTRIBUTING.md), which covers the mechanics of

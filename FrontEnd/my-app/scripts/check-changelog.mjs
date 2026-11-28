@@ -30,8 +30,8 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const repoRoot = resolve(__dirname, '..', '..', '..'); // /…/stellar_Earn
-const feRoot = resolve(__dirname, '..'); // /…/stellar_Earn/FrontEnd/my-app
+const repoRoot = resolve(__dirname, '..', '..', '..'); // /…/BountyChain
+const feRoot = resolve(__dirname, '..'); // /…/BountyChain/FrontEnd/my-app
 
 // ---------------------------------------------------------------------------
 // CLI args

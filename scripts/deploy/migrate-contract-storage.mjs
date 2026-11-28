@@ -213,7 +213,7 @@ export async function runCli(argv = process.argv.slice(2)) {
   const parsed = JSON.parse(raw);
   const plan = migrateStateSnapshot(parsed, options.targetVersion);
 
-  process.stdout.write("EarnQuest Storage Migration Plan\n");
+  process.stdout.write("BountyChain Storage Migration Plan\n");
   process.stdout.write(`Input: ${inputPath}\n`);
   process.stdout.write(`Source schema version: ${plan.sourceVersion}\n`);
   process.stdout.write(`Target schema version: ${plan.targetVersion}\n`);

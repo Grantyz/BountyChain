@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADRs)
 
-This directory contains Architecture Decision Records (ADRs) for StellarEarn. ADRs capture significant architectural decisions, the context, and the consequences of those decisions.
+This directory contains Architecture Decision Records (ADRs) for BountyChain. ADRs capture significant architectural decisions, the context, and the consequences of those decisions.
 
 ## ADR Numbering Scheme
 

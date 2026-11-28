@@ -1,10 +1,66 @@
-# StellarEarn Frontend
+# BountyChain Frontend
 
-> Next.js web application for the StellarEarn quest-based earning platform
+> **Proof-of-work rewards and trustless escrow for distributed work, on Stellar.**
 
-## Overview
+The Next.js app where project owners fund and manage bounties, contributors find work, submit proof and get paid, and everyone can see reputation and payout history. See the [main README](../README.md) for the full picture.
 
-The StellarEarn frontend is a modern web application built with Next.js (App Router) that provides an intuitive interface for users to browse quests, submit proof of completion, track their reputation, and manage their Stellar wallet connections.
+## The problem
+
+Millions of freelancers, open-source contributors and distributed teams struggle with **late payments**, **payment disputes** and **proving their contribution history** across platforms. Cross-border payouts are slow and expensive, and work done for one community rarely counts anywhere else.
+
+## The solution
+
+BountyChain uses **Stellar** and **Soroban smart contracts** to hold rewards in escrow, verify the work, and **release payment automatically** when the work is done. Every completed task builds a **portable, on-chain reputation** that contributors carry from project to project.
+
+It starts with the clearest case, **open-source contributions verified from GitHub**:
+
+| Contribution | How it is verified | What happens |
+|---|---|---|
+| Pull request merged | GitHub webhook | Reward released from escrow to the contributor |
+| Issue resolved | Linked PR closes the issue | Reward released |
+| Documentation updated | Merged change under `docs/` | Reward released |
+| Test coverage increased | CI coverage report crosses the target | Reward released |
+
+The same escrow and payout engine runs any kind of distributed work:
+
+- **Open-source rewards** for contributors and maintainers
+- **Team bounties** for internal tasks
+- **Freelance contracts** with **milestone payments**
+- **Community quests** for growth and engagement
+- **Grants** and **DAO incentives**
+
+## Features
+
+| | Feature | Status |
+|---|---|---|
+| ✅ | Task management (quests, criteria, deadlines, proof requirements) | Available |
+| ✅ | Smart escrow in a Soroban contract | Available |
+| ✅ | Automated verification (GitHub webhooks, oracle, reviewer approval) | Available |
+| ✅ | Automatic payouts in Stellar assets | Available |
+| ✅ | Reputation scoring (XP, levels, badges) | Available |
+| ✅ | Dispute handling | Available |
+| ✅ | Analytics and leaderboards | Available |
+| ✅ | USDC settlement | Available (any Stellar asset can be the reward token) |
+| 🔜 | Milestone payouts for freelance contracts | Planned |
+| 🔜 | Cross-border payouts in the contributor's currency (path payments, anchor cash-out) | Planned |
+| 🔜 | DAO governance support (multisig and DAO-funded bounties) | Planned |
+
+## Benefits
+
+- **Low transaction costs:** a payout costs a fraction of a cent, so even small bounties make sense
+- **Global payouts:** contributors anywhere get paid in USDC or XLM within seconds, and can cash out through Stellar anchors
+- **Transparent work history:** every task, approval and payment is recorded on-chain
+- **Fewer disputes:** funds are locked up front and released by clear rules, with an on-chain dispute process when needed
+- **Fast settlement:** Stellar finalises payments in about five seconds
+
+## Why Stellar?
+
+- **Payments first:** Stellar was built for fast, low-cost transfers and remittances, which is exactly what frequent micro-payouts need.
+- **USDC and asset issuance:** rewards can be paid in USDC, XLM or a project's own token, with trustlines built in.
+- **On/off-ramps:** anchors (SEP-24/SEP-31) let contributors turn rewards into local currency.
+- **Soroban smart contracts:** Rust-based contracts handle escrow, verification and conditional payouts safely and predictably.
+
+Learn more: [Stellar Developers](https://developers.stellar.org/) | [Soroban Documentation](https://developers.stellar.org/docs/smart-contracts)
 
 ## Tech Stack
 
@@ -95,7 +151,7 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:3001
 # Optional: Analytics, monitoring
 NEXT_PUBLIC_ANALYTICS_ID=
 ```
-FIGMA[link](https://www.figma.com/design/wKinSiQpRv6TDfD3u5lCL7/OneQuestEarn-stellar_Earn?node-id=0-1&p=f&t=7ralfeRlDUA6Mrtz-0)
+FIGMA[link](https://www.figma.com/design/wKinSiQpRv6TDfD3u5lCL7/BountyChain?node-id=0-1&p=f&t=7ralfeRlDUA6Mrtz-0)
 ### Development
 
 ```bash
@@ -319,7 +375,7 @@ pnpm build
 - Verify `NEXT_PUBLIC_CONTRACT_ID` is correct
 - Ensure contract is deployed to the specified network
 - Check Soroban RPC URL connectivity
-FIGMA[link](https://www.figma.com/design/wKinSiQpRv6TDfD3u5lCL7/OneQuestEarn-stellar_Earn?node-id=0-1&p=f&t=7ralfeRlDUA6Mrtz-0)
+FIGMA[link](https://www.figma.com/design/wKinSiQpRv6TDfD3u5lCL7/BountyChain?node-id=0-1&p=f&t=7ralfeRlDUA6Mrtz-0)
 
 ## Resources
 

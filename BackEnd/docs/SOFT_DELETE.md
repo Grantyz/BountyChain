@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document outlines the implementation of soft deletes for the EarnQuestOne/stellar_Earn project. Soft deletes provide an audit trail by marking records as deleted instead of permanently removing them from the database.
+This document outlines the implementation of soft deletes for the Grantyz/BountyChain project. Soft deletes provide an audit trail by marking records as deleted instead of permanently removing them from the database.
 
 ## Implementation Details
 

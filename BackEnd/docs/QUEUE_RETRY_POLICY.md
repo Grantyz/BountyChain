@@ -1,10 +1,10 @@
 # Queue Retry & Backoff Policy
 
-> Closes GitHub Issue [#1128](https://github.com/EarnQuestOne/stellar_Earn/issues/1128)
+> Closes GitHub Issue [#1128](https://github.com/Grantyz/BountyChain/issues/1128)
 
 ## Overview
 
-Every BullMQ job type in the StellarEarn backend now has an **explicit, configurable retry and backoff policy**. Policies are defined once in a single module and automatically applied whenever a job is enqueued or scheduled, making the queue layer predictable and easy to tune.
+Every BullMQ job type in the BountyChain backend now has an **explicit, configurable retry and backoff policy**. Policies are defined once in a single module and automatically applied whenever a job is enqueued or scheduled, making the queue layer predictable and easy to tune.
 
 ---
 

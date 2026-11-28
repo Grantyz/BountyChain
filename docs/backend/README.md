@@ -1,6 +1,6 @@
 # Backend Documentation
 
-Narrative reference for the StellarEarn backend (`BackEnd/`, NestJS 11 + TypeORM/Postgres).
+Narrative reference for the BountyChain backend (`BackEnd/`, NestJS 11 + TypeORM/Postgres).
  
 This section complements — it does not replace — the **live, auto-generated OpenAPI docs**. When the API is running, the interactive Swagger UI is the source of truth for request/response **schemas**, query params, and status codes:
  

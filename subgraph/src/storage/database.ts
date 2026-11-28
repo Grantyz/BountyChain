@@ -1,5 +1,5 @@
 // =============================================================================
-// SQLite storage layer for the EarnQuest subgraph
+// SQLite storage layer for the BountyChain subgraph
 // =============================================================================
 // Stores indexed events and entity state for efficient querying via GraphQL.
 // =============================================================================

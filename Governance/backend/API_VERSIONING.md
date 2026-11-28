@@ -1,6 +1,6 @@
 # Backend API Versioning and Deprecation Policy
 
-This policy defines the versioning scheme for the StellarEarn HTTP API, what
+This policy defines the versioning scheme for the BountyChain HTTP API, what
 counts as a breaking change, and the timeline for deprecating endpoints. It
 applies to public and partner-facing endpoints, the OpenAPI document, and the
 frontend API client.

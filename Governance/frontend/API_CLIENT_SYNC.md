@@ -1,6 +1,6 @@
 # Frontend API-Client Contract-Sync Policy
 
-This policy defines how the StellarEarn frontend keeps its API client, types, and
+This policy defines how the BountyChain frontend keeps its API client, types, and
 runtime validation in sync with the backend contract. It applies to the Next.js
 application in `FrontEnd/my-app`, generated or handwritten client code, request
 and response types, and mock handlers used in tests.

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the frontend SLO implementation for the StellarEarn application, including error rate, p95 load time, and test flake rate monitoring and reporting.
+This document describes the frontend SLO implementation for the BountyChain application, including error rate, p95 load time, and test flake rate monitoring and reporting.
 
 ## SLO Definitions
 

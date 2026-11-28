@@ -37,7 +37,7 @@ fi
 
 # ── Detect staged files ───────────────────────────────────────────────────────
 STAGED_CONTRACT_FILES=$(git diff --cached --name-only --diff-filter=ACMRT | \
-  grep -E '^contracts/earn-quest/.*\.(rs|toml)$' || true)
+  grep -E '^contracts/bounty-chain/.*\.(rs|toml)$' || true)
 
 STAGED_JS_FILES=$(git diff --cached --name-only --diff-filter=ACMRT | \
   grep -E '^(FrontEnd/my-app|BackEnd|scripts|tests)/.*\.(js|jsx|ts|tsx|mjs|cjs|json|css|scss|md|yml|yaml)$' || true)
@@ -51,7 +51,7 @@ if [[ -n "$STAGED_CONTRACT_FILES" && "${SKIP_CONTRACT_HOOKS:-0}" != "1" ]]; then
   info "Staged contract file(s) detected:"
   echo "$STAGED_CONTRACT_FILES" | sed 's/^/  /'
 
-  CONTRACT_DIR="$REPO_ROOT/contracts/earn-quest"
+  CONTRACT_DIR="$REPO_ROOT/contracts/bounty-chain"
 
   if ! command -v cargo &>/dev/null; then
     fail "cargo not found. Install Rust from https://rustup.rs and re-run."
@@ -77,7 +77,7 @@ if [[ -n "$STAGED_CONTRACT_FILES" && "${SKIP_CONTRACT_HOOKS:-0}" != "1" ]]; then
   else
     fail "Formatting issues found."
     echo ""
-    echo -e "  Fix with: ${BOLD}cd contracts/earn-quest && cargo fmt --all${RESET}"
+    echo -e "  Fix with: ${BOLD}cd contracts/bounty-chain && cargo fmt --all${RESET}"
     echo ""
     FAILED=1
   fi
@@ -89,7 +89,7 @@ if [[ -n "$STAGED_CONTRACT_FILES" && "${SKIP_CONTRACT_HOOKS:-0}" != "1" ]]; then
   else
     fail "Clippy reported warnings or errors."
     echo ""
-    echo -e "  Fix with: ${BOLD}cd contracts/earn-quest && cargo clippy --all-targets --all-features -- -D warnings${RESET}"
+    echo -e "  Fix with: ${BOLD}cd contracts/bounty-chain && cargo clippy --all-targets --all-features -- -D warnings${RESET}"
     echo ""
     FAILED=1
   fi
@@ -101,7 +101,7 @@ if [[ -n "$STAGED_CONTRACT_FILES" && "${SKIP_CONTRACT_HOOKS:-0}" != "1" ]]; then
   else
     fail "One or more unit tests failed."
     echo ""
-    echo -e "  Debug with: ${BOLD}cd contracts/earn-quest && cargo test --lib -- --nocapture${RESET}"
+    echo -e "  Debug with: ${BOLD}cd contracts/bounty-chain && cargo test --lib -- --nocapture${RESET}"
     echo ""
     FAILED=1
   fi

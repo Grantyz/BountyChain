@@ -4,12 +4,12 @@ async function checkDatabaseStructure() {
   console.log('Checking database structure...');
   
   const client = new Client({
-    connectionString: 'postgresql://postgres:000000@localhost:5432/stellar_earn',
+    connectionString: 'postgresql://postgres:000000@localhost:5432/bountychain',
   });
 
   try {
     await client.connect();
-    console.log('✅ Connected to stellar_earn database');
+    console.log('✅ Connected to bountychain database');
     
     // Check if any tables exist
     try {
@@ -48,7 +48,7 @@ async function checkDatabaseStructure() {
       console.log('\nPlease check your PostgreSQL installation:');
       console.log('- Is PostgreSQL service running? (you can check in Windows Services)');
       console.log('- Are the credentials correct?');
-      console.log('- Does the stellar_earn database exist?');
+      console.log('- Does the bountychain database exist?');
     }
   } finally {
     await client.end();

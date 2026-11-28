@@ -4,7 +4,7 @@ async function testConnection() {
   // Try default postgres user with no password
   console.log('Trying with username: postgres, password: (empty)...');
   const client1 = new Client({
-    connectionString: 'postgresql://postgres:@localhost:5432/stellar_earn',
+    connectionString: 'postgresql://postgres:@localhost:5432/bountychain',
   });
 
   try {
@@ -21,7 +21,7 @@ async function testConnection() {
     // Try with postgres user and blank password
     console.log('\nTrying with username: postgres, password: (blank)...');
     const client2 = new Client({
-      connectionString: 'postgresql://postgres:@localhost:5432/stellar_earn',
+      connectionString: 'postgresql://postgres:@localhost:5432/bountychain',
     });
     
     try {

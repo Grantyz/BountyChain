@@ -1,5 +1,5 @@
 // =============================================================================
-// Event topic constants — mirrors contracts/earn-quest/src/events.rs
+// Event topic constants — mirrors contracts/bounty-chain/src/events.rs
 // =============================================================================
 
 /** Soroban symbol_short! values used as the first topic in every event. */

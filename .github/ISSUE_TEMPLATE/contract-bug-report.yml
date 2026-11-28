@@ -1,5 +1,5 @@
 name: Contract Bug Report
-description: Report a bug in the EarnQuest Soroban smart contract. Use this template to provide a detailed reproduction so maintainers can triage and fix the issue quickly.
+description: Report a bug in the BountyChain Soroban smart contract. Use this template to provide a detailed reproduction so maintainers can triage and fix the issue quickly.
 title: "[Contract Bug]: "
 labels:
   - bug
@@ -20,7 +20,7 @@ body:
       label: Affected contract
       description: Which contract does this bug affect?
       options:
-        - earn-quest (main contract)
+        - bounty-chain (main contract)
         - Cross-contract interaction
         - Not sure
     validations:

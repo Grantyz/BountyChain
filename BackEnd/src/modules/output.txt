@@ -1,4 +1,4 @@
-C:\Users\USER\OneDrive\Desktop\Open Source Projects\stellar_Earn\BackEnd\src\modules
+C:\Users\USER\OneDrive\Desktop\Open Source Projects\BountyChain\BackEnd\src\modules
 ├── analytics
 |  ├── analytics.controller.ts
 |  ├── analytics.module.ts

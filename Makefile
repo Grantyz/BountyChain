@@ -1,5 +1,5 @@
 # =============================================================================
-# StellarEarn Backend — Makefile
+# BountyChain Backend — Makefile
 # Shortcut runner for common NestJS/Prisma/Docker backend workflows
 # Usage: make <target>
 # =============================================================================
@@ -24,7 +24,7 @@ RESET := \033[0m
 .PHONY: help
 help: ## Show this help message
 	@echo ""
-	@echo "  $(CYAN)StellarEarn — Backend Task Runner$(RESET)"
+	@echo "  $(CYAN)BountyChain — Backend Task Runner$(RESET)"
 	@echo ""
 	@awk 'BEGIN {FS = ":.*##"} /^[a-zA-Z_\-]+:.*##/ \
 		{ printf "  $(GREEN)%-22s$(RESET) %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
@@ -169,28 +169,28 @@ docker-clean: ## Remove containers, networks, and volumes (⚠ data loss)
 # ── Stellar / Soroban ─────────────────────────────────────────────────────────
 .PHONY: contract-build
 contract-build: ## Build the Soroban/Rust contract
-	cd contracts/earn-quest && cargo build --release
+	cd contracts/bounty-chain && cargo build --release
 
 .PHONY: contract-test
 contract-test: ## Run Rust contract unit tests
-	cd contracts/earn-quest && cargo test
+	cd contracts/bounty-chain && cargo test
 
 .PHONY: contract-deploy-testnet
 contract-deploy-testnet: ## Deploy contract to Stellar testnet
 	@echo "$(YELLOW)Deploying to testnet…$(RESET)"
 	soroban contract deploy \
-	  --wasm contracts/earn-quest/target/wasm32-unknown-unknown/release/earn_quest.wasm \
+	  --wasm contracts/bounty-chain/target/wasm32-unknown-unknown/release/bounty_chain.wasm \
 	  --network testnet \
 	  --secret-key $$SOROBAN_SECRET_KEY \
 	  --rpc-url $$SOROBAN_RPC_URL
 
 .PHONY: contract-fmt
 contract-fmt: ## Format Rust contract source
-	cd contracts/earn-quest && cargo fmt
+	cd contracts/bounty-chain && cargo fmt
 
 .PHONY: contract-clippy
 contract-clippy: ## Run Clippy lints on contract source
-	cd contracts/earn-quest && cargo clippy -- -D warnings
+	cd contracts/bounty-chain && cargo clippy -- -D warnings
 
 # ── Compound / CI shortcuts ───────────────────────────────────────────────────
 .PHONY: setup

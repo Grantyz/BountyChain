@@ -5,12 +5,12 @@ const dashboardMetadata = {
   en: {
     title: 'Your Dashboard',
     description:
-      'Review your StellarEarn quest activity, rewards, progress, and active submissions in one place.',
+      'Review your BountyChain quest activity, rewards, progress, and active submissions in one place.',
   },
   es: {
     title: 'Tu panel',
     description:
-      'Consulta tu actividad, recompensas, progreso y misiones activas de StellarEarn en un solo lugar.',
+      'Consulta tu actividad, recompensas, progreso y misiones activas de BountyChain en un solo lugar.',
   },
 };
 

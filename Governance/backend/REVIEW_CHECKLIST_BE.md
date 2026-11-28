@@ -1,6 +1,6 @@
 # Backend Code Review Checklist
 
-This document serves as the official governance reference for reviewing backend pull requests in **Stellar Earn (`EarnQuestOne/stellar_Earn`)**. Reviewers and contributors must verify that all backend code changes adhere to these standards before merging.
+This document serves as the official governance reference for reviewing backend pull requests in **BountyChain (`Grantyz/BountyChain`)**. Reviewers and contributors must verify that all backend code changes adhere to these standards before merging.
 
 ---
 

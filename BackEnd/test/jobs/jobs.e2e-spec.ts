@@ -76,7 +76,7 @@ describe('Jobs (e2e)', () => {
           .set('Authorization', `Bearer ${accessToken}`)
           .send({
             repositoryOwner: 'nnennaokoye',
-            repositoryName: 'stellar_Earn',
+            repositoryName: 'BountyChain',
             branch: 'main',
           });
 
@@ -91,7 +91,7 @@ describe('Jobs (e2e)', () => {
           .set('Authorization', `Bearer ${accessToken}`)
           .send({
             repositoryOwner: '', // Invalid empty string
-            repositoryName: 'stellar_Earn',
+            repositoryName: 'BountyChain',
           });
 
         expect([400, 404, 403]).toContain(response.status);
@@ -107,7 +107,7 @@ describe('Jobs (e2e)', () => {
           cronExpression: '0 0 * * 0', // Weekly on Sunday at midnight
           jobPayload: {
             repositoryOwner: 'nnennaokoye',
-            repositoryName: 'stellar_Earn',
+            repositoryName: 'BountyChain',
             branch: 'main',
           },
           isActive: true,

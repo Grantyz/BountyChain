@@ -11,7 +11,7 @@ describe('EmailTemplateEngine', () => {
       get: jest.fn((key: string, defaultValue?: any) => {
         const values: Record<string, any> = {
           'email.appUrl': 'http://localhost:3000',
-          'email.from.name': 'Stellar Earn',
+          'email.from.name': 'BountyChain',
         };
         return values[key] ?? defaultValue;
       }),
@@ -35,7 +35,7 @@ describe('EmailTemplateEngine', () => {
 
       expect(result.subject).toContain('Welcome');
       expect(result.html).toContain('Alice');
-      expect(result.html).toContain('Stellar Earn');
+      expect(result.html).toContain('BountyChain');
       expect(result.text).toContain('Alice');
       expect(result.text).toContain('Welcome');
     });
@@ -158,7 +158,7 @@ describe('EmailTemplateEngine', () => {
     it('should include app name in header', () => {
       const result = engine.render(EmailTemplate.WELCOME, { username: 'Test' });
 
-      expect(result.html).toContain('Stellar Earn');
+      expect(result.html).toContain('BountyChain');
     });
 
     it('should include footer with copyright', () => {

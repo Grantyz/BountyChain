@@ -21,7 +21,7 @@ export function WelcomeModal({
     <Modal
       isOpen={isOpen}
       onClose={onSkip}
-      title="Welcome to Stellar Earn"
+      title="Welcome to BountyChain"
       size="lg"
       closeOnBackdrop={false}
       closeOnEscape={false}

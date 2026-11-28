@@ -7,7 +7,7 @@
 import type { AnalyticsEventPayload } from '@/lib/analytics/events';
 import { env } from '@/lib/config/env';
 
-const CONSENT_KEY = 'stellar_earn_analytics_consent';
+const CONSENT_KEY = 'bountychain_analytics_consent';
 const CONSENT_VERSION = '1';
 
 export type ConsentStatus = 'granted' | 'denied' | 'pending';

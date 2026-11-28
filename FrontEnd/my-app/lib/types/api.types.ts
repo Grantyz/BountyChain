@@ -1,5 +1,5 @@
 /**
- * Comprehensive API types for StellarEarn frontend ↔ backend communication.
+ * Comprehensive API types for BountyChain frontend ↔ backend communication.
  * All API responses, request shapes, error formats, and common pagination types live here.
  */
 

@@ -1,7 +1,7 @@
 # Backend Database Backup Verification Policy
 
 ## Overview
-This document defines the official database backup, integrity verification, and disaster recovery policy for **EarnQuestOne/stellar_Earn**. Ensuring reliable, tested backups is critical for protecting user financial records, transaction states, and Stellar blockchain synchronization data against data loss or corruption.
+This document defines the official database backup, integrity verification, and disaster recovery policy for **Grantyz/BountyChain**. Ensuring reliable, tested backups is critical for protecting user financial records, transaction states, and Stellar blockchain synchronization data against data loss or corruption.
 
 ---
 

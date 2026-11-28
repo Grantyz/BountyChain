@@ -1,6 +1,6 @@
 # Frontend Animation and Motion-Reduction Policy
 
-This policy defines acceptable motion in the StellarEarn frontend and the
+This policy defines acceptable motion in the BountyChain frontend and the
 requirements for respecting a user's reduced-motion preference. It applies to
 CSS transitions, animation libraries such as Framer Motion, loading indicators,
 page transitions, and any component that moves or changes content automatically.

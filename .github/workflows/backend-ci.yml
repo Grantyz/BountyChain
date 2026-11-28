@@ -121,8 +121,8 @@ jobs:
       DB_PORT: "5432"
       DB_USERNAME: postgres
       DB_PASSWORD: password
-      DB_DATABASE: stellar_earn
-      DATABASE_URL: postgresql://postgres:password@localhost:5432/stellar_earn
+      DB_DATABASE: bountychain
+      DATABASE_URL: postgresql://postgres:password@localhost:5432/bountychain
       REDIS_HOST: localhost
       REDIS_PORT: "6379"
       REDIS_URL: redis://localhost:6379
@@ -134,8 +134,8 @@ jobs:
       SOROBAN_RPC_URL: https://soroban-testnet.stellar.org
       SOROBAN_SECRET_KEY: SAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
       SENDGRID_API_KEY: SG.dummy
-      EMAIL_FROM_ADDRESS: noreply@stellarearn.com
-      EMAIL_FROM_NAME: StellarEarn
+      EMAIL_FROM_ADDRESS: noreply@bountychain.com
+      EMAIL_FROM_NAME: BountyChain
       APP_URL: http://localhost:3000
       STELLAR_MOCK_CURRENT_LEDGER: "60000000"
 

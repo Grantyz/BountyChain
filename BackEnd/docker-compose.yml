@@ -3,9 +3,9 @@ version: '3.8'
 services:
   postgres:
     image: postgres:15
-    container_name: stellar-earn-postgres
+    container_name: bountychain-postgres
     environment:
-      POSTGRES_DB: stellar_earn
+      POSTGRES_DB: bountychain
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
     ports:
@@ -13,7 +13,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U user -d stellar_earn"]
+      test: ["CMD-SHELL", "pg_isready -U user -d bountychain"]
       interval: 30s
       timeout: 10s
       retries: 5
@@ -21,7 +21,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: stellar-earn-redis
+    container_name: bountychain-redis
     ports:
       - "6379:6379"
     volumes:

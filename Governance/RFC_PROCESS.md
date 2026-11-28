@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The Request for Comments (RFC) process provides a structured, collaborative mechanism for proposing substantial technical, architectural, or governance changes to the StellarEarn project. It ensures that major decisions receive thorough peer review, design evaluation, and public community input before implementation begins.
+The Request for Comments (RFC) process provides a structured, collaborative mechanism for proposing substantial technical, architectural, or governance changes to the BountyChain project. It ensures that major decisions receive thorough peer review, design evaluation, and public community input before implementation begins.
 
 ## When an RFC is Required
 

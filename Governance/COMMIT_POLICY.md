@@ -1,11 +1,11 @@
 # Commit Message Policy
 
-This document defines the commit-message convention for the StellarEarn
+This document defines the commit-message convention for the BountyChain
 repository. It is the governance-level source of truth for how commits are
 written; the contributor-facing summary lives in
 [CONTRIBUTING.md](../CONTRIBUTING.md#commit-messages).
 
-StellarEarn follows [Conventional Commits](https://www.conventionalcommits.org/).
+BountyChain follows [Conventional Commits](https://www.conventionalcommits.org/).
 A consistent history makes the changelog, release notes, and `git log` bisects
 reliable, and it lets tooling derive version bumps from the commit stream (see
 [VERSIONING.md](VERSIONING.md) and [RELEASE_POLICY.md](RELEASE_POLICY.md)).

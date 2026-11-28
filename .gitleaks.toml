@@ -1,8 +1,8 @@
-# Gitleaks config for stellar_Earn (#1917).
+# Gitleaks config for BountyChain (#1917).
 # Extends the default rule set and allowlists known placeholders / test fixtures
 # so CI fails on new secrets without blocking documented dummy values.
 
-title = "stellar_Earn"
+title = "BountyChain"
 
 [extend]
 useDefault = true
@@ -37,7 +37,7 @@ paths = [
 [[allowlists]]
 description = "Local-only Stellar sandbox keypairs for contract tests"
 paths = [
-  '''(^|/)contracts/earn-quest/setup-local-env\.sh$''',
+  '''(^|/)contracts/bounty-chain/setup-local-env\.sh$''',
 ]
 
 # Obvious fake webhook secrets in tests (failure_secret_456, test_api_secret_67890).

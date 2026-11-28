@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the database connection pool monitoring implementation for StellarEarn. The monitoring system provides visibility into PostgreSQL connection pool usage, alerts on exhaustion scenarios, and helps diagnose database-related performance issues.
+This document describes the database connection pool monitoring implementation for BountyChain. The monitoring system provides visibility into PostgreSQL connection pool usage, alerts on exhaustion scenarios, and helps diagnose database-related performance issues.
 
 ## Available Metrics
 

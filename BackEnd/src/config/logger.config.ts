@@ -61,7 +61,7 @@ const consoleFormat = winston.format.combine(
   winston.format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss.SSS' }),
   addCorrelationId(),
   winston.format.errors({ stack: true }),
-  nestWinstonModuleUtilities.format.nestLike('StellarEarn', {
+  nestWinstonModuleUtilities.format.nestLike('BountyChain', {
     colors: true,
     prettyPrint: true,
   }),

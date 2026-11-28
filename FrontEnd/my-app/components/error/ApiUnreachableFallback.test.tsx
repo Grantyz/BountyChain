@@ -37,7 +37,7 @@ describe('ApiUnreachableFallback', () => {
   it('renders descriptive text about the situation', () => {
     render(<ApiUnreachableFallback onRetry={() => {}} />);
     expect(
-      screen.getByText(/could not reach the StellarEarn API/i)
+      screen.getByText(/could not reach the BountyChain API/i)
     ).toBeDefined();
   });
 

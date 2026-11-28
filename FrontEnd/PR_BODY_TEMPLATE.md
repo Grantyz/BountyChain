@@ -2,7 +2,7 @@
 
 ## 🎯 Summary
 
-This PR implements comprehensive visual and unit tests for the config error panel rendering path in the StellarEarn frontend. The tests verify that the `EnvValidator` component correctly displays a user-friendly error panel when required environment variables are missing.
+This PR implements comprehensive visual and unit tests for the config error panel rendering path in the BountyChain frontend. The tests verify that the `EnvValidator` component correctly displays a user-friendly error panel when required environment variables are missing.
 
 ## 📋 Issue Description
 

@@ -2,7 +2,7 @@
 // Stellar Event Listener — polls Soroban RPC for contract events
 // =============================================================================
 // Uses the Soroban RPC getEvents endpoint to continuously fetch new events
-// from the EarnQuest contract, starting from the last indexed ledger.
+// from the BountyChain contract, starting from the last indexed ledger.
 // =============================================================================
 
 import { Server, SorobanRpc } from '@stellar/stellar-sdk';

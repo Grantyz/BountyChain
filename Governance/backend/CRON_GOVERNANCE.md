@@ -1,6 +1,6 @@
 # Backend Job Scheduling & Cron Governance
 
-This document establishes the official governance policy for background task scheduling, cron jobs, and asynchronous worker execution across backend services in **Stellar Earn (`EarnQuestOne/stellar_Earn`)**.
+This document establishes the official governance policy for background task scheduling, cron jobs, and asynchronous worker execution across backend services in **BountyChain (`Grantyz/BountyChain`)**.
 
 ---
 

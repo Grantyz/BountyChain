@@ -1,6 +1,6 @@
 # Backend Authorization and RBAC Governance
 
-This policy defines the role model used by StellarEarn backend services, how
+This policy defines the role model used by BountyChain backend services, how
 permissions are assigned and reviewed, and the controls around privileged
 access. It applies to API guards, service-to-service calls, administrative
 consoles, and any operation that acts on behalf of a user or the platform.

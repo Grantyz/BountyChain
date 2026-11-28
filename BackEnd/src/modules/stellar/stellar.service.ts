@@ -123,7 +123,7 @@ export class StellarService implements OnModuleInit {
   /**
    * Build, simulate, sign, and submit a Soroban contract call to
    * `approve_submission(quest_id, submitter, verifier)` on the configured
-   * earn-quest contract. The admin keypair from `STELLAR_ADMIN_SECRET` (or
+   * bounty-chain contract. The admin keypair from `STELLAR_ADMIN_SECRET` (or
    * `SOROBAN_SECRET_KEY` as a fallback) is used to sign the transaction.
    *
    * Returns the transaction hash and ledger on success. Throws:
@@ -132,7 +132,7 @@ export class StellarService implements OnModuleInit {
    *  - `ServiceUnavailableException` if submission to the network itself
    *    fails.
    *
-   * NOTE: This method is intentionally tied to the current earn-quest
+   * NOTE: This method is intentionally tied to the current bounty-chain
    * contract surface. If the contract signature changes, this method
    * should be updated in lockstep with src/lib.rs.
    */

@@ -1,6 +1,6 @@
 # Guiding Principles and Values
 
-These are the values that guide governance decisions at StellarEarn. They are
+These are the values that guide governance decisions at BountyChain. They are
 deliberately few and opinionated: when a rule is silent or two options are
 otherwise equal, these principles break the tie. Each is paired with the
 rationale for why it earns a place here.

@@ -179,7 +179,7 @@ export class AnalyticsProcessor {
       // Get user (simplified - in real implementation, fetch from database)
       const generatedBy = {
         id: generatedById,
-        email: 'system@stellarearn.com',
+        email: 'system@bountychain.com',
         stellarAddress: null,
         username: 'System',
         totalXp: 0,

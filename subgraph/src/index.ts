@@ -1,5 +1,5 @@
 // =============================================================================
-// EarnQuest Subgraph — Main Entry Point
+// BountyChain Subgraph — Main Entry Point
 // =============================================================================
 // Starts the event listener (ingest) and the GraphQL API server.
 // =============================================================================
@@ -11,7 +11,7 @@ import { config, validateConfig } from './config';
 
 async function main(): Promise<void> {
   console.log('╔══════════════════════════════════════════════════════════════╗');
-  console.log('║        Stellar EarnQuest Subgraph — Event Indexer            ║');
+  console.log('║        Stellar BountyChain Subgraph — Event Indexer            ║');
   console.log('╚══════════════════════════════════════════════════════════════╝');
   console.log();
 

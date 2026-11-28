@@ -1,6 +1,6 @@
 # Frontend Disaster Recovery Runbook
 
-**Project:** StellarEarn (`stellar_Earn`)  
+**Project:** BountyChain (`BountyChain`)  
 **Scope:** `FrontEnd/` / `apps/web/` — Next.js App Router  
 **Issue:** FE-079  
 **Last Updated:** 2026-05-28
@@ -25,7 +25,7 @@
 
 ## Overview
 
-This runbook documents the steps to diagnose and recover from frontend failures in the StellarEarn platform. It covers broken environment configs, failed builds, and rollback procedures for staging and production deployments.
+This runbook documents the steps to diagnose and recover from frontend failures in the BountyChain platform. It covers broken environment configs, failed builds, and rollback procedures for staging and production deployments.
 
 **Frontend stack:** Next.js (App Router), TypeScript, pnpm  
 **Key integrations:** Stellar Soroban RPC, NestJS backend API, Freighter/Passkey wallet  
@@ -368,7 +368,7 @@ After rolling back, verify:
 |----------|-------|----------|-------------|
 | `NEXT_PUBLIC_STELLAR_NETWORK` | Client | ✅ | `testnet` or `mainnet` |
 | `NEXT_PUBLIC_SOROBAN_RPC_URL` | Client | ✅ | Soroban RPC endpoint URL |
-| `NEXT_PUBLIC_CONTRACT_ID` | Client | ✅ | Deployed earn-quest contract address |
+| `NEXT_PUBLIC_CONTRACT_ID` | Client | ✅ | Deployed bounty-chain contract address |
 | `API_BASE_URL` | Server-side | ✅ | NestJS backend base URL |
 | `NEXT_PUBLIC_ISSUER_PUBLIC_KEY` | Client | Optional | Reward asset issuer key (for display) |
 

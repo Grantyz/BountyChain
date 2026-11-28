@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
  * Import and spread into each route's generateMetadata / metadata export.
  */
 export const defaultOpenGraph: Metadata['openGraph'] = {
-  siteName: 'StellarEarn',
+  siteName: 'BountyChain',
   type: 'website',
   locale: 'en_US',
 };
@@ -26,7 +26,7 @@ export function buildPageMetadata({
   const ogImage = image ?? '/og-default.png';
 
   return {
-    title: `${title} | StellarEarn`,
+    title: `${title} | BountyChain`,
     description,
     openGraph: {
       ...defaultOpenGraph,

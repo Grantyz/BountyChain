@@ -15,8 +15,8 @@ export async function generateMetadata({
   const locale = getLocale(localeParam);
   const displayAddress = shortenAddress(address);
   const descriptions = {
-    en: `View ${displayAddress}'s public quest activity, achievements, and on-chain reputation on StellarEarn.`,
-    es: `Consulta la actividad pública, los logros y la reputación on-chain de ${displayAddress} en StellarEarn.`,
+    en: `View ${displayAddress}'s public quest activity, achievements, and on-chain reputation on BountyChain.`,
+    es: `Consulta la actividad pública, los logros y la reputación on-chain de ${displayAddress} en BountyChain.`,
   };
 
   return createPageMetadata({

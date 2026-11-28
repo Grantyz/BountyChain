@@ -1,14 +1,14 @@
 #!/bin/bash
 
 # Cargo Workspace Verification Script
-# Identifies and fixes workspace configuration issues for contracts/earn-quest
+# Identifies and fixes workspace configuration issues for contracts/bounty-chain
 
 echo "================================================"
 echo "Rust Workspace Verification"
 echo "================================================"
 echo ""
 
-CONTRACT_DIR="contracts/earn-quest"
+CONTRACT_DIR="contracts/bounty-chain"
 
 echo "1. Checking contract directory structure..."
 if [ -f "$CONTRACT_DIR/Cargo.toml" ]; then

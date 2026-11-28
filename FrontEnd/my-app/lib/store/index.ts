@@ -34,7 +34,7 @@ export const useStore = create<StoreState>()(
         ...createWalletSlice(...a),
       }),
       {
-        name: 'stellar-earn-store',
+        name: 'bountychain-store',
         storage,
         partialize: (state) => ({
           // only persist what needs to survive page reload
@@ -49,7 +49,7 @@ export const useStore = create<StoreState>()(
         }),
       }
     ),
-    { name: 'StellarEarnStore' }
+    { name: 'BountyChainStore' }
   )
 );
 

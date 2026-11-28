@@ -112,7 +112,7 @@ const schedule = await jobSchedulerService.createSchedule(
 Processor: `src/modules/jobs/processors/quest-state-reconciliation.processor.ts`
 
 Environment variables:
-- `CONTRACT_ID` (required): Earn Quest contract ID to query.
+- `CONTRACT_ID` (required): BountyChain contract ID to query.
 - `SOROBAN_RPC_URL` (optional): Soroban RPC URL (defaults to testnet).
 - `QUEST_STATE_RECONCILIATION_ENABLED` (optional): set to `false` to disable.
 - `QUEST_STATE_RECONCILIATION_BATCH_SIZE` (optional): max quests checked per run (default `100`).

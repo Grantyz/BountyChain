@@ -75,7 +75,7 @@ test("migrateStateSnapshot plans schema splits and version bump", () => {
 });
 
 test("dry-run mode leaves the input snapshot untouched", async () => {
-  const tempDir = await mkdtemp(path.join(os.tmpdir(), "earnquest-migration-"));
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), "bountychain-migration-"));
   const inputPath = path.join(tempDir, "state.json");
   const before = `${JSON.stringify(legacySnapshot(), null, 2)}\n`;
   await writeFile(inputPath, before, "utf8");
@@ -91,7 +91,7 @@ test("dry-run mode leaves the input snapshot untouched", async () => {
 });
 
 test("write mode emits migrated snapshot to the output path", async () => {
-  const tempDir = await mkdtemp(path.join(os.tmpdir(), "earnquest-migration-"));
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), "bountychain-migration-"));
   const inputPath = path.join(tempDir, "state.json");
   const outputPath = path.join(tempDir, "state.v2.json");
   await writeFile(inputPath, `${JSON.stringify(legacySnapshot(), null, 2)}\n`, "utf8");

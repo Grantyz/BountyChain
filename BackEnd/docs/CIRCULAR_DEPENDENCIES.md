@@ -2,7 +2,7 @@
 
 ## 🎯 Objective
 
-Resolve circular dependencies in the Stellar Earn backend by implementing event-driven architecture to decouple modules.
+Resolve circular dependencies in the BountyChain backend by implementing event-driven architecture to decouple modules.
 
 ## 📋 Table of Contents
 

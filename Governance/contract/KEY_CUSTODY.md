@@ -1,13 +1,13 @@
 # Contract Admin-Key Custody Policy
 
-This document defines the custody policy for the administrative keys that control the StellarEarn on-chain contracts. It states where those keys live, who may access them, how access is granted and revoked, and the cadence for reviewing and updating this document.
+This document defines the custody policy for the administrative keys that control the BountyChain on-chain contracts. It states where those keys live, who may access them, how access is granted and revoked, and the cadence for reviewing and updating this document.
 
 This policy complements the other contract governance documents in this folder. It does not replace the runbook for generating and using signing keys ([
 KEY_CEREMONY.md](KEY_CEREMONY.md)), the policy governing parameter changes ([PARAMETER_CHANGE.md](PARAMETER_CHANGE.md)), or the emergency-pause controls ([EMERGENCY_PAUSE.md](EMERGENCY_PAUSE.md)).
 
 ## Scope
 
-This policy applies to every administrative key that can authorize a state-changing operation on a deployed StellarEarn contract, including:
+This policy applies to every administrative key that can authorize a state-changing operation on a deployed BountyChain contract, including:
 
 - the contract admin key (upgrades, initialization, and admin-only configuration),
 - any operational key that holds a privileged role on chain (for example pauser, treasury sweep, or oracle administration), and

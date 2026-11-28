@@ -52,7 +52,7 @@ export function HowItWorks() {
             <div className="flex flex-col items-center gap-3 text-center">
               <button
                 type="button"
-                aria-label="Watch the StellarEarn tutorial video"
+                aria-label="Watch the BountyChain tutorial video"
                 className="flex h-16 w-16 items-center justify-center rounded-full border border-slate-600 bg-slate-700/60 text-cyan-400 shadow-glow-hero transition-transform hover:scale-105 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 {/* Play icon */}

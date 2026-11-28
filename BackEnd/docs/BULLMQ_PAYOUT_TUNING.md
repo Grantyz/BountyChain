@@ -1,7 +1,7 @@
 # BullMQ Payout Queue Concurrency & Rate Limit Tuning
 
 ## Overview
-This document describes the tuning and configuration options for the BullMQ `payouts` worker queue in Stellar Earn.
+This document describes the tuning and configuration options for the BullMQ `payouts` worker queue in BountyChain.
 
 ## Problem Statement
 Default job concurrency in background queue processors can be:

@@ -16,7 +16,7 @@ body:
     attributes:
       value: |
         ## ⛽ Gas / Fee Optimization Request
-        Thank you for helping keep StellarEarn lean and cost-efficient!
+        Thank you for helping keep BountyChain lean and cost-efficient!
         Please fill in as much detail as possible — concrete numbers and
         reproduction steps are essential for the team to reproduce and fix
         the issue.
@@ -166,7 +166,7 @@ body:
         If you have already dug into the code, describe what you found.
         Include file paths and line numbers where relevant.
       placeholder: |
-        In `contracts/earn-quest/src/lib.rs`, the `approve()` function
+        In `contracts/bounty-chain/src/lib.rs`, the `approve()` function
         calls `env.storage().persistent().get(&key)` twice on lines 142
         and 178 for the same key. Caching the result in a local variable
         would eliminate one ledger read per invocation.

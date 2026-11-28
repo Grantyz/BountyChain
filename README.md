@@ -1,56 +1,71 @@
-# StellarEarn
+# BountyChain
 
-> A quest-based earning platform that turns work into achievements on the Stellar blockchain
+> **Proof-of-work rewards and trustless escrow for distributed work, on Stellar.**
 
-## Overview
+## The problem
 
-StellarEarn is a quest-based earning platform where teams define tasks ("quests"), contributors complete them, and rewards are distributed on-chain via Stellar smart contracts (Soroban). Users level up by completing quests, building an on-chain reputation trail and unlocking higher-value opportunities.
+Millions of freelancers, open-source contributors and distributed teams struggle with **late payments**, **payment disputes** and **proving their contribution history** across platforms. Cross-border payouts are slow and expensive, and work done for one community rarely counts anywhere else.
 
-### What It Does
+## The solution
 
-- **Create & manage quests** with criteria, rewards, deadlines, and proof requirements
-- **Complete & verify quests** with off-chain signals (API, GitHub webhooks, form attestations) and on-chain validation
-- **Distribute rewards** programmatically to contributors via Stellar assets
-- **Track reputation and progress** with XP and badges captured through contract state
+BountyChain uses **Stellar** and **Soroban smart contracts** to hold rewards in escrow, verify the work, and **release payment automatically** when the work is done. Every completed task builds a **portable, on-chain reputation** that contributors carry from project to project.
 
-### Goals
+It starts with the clearest case, **open-source contributions verified from GitHub**:
 
-- Provide a trust-minimized, low-fee, and fast-settlement reward system
-- Align incentives for open-source projects, DAOs, and distributed teams
-- Leverage Stellar's strengths in payments, asset issuance, and on/off-ramps
+| Contribution | How it is verified | What happens |
+|---|---|---|
+| Pull request merged | GitHub webhook | Reward released from escrow to the contributor |
+| Issue resolved | Linked PR closes the issue | Reward released |
+| Documentation updated | Merged change under `docs/` | Reward released |
+| Test coverage increased | CI coverage report crosses the target | Reward released |
+
+The same escrow and payout engine runs any kind of distributed work:
+
+- **Open-source rewards** for contributors and maintainers
+- **Team bounties** for internal tasks
+- **Freelance contracts** with **milestone payments**
+- **Community quests** for growth and engagement
+- **Grants** and **DAO incentives**
+
+## Features
+
+| | Feature | Status |
+|---|---|---|
+| ✅ | Task management (quests, criteria, deadlines, proof requirements) | Available |
+| ✅ | Smart escrow in a Soroban contract | Available |
+| ✅ | Automated verification (GitHub webhooks, oracle, reviewer approval) | Available |
+| ✅ | Automatic payouts in Stellar assets | Available |
+| ✅ | Reputation scoring (XP, levels, badges) | Available |
+| ✅ | Dispute handling | Available |
+| ✅ | Analytics and leaderboards | Available |
+| ✅ | USDC settlement | Available (any Stellar asset can be the reward token) |
+| 🔜 | Milestone payouts for freelance contracts | Planned |
+| 🔜 | Cross-border payouts in the contributor's currency (path payments, anchor cash-out) | Planned |
+| 🔜 | DAO governance support (multisig and DAO-funded bounties) | Planned |
+
+## Benefits
+
+- **Low transaction costs:** a payout costs a fraction of a cent, so even small bounties make sense
+- **Global payouts:** contributors anywhere get paid in USDC or XLM within seconds, and can cash out through Stellar anchors
+- **Transparent work history:** every task, approval and payment is recorded on-chain
+- **Fewer disputes:** funds are locked up front and released by clear rules, with an on-chain dispute process when needed
+- **Fast settlement:** Stellar finalises payments in about five seconds
 
 ## Why Stellar?
 
-**Payments-first chain**: Stellar was designed for fast, low-cost asset transfers and global remittances, making it ideal for frequent micro-reward payouts.
-
-**Asset issuance & compliance-friendly design**: Projects can issue reward tokens or use existing assets with built-in trustlines and anchors to access real-world on/off-ramps.
-
-**Soroban smart contracts**: Modern, Rust-based contracts bring programmability to Stellar, enabling verifiable task completion, escrow, and conditional payouts with deterministic execution and safety-focused tooling.
+- **Payments first:** Stellar was built for fast, low-cost transfers and remittances, which is exactly what frequent micro-payouts need.
+- **USDC and asset issuance:** rewards can be paid in USDC, XLM or a project's own token, with trustlines built in.
+- **On/off-ramps:** anchors (SEP-24/SEP-31) let contributors turn rewards into local currency.
+- **Soroban smart contracts:** Rust-based contracts handle escrow, verification and conditional payouts safely and predictably.
 
 Learn more: [Stellar Developers](https://developers.stellar.org/) | [Soroban Documentation](https://developers.stellar.org/docs/smart-contracts)
-
-## Who Is It For?
-
-- **Open-source communities & maintainers** who want to reward contributors transparently
-- **DAOs & Web3 communities** running bounty boards or seasonal quests
-- **Startups & product teams** incentivizing internal milestones or growth tasks
-- **Education & talent platforms** that issue credentials and micro-grants for verifiable learning
-
-## Key Features
-
-- 🧭 **Quest management** — create, assign, and track task progress
-- 🧩 **Flexible verification** — off-chain attestations, API checks, or multi-sig approvals
-- 💸 **On-chain payouts** — rewards via Stellar assets (stablecoins or project tokens)
-- 🛡️ **Escrow & conditions** — release rewards only when criteria are met
-- ⭐ **Reputation & levels** — XP, badges, and a provable on-chain record
-- 🌐 **Multi-network support** — local sandbox, testnet, or mainnet-ready configs
 
 ## Architecture
 
 ```
 ┌─────────────────┐      ┌──────────────────┐      ┌─────────────────┐
 │  FrontEnd/my-app │      │   BackEnd        │      │  contracts/      │
-│  Next.js         │◄────►│   NestJS         │◄────►│  earn-quest      │
+│  Next.js         │◄────►│   NestJS         │◄────►│  bounty-chain      │
 │  (App Router)    │      │  (REST + TypeORM)│      │  Soroban (Rust)  │
 │ • Dashboard      │      │ • Auth & RBAC    │      │ • Quest registry │
 │ • Quest browser  │      │ • Quest/Payout   │      │ • Escrow/Payout  │
@@ -61,7 +76,7 @@ Learn more: [Stellar Developers](https://developers.stellar.org/) | [Soroban Doc
 
 - **FrontEnd/my-app** — Next.js (App Router) web client; wallet connect, quest browsing, submissions, dashboards. Tested with Vitest + Playwright (a11y).
 - **BackEnd** — NestJS API using **TypeORM** (PostgreSQL) and **Redis/BullMQ** for background jobs; auth, quests, submissions, payouts, webhooks, notifications, moderation, analytics, etc. Tested with Jest.
-- **contracts/earn-quest** — the Soroban (Rust) smart contract: quest registry, escrow, payout, reputation, disputes, oracle. Tested with `cargo test`.
+- **contracts/bounty-chain** — the Soroban (Rust) smart contract: quest registry, escrow, payout, reputation, disputes, oracle. Tested with `cargo test`.
 
 ### High-Level Flow
 
@@ -73,7 +88,7 @@ Learn more: [Stellar Developers](https://developers.stellar.org/) | [Soroban Doc
 ## Repository Structure
 
 ```
-stellar_Earn/
+BountyChain/
 ├── BackEnd/                     # NestJS API (TypeORM + PostgreSQL + Redis/BullMQ)
 │   ├── src/
 │   │   ├── main.ts
@@ -92,7 +107,7 @@ stellar_Earn/
 │   ├── components/             # quest, submission, rewards, admin, wallet, ...
 │   ├── context/  lib/  store/  # wallet context, API client, hooks, state
 │   └── .env.example
-├── contracts/earn-quest/       # Soroban / Rust smart contract
+├── contracts/bounty-chain/       # Soroban / Rust smart contract
 │   ├── src/                    # lib.rs, escrow.rs, payout.rs, dispute.rs, ...
 │   ├── tests/                  # integration tests
 │   ├── Makefile / Justfile     # build / test / deploy helpers
@@ -118,8 +133,8 @@ stellar_Earn/
 
 ```bash
 # 1. Clone
-git clone https://github.com/EarnQuestOne/stellar_Earn.git
-cd stellar_Earn
+git clone https://github.com/Grantyz/BountyChain.git
+cd BountyChain
 
 # 2. Start local infrastructure (PostgreSQL :5432, Redis :6379)
 docker compose -f BackEnd/docker-compose.yml up -d
@@ -138,7 +153,7 @@ npm install
 npm run dev
 
 # 5. Contract (in a new terminal)
-cd contracts/earn-quest
+cd contracts/bounty-chain
 cargo test                       # run the contract test suite
 stellar contract build           # build the wasm  (or: just build / make build)
 ```
@@ -154,7 +169,7 @@ Each app ships an `.env.example` that is the authoritative list — copy it and 
 ```bash
 NODE_ENV=development
 PORT=3001
-DATABASE_URL=postgres://user:password@localhost:5432/stellar_earn   # matches BackEnd/docker-compose.yml
+DATABASE_URL=postgres://user:password@localhost:5432/bountychain   # matches BackEnd/docker-compose.yml
 # plus optional: LOG_*, TRACING_* (OpenTelemetry), DB_POOL_*, FF_* feature flags
 ```
 
@@ -171,10 +186,10 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
 ## Smart Contract
 
-The Soroban contract lives in `contracts/earn-quest/`. Its authoritative public interface is `contracts/earn-quest/src/lib.rs` (quest registration, submission, approval, claim/payout, reputation, disputes, oracle) — see `contracts/earn-quest/docs/` for details.
+The Soroban contract lives in `contracts/bounty-chain/`. Its authoritative public interface is `contracts/bounty-chain/src/lib.rs` (quest registration, submission, approval, claim/payout, reputation, disputes, oracle) — see `contracts/bounty-chain/docs/` for details.
 
 ```bash
-cd contracts/earn-quest
+cd contracts/bounty-chain
 cargo test                                   # tests
 cargo fmt --all -- --check                   # format check (CI-enforced)
 cargo clippy --all-targets --all-features -- -D warnings   # lints (CI-enforced)
@@ -182,7 +197,7 @@ stellar contract build                       # build release wasm
 
 # Deploy to testnet (requires funded key + RPC configured)
 stellar contract deploy \
-  --wasm target/wasm32-unknown-unknown/release/earn_quest.wasm \
+  --wasm target/wasm32-unknown-unknown/release/bounty_chain.wasm \
   --source <account> --network testnet
 ```
 
@@ -206,7 +221,7 @@ npm run typecheck                    # tsc --noEmit
 npm run test:a11y                    # accessibility (Playwright + axe)
 
 # Contract (Rust)
-cd contracts/earn-quest && cargo test
+cd contracts/bounty-chain && cargo test
 ```
 
 ## Continuous Integration

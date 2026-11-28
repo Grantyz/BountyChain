@@ -1,7 +1,7 @@
 # Backend API-Key Issuance and Revocation Policy
 
 ## Overview
-This document defines the official API-key issuance, scoping, rotation, and revocation policy for **EarnQuestOne/stellar_Earn**. Strict management of API credentials is vital for securing backend services, external integrations, and Stellar blockchain transaction endpoints against unauthorized access.
+This document defines the official API-key issuance, scoping, rotation, and revocation policy for **Grantyz/BountyChain**. Strict management of API credentials is vital for securing backend services, external integrations, and Stellar blockchain transaction endpoints against unauthorized access.
 
 ---
 

@@ -16,7 +16,7 @@ export class UserResponseDto {
 
   @ApiProperty({
     description: 'Username',
-    example: 'stellar_earner',
+    example: 'bountychainer',
     required: false,
   })
   username?: string;
@@ -75,7 +75,7 @@ export class LeaderboardUserDto {
 
   @ApiProperty({
     description: 'Username',
-    example: 'stellar_earner',
+    example: 'bountychainer',
     required: false,
   })
   username?: string;

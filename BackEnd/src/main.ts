@@ -68,7 +68,7 @@ async function bootstrap() {
   const startTime = process.hrtime.bigint();
 
   try {
-    bootstrapLogger.log('Starting StellarEarn API...');
+    bootstrapLogger.log('Starting BountyChain API...');
 
     const app = await NestFactory.create(AppModule, {
       logger: WinstonModule.createLogger(createLoggerConfig()),

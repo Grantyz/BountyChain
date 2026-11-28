@@ -12,12 +12,12 @@ import { MOCK_PUBLIC_QUEST, mockQuestListApi } from './helpers/quest-api-mock';
 test.describe('Unauthenticated Homepage and Quest Listing Fallback', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
-      localStorage.removeItem('stellar_earn_access_token');
-      localStorage.removeItem('stellar_earn_refresh_token');
+      localStorage.removeItem('bountychain_access_token');
+      localStorage.removeItem('bountychain_refresh_token');
       localStorage.removeItem('inheritx_wallet_address');
       localStorage.removeItem('inheritx_wallet_id');
       localStorage.setItem(
-        'stellar_earn_analytics_consent',
+        'bountychain_analytics_consent',
         JSON.stringify({ status: 'denied', version: '1' })
       );
     });

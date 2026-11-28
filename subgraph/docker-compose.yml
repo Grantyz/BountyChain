@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: stellar-earn-subgraph
+    container_name: bountychain-subgraph
     ports:
       - "4000:4000"
     volumes:

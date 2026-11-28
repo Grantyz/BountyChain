@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document defines the process and workflow for conducting postmortems on production incidents at EarnQuest. The goal is to learn from incidents, prevent recurrence, and continuously improve system reliability.
+This document defines the process and workflow for conducting postmortems on production incidents at BountyChain. The goal is to learn from incidents, prevent recurrence, and continuously improve system reliability.
 
 **Key Principles:**
 - **Blameless Culture:** Focus on systems and processes, not individuals

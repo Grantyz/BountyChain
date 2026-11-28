@@ -5,12 +5,12 @@ const questBoardMetadata = {
   en: {
     title: 'Quest Board',
     description:
-      'Browse open StellarEarn quests, compare rewards and requirements, and find your next opportunity to earn on Stellar.',
+      'Browse open BountyChain quests, compare rewards and requirements, and find your next opportunity to earn on Stellar.',
   },
   es: {
     title: 'Tablero de misiones',
     description:
-      'Explora misiones abiertas de StellarEarn, compara recompensas y requisitos, y encuentra tu próxima oportunidad en Stellar.',
+      'Explora misiones abiertas de BountyChain, compara recompensas y requisitos, y encuentra tu próxima oportunidad en Stellar.',
   },
 };
 

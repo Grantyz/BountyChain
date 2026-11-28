@@ -14,7 +14,7 @@ describe('TotpService', () => {
           provide: ConfigService,
           useValue: {
             get: jest.fn((key: string, defaultVal?: string) => {
-              if (key === 'TOTP_ISSUER') return 'StellarEarnTest';
+              if (key === 'TOTP_ISSUER') return 'BountyChainTest';
               return defaultVal;
             }),
           },
@@ -32,7 +32,7 @@ describe('TotpService', () => {
       expect(result.secret).toBeTruthy();
       expect(result.secret.length).toBeGreaterThanOrEqual(16);
       expect(result.otpauthUrl).toContain('otpauth://totp/');
-      expect(result.otpauthUrl).toContain('StellarEarnTest');
+      expect(result.otpauthUrl).toContain('BountyChainTest');
       expect(result.otpauthUrl).toContain('GABC123');
       expect(result.qrCodeDataUrl).toMatch(/^data:image\/png;base64,/);
     });

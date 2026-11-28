@@ -22,12 +22,12 @@ describe('SEO helpers', () => {
       pathname: '/quests',
     });
 
-    expect(metadata.title).toBe('Quest Board | StellarEarn');
+    expect(metadata.title).toBe('Quest Board | BountyChain');
     expect(metadata.alternates?.canonical).toBe(
       'https://earn.example.com/en/quests'
     );
     expect(metadata.openGraph).toMatchObject({
-      title: 'Quest Board | StellarEarn',
+      title: 'Quest Board | BountyChain',
       url: 'https://earn.example.com/en/quests',
       locale: 'en_US',
     });

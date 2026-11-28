@@ -1,6 +1,6 @@
 # Security Disclosure Report
 
-> Use this template when reporting a security vulnerability to StellarEarn.
+> Use this template when reporting a security vulnerability to BountyChain.
 > **Do not create or publish a public GitHub issue for security issues.**
 > The private reporting channels and the expected response times are defined
 > in the repository's `SECURITY.md`.
@@ -20,7 +20,7 @@ Do not include this report in any public issue, PR, or comment.
 | Field             | Required | What to include                                                       |
 | ----------------- | -------- | --------------------------------------------------------------------- |
 | Reporter          | Yes      | Handle and a way to reach you (keep optional if you prefer anonymity) |
-| Component         | Yes      | contracts/earn-quest, BackEnd, FrontEnd, subgraph, or CI/deployment   |
+| Component         | Yes      | contracts/bounty-chain, BackEnd, FrontEnd, subgraph, or CI/deployment   |
 | Version or commit | Yes      | The exact version or ref the issue reproduces on                      |
 | Network           | Yes      | local, testnet, or mainnet                                            |
 | Impact            | Yes      | What an attacker can do; severity rating if known                     |

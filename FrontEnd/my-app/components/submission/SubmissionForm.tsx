@@ -67,7 +67,7 @@ function CommitRevealInfo() {
         >
           <p className="mb-1 font-semibold">Commit-Reveal Scheme</p>
           <p>
-            Stellar Earn uses a two-phase commit-reveal scheme to protect your
+            BountyChain uses a two-phase commit-reveal scheme to protect your
             proof from being copied before verification:
           </p>
           <ol className="mt-2 list-inside list-decimal space-y-1">

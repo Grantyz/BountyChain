@@ -49,7 +49,7 @@ const CHECKS: Array<{ name: string; path: string; markers: string[] }> = [
   {
     name: 'Homepage',
     path: '/',
-    markers: ['stellarearn', 'quest'],
+    markers: ['bountychain', 'quest'],
   },
   {
     name: 'Quest Board',
@@ -70,7 +70,7 @@ async function checkPage(
 
   try {
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'StellarEarn-SyntheticMonitor/1.0' },
+      headers: { 'User-Agent': 'BountyChain-SyntheticMonitor/1.0' },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
 
@@ -98,7 +98,7 @@ async function sendAlert(result: CheckResult, recovered: boolean): Promise<void>
   const emoji  = recovered ? '✅' : '🚨';
   const state  = recovered ? 'RECOVERED' : 'DOWN';
   const pct    = uptimePct(result.name);
-  const msg    = `${emoji} [StellarEarn Monitor] ${result.name} is ${state} | ${result.url} | uptime ${pct}%${result.error ? ` | ${result.error}` : ''}`;
+  const msg    = `${emoji} [BountyChain Monitor] ${result.name} is ${state} | ${result.url} | uptime ${pct}%${result.error ? ` | ${result.error}` : ''}`;
 
   console.log(msg);
 

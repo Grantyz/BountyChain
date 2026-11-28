@@ -86,8 +86,8 @@ export class DataExportService {
       await this.emailService.queueEmail({
         to: [{ email: user.email, name: user.username }],
         subject: 'Your Data Export is Ready',
-        text: `Hello ${user.username},\n\nYour requested data export (${event.fileName}) is ready for download.\n\nYou can download it here:\n${event.downloadUrl}\n\nPlease note: This link will expire in 24 hours.\n\nBest regards,\nStellar Earn Team`,
-        html: `<p>Hello ${user.username},</p><p>Your requested data export (<strong>${event.fileName}</strong>) is ready for download.</p><p><a href="${event.downloadUrl}" style="display: inline-block; padding: 10px 20px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 4px;">Download Export</a></p><p>Please note: This link will expire in 24 hours.</p><p>Best regards,<br>Stellar Earn Team</p>`,
+        text: `Hello ${user.username},\n\nYour requested data export (${event.fileName}) is ready for download.\n\nYou can download it here:\n${event.downloadUrl}\n\nPlease note: This link will expire in 24 hours.\n\nBest regards,\nBountyChain Team`,
+        html: `<p>Hello ${user.username},</p><p>Your requested data export (<strong>${event.fileName}</strong>) is ready for download.</p><p><a href="${event.downloadUrl}" style="display: inline-block; padding: 10px 20px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 4px;">Download Export</a></p><p>Please note: This link will expire in 24 hours.</p><p>Best regards,<br>BountyChain Team</p>`,
       });
 
       this.logger.log(
@@ -117,8 +117,8 @@ export class DataExportService {
       await this.emailService.queueEmail({
         to: [{ email: user.email, name: user.username }],
         subject: 'Data Export Failed',
-        text: `Hello ${user.username},\n\nUnfortunately, your data export request failed. Error: ${event.error}\n\nPlease try requesting again later.\n\nBest regards,\nStellar Earn Team`,
-        html: `<p>Hello ${user.username},</p><p>Unfortunately, your data export request failed.</p><p><strong>Error:</strong> ${event.error}</p><p>Please try requesting again later.</p><p>Best regards,<br>Stellar Earn Team</p>`,
+        text: `Hello ${user.username},\n\nUnfortunately, your data export request failed. Error: ${event.error}\n\nPlease try requesting again later.\n\nBest regards,\nBountyChain Team`,
+        html: `<p>Hello ${user.username},</p><p>Unfortunately, your data export request failed.</p><p><strong>Error:</strong> ${event.error}</p><p>Please try requesting again later.</p><p>Best regards,<br>BountyChain Team</p>`,
       });
 
       this.logger.log(

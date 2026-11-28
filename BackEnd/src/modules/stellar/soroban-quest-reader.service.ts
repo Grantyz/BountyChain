@@ -34,7 +34,7 @@ export interface UserOnChainStats {
 
 /**
  * SorobanQuestReaderService
- * Read-only contract helpers for fetching quest state from the Earn Quest contract.
+ * Read-only contract helpers for fetching quest state from the BountyChain contract.
  */
 @Injectable()
 export class SorobanQuestReaderService {

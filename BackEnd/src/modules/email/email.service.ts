@@ -49,15 +49,15 @@ export class EmailService implements OnModuleInit {
     this.apiKey = this.configService.get<string>('email.sendgrid.apiKey', '');
     this.fromEmail = this.configService.get<string>(
       'email.from.email',
-      'noreply@stellarearn.com',
+      'noreply@bountychain.com',
     );
     this.fromName = this.configService.get<string>(
       'email.from.name',
-      'Stellar Earn',
+      'BountyChain',
     );
     this.replyTo = this.configService.get<string>(
       'email.replyTo',
-      'support@stellarearn.com',
+      'support@bountychain.com',
     );
     this.webhookVerificationKey = this.configService.get<string>(
       'email.sendgrid.webhookVerificationKey',

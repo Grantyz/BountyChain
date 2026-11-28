@@ -3,7 +3,7 @@
 This policy defines how long backend data is kept, how it is purged, and who is
 accountable for retention decisions. It applies to primary databases, caches,
 object storage, backups, logs, analytics stores, and exports produced by the
-StellarEarn backend.
+BountyChain backend.
 
 - **Owner:** Backend maintainers, with the security team as co-owner
 - **Review cadence:** every 6 months

@@ -9,7 +9,7 @@ async function testConnection() {
   for (const password of passwords) {
     console.log(`\nTrying with username: postgres, password: ${password}...`);
     const client = new Client({
-      connectionString: `postgresql://postgres:${password}@localhost:5432/stellar_earn`,
+      connectionString: `postgresql://postgres:${password}@localhost:5432/bountychain`,
       connectionTimeoutMillis: 5000,
     });
 
@@ -48,7 +48,7 @@ async function testConnection() {
     console.error('Error:', error.message);
     console.log('\nPlease check your PostgreSQL installation:');
     console.log('- What password did you set during PostgreSQL installation?');
-    console.log('- Is the stellar_earn database created?');
+    console.log('- Is the bountychain database created?');
     console.log('- You can use pgAdmin or psql to check and create the database');
   } finally {
     await client2.end();

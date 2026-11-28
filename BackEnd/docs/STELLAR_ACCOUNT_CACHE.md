@@ -1,7 +1,7 @@
 # Stellar Account & Trustline Lookup Caching
 
 ## Overview
-This document describes the caching strategy for Stellar Horizon account and trustline existence lookups in Stellar Earn.
+This document describes the caching strategy for Stellar Horizon account and trustline existence lookups in BountyChain.
 
 ## Problem Statement
 Repeated payout processing and submission validation operations trigger identical Horizon API account queries (`loadAccount`) for the same accounts, causing network latency overhead and risk of rate limit errors.

@@ -1,12 +1,12 @@
 # Backend CORS Policy Governance
 
 ## Overview
-This document defines the official Cross-Origin Resource Sharing (CORS) policy governance for backend services in **EarnQuestOne/stellar_Earn**. Restricting permitted origins and HTTP methods prevents unauthorized cross-domain requests, cross-site request forgery (CSRF), and unauthorized API access across Stellar blockchain endpoints and backend services.
+This document defines the official Cross-Origin Resource Sharing (CORS) policy governance for backend services in **Grantyz/BountyChain**. Restricting permitted origins and HTTP methods prevents unauthorized cross-domain requests, cross-site request forgery (CSRF), and unauthorized API access across Stellar blockchain endpoints and backend services.
 
 ---
 
 ## 1. Allowed Origins & Environment Configuration
-- **Production Environment**: Only explicitly whitelisted, secure domains (`https://*.stellar-earn.com` or designated partner origins) are permitted. Wildcard origins (`*`) are strictly prohibited in production settings.
+- **Production Environment**: Only explicitly whitelisted, secure domains (`https://*.bountychain.com` or designated partner origins) are permitted. Wildcard origins (`*`) are strictly prohibited in production settings.
 - **Staging & Development**: Local development origins (e.g., `http://localhost:3000`, `http://127.0.0.1:5173`) are permitted only in non-production environment profiles.
 - **Allowed Methods & Headers**:
   - Permitted HTTP Methods: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `OPTIONS`.

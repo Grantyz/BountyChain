@@ -109,7 +109,7 @@ function deserializeQuest(data: any): QuestResponse {
       : data.createdBy
         ? {
             id: data.createdBy,
-            name: 'StellarEarn Creator',
+            name: 'BountyChain Creator',
           }
         : undefined,
     skills: Array.isArray(data.skills) ? data.skills : [],

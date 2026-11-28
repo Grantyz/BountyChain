@@ -4,7 +4,7 @@ async function testConnection() {
   // Try credentials from docker-compose.yml
   console.log('Trying with username: user, password: password...');
   const client1 = new Client({
-    connectionString: 'postgresql://user:password@localhost:5432/stellar_earn',
+    connectionString: 'postgresql://user:password@localhost:5432/bountychain',
   });
 
   try {

@@ -2,7 +2,7 @@
   "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
   "contractQuestId": "42",
   "title": "Smart Contract Security Audit",
-  "description": "Perform a full security audit on the StellarEarn smart contract, identifying vulnerabilities and providing remediation recommendations.",
+  "description": "Perform a full security audit on the BountyChain smart contract, identifying vulnerabilities and providing remediation recommendations.",
   "category": "Security",
   "difficulty": "advanced",
   "rewardAmount": "500",
@@ -27,7 +27,7 @@
   "tags": ["audit", "security", "soroban"],
   "creator": {
     "id": "user-admin-001",
-    "name": "StellarEarn Admin",
+    "name": "BountyChain Admin",
     "avatarUrl": "https://example.com/avatars/admin.png"
   },
   "skills": ["Rust", "Soroban", "Security Analysis"],

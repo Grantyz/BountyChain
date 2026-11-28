@@ -11,7 +11,7 @@ export function setupSwagger(
   app: INestApplication,
   configService?: ConfigService,
 ) {
-  const title = configService?.get('APP_NAME') || 'StellarEarn API';
+  const title = configService?.get('APP_NAME') || 'BountyChain API';
   const version = configService?.get('API_VERSION') || API_SEMVER;
   const description =
     configService?.get('API_DESCRIPTION') ||

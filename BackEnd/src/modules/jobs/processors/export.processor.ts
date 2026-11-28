@@ -163,7 +163,7 @@ export class DataExportProcessor {
       fs.writeFileSync(localFilePath, fileContent, 'utf8');
 
       // 3. Upload to cloud storage (generate a simulated S3 signed download URL valid for 24h)
-      const downloadUrl = `https://stellar-earn-exports.s3.amazonaws.com/${fileName}?Expires=${Math.floor(Date.now() / 1000) + 86400}&Signature=MockedSignature`;
+      const downloadUrl = `https://bountychain-exports.s3.amazonaws.com/${fileName}?Expires=${Math.floor(Date.now() / 1000) + 86400}&Signature=MockedSignature`;
 
       await job.updateProgress(90);
 

@@ -4,12 +4,12 @@ async function markAllMigrations() {
   console.log('Marking all remaining migrations as applied...');
   
   const client = new Client({
-    connectionString: 'postgresql://postgres:000000@localhost:5432/stellar_earn',
+    connectionString: 'postgresql://postgres:000000@localhost:5432/bountychain',
   });
 
   try {
     await client.connect();
-    console.log('✅ Connected to stellar_earn database');
+    console.log('✅ Connected to bountychain database');
     
     // List of remaining migration IDs to mark as applied
     const migrationIds = [

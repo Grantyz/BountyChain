@@ -19,7 +19,7 @@ interface ThemeContextValue {
   toggleTheme: () => void;
 }
 
-const THEME_STORAGE_KEY = 'stellar_earn_theme';
+const THEME_STORAGE_KEY = 'bountychain_theme';
 const DEFAULT_THEME: Theme = 'light';
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);

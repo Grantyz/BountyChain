@@ -1,6 +1,6 @@
 # Dependency Management Policy
 
-This document describes how StellarEarn adds, updates, vets, and removes
+This document describes how BountyChain adds, updates, vets, and removes
 external dependencies, and how vulnerable or abandoned packages are handled.
 
 ## Scope

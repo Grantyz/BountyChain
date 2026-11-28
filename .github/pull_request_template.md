@@ -35,10 +35,10 @@ Closes #<!-- issue number -->
 
 ## Contract Changelog Discipline
 
-> **Required for changes under `contracts/earn-quest/src/**` or any contract storage, event, or interface change.**
+> **Required for changes under `contracts/bounty-chain/src/**` or any contract storage, event, or interface change.**
 
 - [ ] No contract implementation changes - not applicable
-- [ ] Updated `contracts/earn-quest/CHANGELOG.md` under `## [Unreleased]`
+- [ ] Updated `contracts/bounty-chain/CHANGELOG.md` under `## [Unreleased]`
 - [ ] If breaking, added a `### Breaking Changes` entry with impact, affected files, and migration steps
 - [ ] If breaking, used Conventional Commit breaking metadata (`type(scope)!:`) in the PR title or commit history
 - [ ] If breaking, included a `BREAKING CHANGE:` explanation below

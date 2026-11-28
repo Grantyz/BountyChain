@@ -7,10 +7,10 @@ export default registerAs('email', () => ({
     webhookVerificationKey: process.env.SENDGRID_WEBHOOK_VERIFICATION_KEY,
   },
   from: {
-    email: process.env.EMAIL_FROM_ADDRESS || 'noreply@stellarearn.com',
-    name: process.env.EMAIL_FROM_NAME || 'Stellar Earn',
+    email: process.env.EMAIL_FROM_ADDRESS || 'noreply@bountychain.com',
+    name: process.env.EMAIL_FROM_NAME || 'BountyChain',
   },
-  replyTo: process.env.EMAIL_REPLY_TO || 'support@stellarearn.com',
+  replyTo: process.env.EMAIL_REPLY_TO || 'support@bountychain.com',
   appUrl: process.env.APP_URL || 'http://localhost:3000',
   unsubscribeUrl:
     process.env.UNSUBSCRIBE_URL || 'http://localhost:3000/unsubscribe',

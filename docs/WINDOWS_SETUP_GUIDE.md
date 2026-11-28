@@ -92,6 +92,6 @@ rustup target add wasm32-unknown-unknown
 ### 4. Build Contracts
 Navigate to your Windows project directory seamlessly via the `/mnt/c/` path (or open your repo directly if cloned within WSL):
 ```bash
-cd /mnt/c/Users/YourUsername/Desktop/stellar_Earn/Contract
+cd /mnt/c/Users/YourUsername/Desktop/BountyChain/Contract
 cargo build --workspace --target wasm32-unknown-unknown --release
 ```

@@ -1,6 +1,6 @@
 # Inclusive Language Guideline
 
-This document describes the inclusive-language standards for StellarEarn across
+This document describes the inclusive-language standards for BountyChain across
 code, documentation, commit messages, issue comments, and community spaces.
 The goal is a codebase and community where every contributor feels welcomed and
 respected.

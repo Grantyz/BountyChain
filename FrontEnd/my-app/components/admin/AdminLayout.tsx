@@ -27,7 +27,7 @@ export default function AdminLayout({ children, user }: AdminLayoutProps) {
       <header className="flex h-16 items-center justify-between border-b border-zinc-200 bg-white px-4 dark:border-zinc-800 dark:bg-zinc-950 sm:px-6 lg:px-8">
         <div className="flex items-center gap-4">
           <span className="font-bold text-lg tracking-tight">
-            StellarEarn Admin
+            BountyChain Admin
           </span>
         </div>
         <div className="flex items-center gap-4">

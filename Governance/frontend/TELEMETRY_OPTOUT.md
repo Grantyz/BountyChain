@@ -1,6 +1,6 @@
 # Frontend Telemetry Opt-Out Governance
 
-This policy defines which frontend telemetry StellarEarn collects, how users opt
+This policy defines which frontend telemetry BountyChain collects, how users opt
 out, and what the application must stop doing when an opt-out is recorded. It
 applies to the Next.js application in `FrontEnd/my-app`, including analytics,
 error monitoring, performance reporting, and any third-party script that

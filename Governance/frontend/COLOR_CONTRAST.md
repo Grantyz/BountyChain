@@ -1,6 +1,6 @@
 # Frontend Color-Contrast and Palette Governance
 
-This policy sets the minimum contrast requirements for the StellarEarn frontend
+This policy sets the minimum contrast requirements for the BountyChain frontend
 and defines how palette changes are proposed, reviewed, and released. It applies
 to all themes, components, illustrations, charts, and state indicators in
 `FrontEnd/my-app`.
@@ -12,7 +12,7 @@ to all themes, components, illustrations, charts, and state indicators in
 
 ## Minimum contrast ratios
 
-StellarEarn targets WCAG 2.2 Level AA as the minimum for every shipped surface.
+BountyChain targets WCAG 2.2 Level AA as the minimum for every shipped surface.
 
 | Element | Minimum ratio |
 |---------|---------------|

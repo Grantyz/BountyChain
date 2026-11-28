@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document establishes clear, deterministic rules for resolving deadlocks and tied votes within the StellarEarn project governance framework. While project decision-making strives for consensus, formal votes may occasionally produce an exact tie. This policy defines the designated tie-breaking authority and the procedure for breaking ties swiftly and transparently.
+This document establishes clear, deterministic rules for resolving deadlocks and tied votes within the BountyChain project governance framework. While project decision-making strives for consensus, formal votes may occasionally produce an exact tie. This policy defines the designated tie-breaking authority and the procedure for breaking ties swiftly and transparently.
 
 ## Scope
 
@@ -12,7 +12,7 @@ This policy applies whenever a formal vote conducted under [VOTING.md](VOTING.md
 
 ## Tie-Breaking Authority
 
-The designated **Tie-Breaking Authority** for the StellarEarn repository is the **Lead Maintainer / Project Lead** (currently `@RUKAYAT-CODER`, as listed in [MAINTAINERS.md](MAINTAINERS.md)).
+The designated **Tie-Breaking Authority** for the BountyChain repository is the **Lead Maintainer / Project Lead** (currently `@RUKAYAT-CODER`, as listed in [MAINTAINERS.md](MAINTAINERS.md)).
 
 ### Succession & Temporary Delegation
 
