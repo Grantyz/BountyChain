@@ -12,6 +12,7 @@ and this module adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Renamed project references to BountyChain (no behaviour change).
 - `findById()` now reads through the unified cache-aside layer (`CacheService.getOrSet`) tagged per user, and `update()` calls `invalidateTag(CacheTags.user(id))` so a write drops the user's cached reads (#2159).
 - Added `findByUsername`, `getUserStats`, `getUserQuests`, `updateProfile`, `getLeaderboard`, and `updateUserStats` helpers to align the service contract with the users test suite.
 

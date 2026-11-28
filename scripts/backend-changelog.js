@@ -70,8 +70,12 @@ function moduleOf(filePath) {
     return null;
   }
   const rest = normalized.slice(prefix.length);
-  const segment = rest.split('/')[0];
-  return segment || null;
+  const segments = rest.split('/');
+  // A module is a folder; loose files directly under modules/ belong to none.
+  if (segments.length < 2) {
+    return null;
+  }
+  return segments[0] || null;
 }
 
 function changelogPathForModule(moduleName) {

@@ -6,6 +6,10 @@ and this module adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Renamed project references to BountyChain (no behaviour change).
+
 ### Added
 
 - Unified cache-aside primitives on `CacheService`: `getOrSet(key, ttl, tags, loader)` and `invalidateTag(tag)`, backed by the existing tag registry, giving consistent tag-based invalidation across the hot read paths (#2159).

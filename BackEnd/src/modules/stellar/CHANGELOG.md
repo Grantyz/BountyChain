@@ -20,6 +20,7 @@ and this module adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Renamed project references to BountyChain (no behaviour change).
 - **Refactored `StellarService` (588 lines) into focused services** following the pattern established by `SorobanQuestReaderService`.
   - `StellarService` is now a slim infrastructure provider exposing `getHorizon()`, `getRpc()`, and `getNetworkPassphrase()`.
   - `StellarSubmissionService` — Soroban contract submission (`approveSubmission`, `signAndSubmit`, `_signAndSubmitContract`).

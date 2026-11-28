@@ -14,12 +14,12 @@ BountyChain uses **Stellar** and **Soroban smart contracts** to hold rewards in 
 
 It starts with the clearest case, **open-source contributions verified from GitHub**:
 
-| Contribution | How it is verified | What happens |
-|---|---|---|
-| Pull request merged | GitHub webhook | Reward released from escrow to the contributor |
-| Issue resolved | Linked PR closes the issue | Reward released |
-| Documentation updated | Merged change under `docs/` | Reward released |
-| Test coverage increased | CI coverage report crosses the target | Reward released |
+| Contribution            | How it is verified                    | What happens                                   |
+| ----------------------- | ------------------------------------- | ---------------------------------------------- |
+| Pull request merged     | GitHub webhook                        | Reward released from escrow to the contributor |
+| Issue resolved          | Linked PR closes the issue            | Reward released                                |
+| Documentation updated   | Merged change under `docs/`           | Reward released                                |
+| Test coverage increased | CI coverage report crosses the target | Reward released                                |
 
 The same escrow and payout engine runs any kind of distributed work:
 
@@ -31,19 +31,19 @@ The same escrow and payout engine runs any kind of distributed work:
 
 ## Features
 
-| | Feature | Status |
-|---|---|---|
-| ✅ | Task management (quests, criteria, deadlines, proof requirements) | Available |
-| ✅ | Smart escrow in a Soroban contract | Available |
-| ✅ | Automated verification (GitHub webhooks, oracle, reviewer approval) | Available |
-| ✅ | Automatic payouts in Stellar assets | Available |
-| ✅ | Reputation scoring (XP, levels, badges) | Available |
-| ✅ | Dispute handling | Available |
-| ✅ | Analytics and leaderboards | Available |
-| ✅ | USDC settlement | Available (any Stellar asset can be the reward token) |
-| 🔜 | Milestone payouts for freelance contracts | Planned |
-| 🔜 | Cross-border payouts in the contributor's currency (path payments, anchor cash-out) | Planned |
-| 🔜 | DAO governance support (multisig and DAO-funded bounties) | Planned |
+|     | Feature                                                                             | Status                                                |
+| --- | ----------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| ✅  | Task management (quests, criteria, deadlines, proof requirements)                   | Available                                             |
+| ✅  | Smart escrow in a Soroban contract                                                  | Available                                             |
+| ✅  | Automated verification (GitHub webhooks, oracle, reviewer approval)                 | Available                                             |
+| ✅  | Automatic payouts in Stellar assets                                                 | Available                                             |
+| ✅  | Reputation scoring (XP, levels, badges)                                             | Available                                             |
+| ✅  | Dispute handling                                                                    | Available                                             |
+| ✅  | Analytics and leaderboards                                                          | Available                                             |
+| ✅  | USDC settlement                                                                     | Available (any Stellar asset can be the reward token) |
+| 🔜  | Milestone payouts for freelance contracts                                           | Planned                                               |
+| 🔜  | Cross-border payouts in the contributor's currency (path payments, anchor cash-out) | Planned                                               |
+| 🔜  | DAO governance support (multisig and DAO-funded bounties)                           | Planned                                               |
 
 ## Benefits
 

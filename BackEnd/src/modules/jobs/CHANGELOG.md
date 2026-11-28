@@ -16,6 +16,7 @@ and this module adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Renamed project references to BountyChain (no behaviour change).
 - `JobsService` now exposes bounded Redis/BullMQ queue health checks for system diagnostics (#2257).
 - Applied code-style formatting to `jobs.constants.ts` import block (no logic change).
 
