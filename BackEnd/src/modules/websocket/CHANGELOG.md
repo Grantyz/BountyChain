@@ -8,6 +8,7 @@ and this module adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Renamed project references to BountyChain (no behaviour change).
 - Removed the non-functional manual socket heartbeat (`client.ping()` does not exist on socket.io sockets; engine.io already handles ping/pong heartbeats natively).
 
 ### Changed

@@ -22,6 +22,8 @@ function testIsImplementationFile() {
 function testModuleOf() {
   assert.strictEqual(moduleOf('BackEnd/src/modules/submissions/dto/x.ts'), 'submissions');
   assert.strictEqual(moduleOf('FrontEnd/app.tsx'), null);
+  // Loose files directly under modules/ are not a module.
+  assert.strictEqual(moduleOf('BackEnd/src/modules/output.txt'), null);
 }
 
 function testGetAffectedModules() {
