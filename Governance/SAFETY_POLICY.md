@@ -1,13 +1,13 @@
 # Anti-Harassment and Safety Policy
 
-This document describes StellarEarn's commitment to a safe, harassment-free
+This document describes BountyChain's commitment to a safe, harassment-free
 environment for all contributors, the behaviours that are prohibited, and the
 support resources available to anyone who experiences or witnesses a safety
 concern.
 
 ## Commitment
 
-StellarEarn is committed to providing a welcoming and safe experience for
+BountyChain is committed to providing a welcoming and safe experience for
 everyone, regardless of age, body size, disability, ethnicity, gender identity
 and expression, level of experience, nationality, personal appearance, race,
 religion, or sexual identity and orientation.
@@ -94,7 +94,7 @@ contacts listed in [MAINTAINERS.md](MAINTAINERS.md).
 
 ## Scope
 
-This policy applies to all spaces managed by the StellarEarn project,
+This policy applies to all spaces managed by the BountyChain project,
 including the GitHub repository, issue tracker, pull requests, official chat
 channels, mailing lists, video calls, and any in-person events held under the
 project's name.

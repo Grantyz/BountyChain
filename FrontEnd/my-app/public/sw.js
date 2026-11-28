@@ -1,5 +1,5 @@
 const SW_VERSION = 'v1.0.1';
-const CACHE_PREFIX = 'stellar-earn';
+const CACHE_PREFIX = 'bountychain';
 
 // Cache names
 const STATIC_CACHE = `${CACHE_PREFIX}-static-${SW_VERSION}`;

@@ -1,6 +1,6 @@
-# Contributing to stellar_Earn
+# Contributing to BountyChain
 
-Thank you for contributing to **stellar_Earn**! This guide covers the standards every contributor must follow to keep the codebase consistent, secure, and maintainable.
+Thank you for contributing to **BountyChain**! This guide covers the standards every contributor must follow to keep the codebase consistent, secure, and maintainable.
 
 ---
 
@@ -144,7 +144,7 @@ Backend documentation belongs under [`BackEnd/docs/`](./BackEnd/docs/INDEX.md). 
 
 ## 10. Script Inventory
 
-Repository-maintained scripts are tracked in [docs/script-inventory.md](/Users/macbook/stellar/stellar_Earn/docs/script-inventory.md:1). When you add or change a script, update that inventory with:
+Repository-maintained scripts are tracked in [docs/script-inventory.md](/Users/macbook/stellar/BountyChain/docs/script-inventory.md:1). When you add or change a script, update that inventory with:
 
 - its purpose
 - the owning team or function
@@ -414,14 +414,14 @@ describe('QuestsService', () => {
 ## 7. Smart Contract (Rust / Soroban)
 
 - All contract changes must pass `cargo test --workspace` and `cargo clippy -- -D warnings`
-- Snapshot tests in `contracts/earn-quest/test_snapshots/` must be updated when behavior changes
+- Snapshot tests in `contracts/bounty-chain/test_snapshots/` must be updated when behavior changes
 - Never expose raw contract errors to API consumers — translate them in the NestJS service layer
 - Soroban RPC calls must be async and non-blocking to the main request thread (use BullMQ jobs)
 
-- Changes to `contracts/earn-quest/src/**` must update [contracts/earn-quest/CHANGELOG.md](contracts/earn-quest/CHANGELOG.md)
+- Changes to `contracts/bounty-chain/src/**` must update [contracts/bounty-chain/CHANGELOG.md](contracts/bounty-chain/CHANGELOG.md)
 - Contract-breaking changes must use Conventional Commit breaking metadata (`type(scope)!:`) and a `BREAKING CHANGE:` explanation
 - Contract-breaking changelog entries must live under `## [Unreleased]` -> `### Breaking Changes` and include impact, affected files, and migration steps
-- See [contracts/earn-quest/docs/CHANGELOG_DISCIPLINE.md](contracts/earn-quest/docs/CHANGELOG_DISCIPLINE.md) for the full policy and CI-enforced expectations
+- See [contracts/bounty-chain/docs/CHANGELOG_DISCIPLINE.md](contracts/bounty-chain/docs/CHANGELOG_DISCIPLINE.md) for the full policy and CI-enforced expectations
 
 ---
 

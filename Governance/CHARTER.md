@@ -2,12 +2,12 @@
 
 ## Purpose
 
-This charter is the founding document of StellarEarn. It states why the project
+This charter is the founding document of BountyChain. It states why the project
 exists, what it covers, and which bodies hold authority over it. Every other
 governance document derives its authority from this one; where a policy is
 silent or ambiguous, this charter is the tie-breaker.
 
-StellarEarn exists to turn verifiable work into on-chain achievement: it lets
+BountyChain exists to turn verifiable work into on-chain achievement: it lets
 projects post quests, contributors complete and submit them, and rewards settle
 transparently on Stellar.
 

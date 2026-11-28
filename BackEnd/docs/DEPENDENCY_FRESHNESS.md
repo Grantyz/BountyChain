@@ -56,7 +56,7 @@ import { JobsService } from './modules/jobs/jobs.service';
 
 await jobsService.addJob('dependency:freshness-check', {
   repositoryOwner: 'nnennaokoye',
-  repositoryName: 'stellar_Earn',
+  repositoryName: 'BountyChain',
   branch: 'main'
 });
 ```

@@ -34,21 +34,21 @@ function testSkipsNonContractChanges() {
 
 function testRequiresChangelogWhenContractCodeChanges() {
   const result = evaluateContractChangelogDiscipline({
-    changedFiles: ['contracts/earn-quest/src/lib.rs'],
+    changedFiles: ['contracts/bounty-chain/src/lib.rs'],
     changelogContent: sampleChangelog(),
   });
 
   assert.strictEqual(result.ok, false);
   assert.ok(
     result.errors.includes(
-      'Contract implementation changes require an update to contracts/earn-quest/CHANGELOG.md in the same PR.'
+      'Contract implementation changes require an update to contracts/bounty-chain/CHANGELOG.md in the same PR.'
     )
   );
 }
 
 function testAllowsNonBreakingContractChangesWithChangelogUpdate() {
   const result = evaluateContractChangelogDiscipline({
-    changedFiles: ['contracts/earn-quest/src/lib.rs', CHANGELOG_PATH],
+    changedFiles: ['contracts/bounty-chain/src/lib.rs', CHANGELOG_PATH],
     changelogContent: sampleChangelog(),
     commitMessages: 'feat(contract): add a backward compatible endpoint',
   });
@@ -60,7 +60,7 @@ function testAllowsNonBreakingContractChangesWithChangelogUpdate() {
 
 function testBreakingChangesRequireStructuredChangelogEntry() {
   const result = evaluateContractChangelogDiscipline({
-    changedFiles: ['contracts/earn-quest/src/storage.rs', CHANGELOG_PATH],
+    changedFiles: ['contracts/bounty-chain/src/storage.rs', CHANGELOG_PATH],
     changelogContent: sampleChangelog(),
     commitMessages:
       'feat(storage)!: split quest metadata\n\nBREAKING CHANGE: Storage layout changed and requires a migration.',
@@ -79,11 +79,11 @@ function testBreakingChangesRequireMetadataWhenCheckboxTriggersValidation() {
 
 #### Storage - Split metadata layout
 - **Impact**: Existing snapshots cannot be read without migration.
-- **Affected Files**: [storage.rs](contracts/earn-quest/src/storage.rs), [lib.rs](contracts/earn-quest/src/lib.rs)
+- **Affected Files**: [storage.rs](contracts/bounty-chain/src/storage.rs), [lib.rs](contracts/bounty-chain/src/lib.rs)
 - **Migration Required**: Run the storage migration script before deploying the new WASM.
 `);
   const result = evaluateContractChangelogDiscipline({
-    changedFiles: ['contracts/earn-quest/src/storage.rs', CHANGELOG_PATH],
+    changedFiles: ['contracts/bounty-chain/src/storage.rs', CHANGELOG_PATH],
     changelogContent: changelog,
     prBody:
       '## Type of Change\n- [x] Breaking change\n\nBREAKING CHANGE: Storage layout changed and requires migration.',
@@ -102,11 +102,11 @@ function testBreakingChangesPassWithStructuredEntryAndMetadata() {
 
 #### Storage - Split metadata layout
 - **Impact**: Existing snapshots cannot be read without migration.
-- **Affected Files**: [storage.rs](contracts/earn-quest/src/storage.rs), [lib.rs](contracts/earn-quest/src/lib.rs)
+- **Affected Files**: [storage.rs](contracts/bounty-chain/src/storage.rs), [lib.rs](contracts/bounty-chain/src/lib.rs)
 - **Migration Required**: Run the storage migration script before deploying the new WASM.
 `);
   const result = evaluateContractChangelogDiscipline({
-    changedFiles: ['contracts/earn-quest/src/storage.rs', CHANGELOG_PATH],
+    changedFiles: ['contracts/bounty-chain/src/storage.rs', CHANGELOG_PATH],
     changelogContent: changelog,
     prTitle: 'feat(storage)!: split metadata layout',
     prBody:
@@ -122,7 +122,7 @@ function testBreakingEntryValidatorRequiresAllBullets() {
 
 #### Events - Rename a topic
 - **Impact**: Downstream indexers break.
-- **Affected Files**: [events.rs](contracts/earn-quest/src/events.rs)
+- **Affected Files**: [events.rs](contracts/bounty-chain/src/events.rs)
 `);
   const result = validateBreakingEntries(invalid);
 

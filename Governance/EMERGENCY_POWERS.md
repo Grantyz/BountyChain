@@ -4,7 +4,7 @@ This document defines when a project member may make a decision outside the
 normal governance process to stop or contain an active emergency, what that
 person is and is not allowed to do, how long those powers last, and how the
 decision is ratified afterwards. It exists so that urgent action is possible
-without creating a standing path around StellarEarn's decision-making rules.
+without creating a standing path around BountyChain's decision-making rules.
 
 Emergency powers are an exception, not a mode of operation. They are narrow,
 time-bound, and always subject to retroactive ratification by the maintainers

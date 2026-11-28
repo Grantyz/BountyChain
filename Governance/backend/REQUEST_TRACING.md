@@ -1,7 +1,7 @@
 # Backend Request-Tracing and Correlation-ID Policy
 
 ## Overview
-This document defines the official request-tracing and correlation-ID policy for **EarnQuestOne/stellar_Earn**. Proper request tracing ensures full observability across distributed backend services, asynchronous workers, and external API integrations.
+This document defines the official request-tracing and correlation-ID policy for **Grantyz/BountyChain**. Proper request tracing ensures full observability across distributed backend services, asynchronous workers, and external API integrations.
 
 ---
 

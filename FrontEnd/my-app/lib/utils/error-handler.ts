@@ -1,4 +1,4 @@
-// Error handling utilities for the StellarEarn application
+// Error handling utilities for the BountyChain application
 
 import { mapApiError, type ApiDomain } from '@/lib/api/api-error-mapper';
 

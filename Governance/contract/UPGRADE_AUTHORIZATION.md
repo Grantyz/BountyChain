@@ -1,7 +1,7 @@
 # Contract Upgrade Authorization and Timelock Policy
 
 This policy defines the governance authorization and waiting-period process for
-upgrades to StellarEarn contracts. It complements the deployment, signing,
+upgrades to BountyChain contracts. It complements the deployment, signing,
 compatibility, and emergency policies in this directory; it does not define or
 implement the contract's upgrade mechanism.
 

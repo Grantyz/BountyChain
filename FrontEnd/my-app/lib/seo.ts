@@ -3,7 +3,7 @@ import { defaultLocale, locales, type Locale } from '@/lib/i18n/config';
 
 const LOCAL_SITE_URL = 'http://localhost:3000';
 
-export const SITE_NAME = 'StellarEarn';
+export const SITE_NAME = 'BountyChain';
 
 export function getSiteUrl(): string {
   const configuredUrl =

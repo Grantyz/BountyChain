@@ -19,7 +19,7 @@ describe('Notification templates (typed + engine rendering)', () => {
       get: jest.fn((key: string, defaultValue?: any) => {
         const values: Record<string, any> = {
           'email.appUrl': 'http://localhost:3000',
-          'email.from.name': 'Stellar Earn',
+          'email.from.name': 'BountyChain',
         };
         return values[key] ?? defaultValue;
       }),

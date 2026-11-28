@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document provides a comprehensive mapping of the Stellar Earn frontend architecture, detailing the relationship between application layers and data layers. It serves as the canonical reference for understanding how the frontend is structured, how data flows through the application, and how different layers interact.
+This document provides a comprehensive mapping of the BountyChain frontend architecture, detailing the relationship between application layers and data layers. It serves as the canonical reference for understanding how the frontend is structured, how data flows through the application, and how different layers interact.
 
 ## Architecture Principles
 
@@ -679,7 +679,7 @@ persist(
     notifications: state.notifications
   }),
   {
-    name: 'stellar-earn-store',
+    name: 'bountychain-store',
     storage: createJSONStorage(() => localStorage)
   }
 )
@@ -773,7 +773,7 @@ persist(
 
 ## Conclusion
 
-This architecture provides a robust foundation for the Stellar Earn frontend application. The clear separation of concerns, strong typing, and well-defined data flows enable maintainability, scalability, and developer productivity.
+This architecture provides a robust foundation for the BountyChain frontend application. The clear separation of concerns, strong typing, and well-defined data flows enable maintainability, scalability, and developer productivity.
 
 The mapping between application and data layers ensures that developers can easily understand how data flows through the system and where to make changes when adding new features or modifying existing ones.
 

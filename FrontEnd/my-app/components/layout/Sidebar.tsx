@@ -38,7 +38,7 @@ export function Sidebar({ collapsed = false }: SidebarProps) {
         </span>
         {!collapsed && (
           <span className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-            StellarEarn
+            BountyChain
           </span>
         )}
       </div>

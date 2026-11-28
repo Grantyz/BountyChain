@@ -1,11 +1,11 @@
 # Release and Versioning Policy
 
-This document describes how StellarEarn versions and ships releases, who is
+This document describes how BountyChain versions and ships releases, who is
 authorized to approve them, and how the process is recorded.
 
 ## Versioning scheme
 
-StellarEarn follows [Semantic Versioning 2.0.0](https://semver.org/):
+BountyChain follows [Semantic Versioning 2.0.0](https://semver.org/):
 
 - **MAJOR** – incompatible API or contract changes that require consumer
   action (migration guide required).

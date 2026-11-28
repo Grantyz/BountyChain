@@ -18,7 +18,7 @@ test.describe('Quest Browsing Flow', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.setItem(
-        'stellar_earn_analytics_consent',
+        'bountychain_analytics_consent',
         JSON.stringify({ status: 'denied', version: '1' })
       );
     });

@@ -2,14 +2,14 @@
 
 **Status:** Active  
 **Owner:** Backend maintainers  
-**Applies to:** StellarEarn REST API (`BackEnd/`, served under `/api`)  
+**Applies to:** BountyChain REST API (`BackEnd/`, served under `/api`)  
 **Related:** [Backend README](./README.md) · [OpenAPI / Swagger](http://localhost:3001/api/docs) · [Module API Reference](./module-apis.md)
 
 ---
 
 ## 1. Why This Policy Exists
 
-The StellarEarn API is consumed by:
+The BountyChain API is consumed by:
 
 - The first-party web frontend (`FrontEnd/my-app/lib/api/*`)
 - Future mobile clients, partner integrations, and automation scripts

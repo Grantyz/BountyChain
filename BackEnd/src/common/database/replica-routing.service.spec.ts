@@ -70,7 +70,7 @@ describe('ReplicaRoutingService', () => {
     it('connects to replica when env vars are provided', async () => {
       process.env.DB_REPLICA_HOST = 'replica.example.com';
       process.env.DB_REPLICA_PORT = '5433';
-      process.env.DB_REPLICA_NAME = 'stellar_earn_replica';
+      process.env.DB_REPLICA_NAME = 'bountychain_replica';
       process.env.DB_REPLICA_USER = 'readonly';
       process.env.DB_REPLICA_PASSWORD = 'secret';
 
@@ -84,7 +84,7 @@ describe('ReplicaRoutingService', () => {
 
     it('returns replica-backed repository when replica is available', async () => {
       process.env.DB_REPLICA_HOST = 'replica.example.com';
-      process.env.DB_REPLICA_NAME = 'stellar_earn_replica';
+      process.env.DB_REPLICA_NAME = 'bountychain_replica';
       process.env.DB_REPLICA_USER = 'readonly';
       process.env.DB_REPLICA_PASSWORD = 'secret';
 
@@ -115,7 +115,7 @@ describe('ReplicaRoutingService', () => {
 
     it('cleans up replica connection on destroy', async () => {
       process.env.DB_REPLICA_HOST = 'replica.example.com';
-      process.env.DB_REPLICA_NAME = 'stellar_earn_replica';
+      process.env.DB_REPLICA_NAME = 'bountychain_replica';
       process.env.DB_REPLICA_USER = 'readonly';
       process.env.DB_REPLICA_PASSWORD = 'secret';
 

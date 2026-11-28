@@ -25,7 +25,7 @@ export class TotpService {
   private readonly issuer: string;
 
   constructor(private readonly configService: ConfigService) {
-    this.issuer = this.configService.get<string>('TOTP_ISSUER', 'StellarEarn');
+    this.issuer = this.configService.get<string>('TOTP_ISSUER', 'BountyChain');
 
     // Allow ±1 step window to handle minor clock drift between client and server
     authenticator.options = { window: 1 };

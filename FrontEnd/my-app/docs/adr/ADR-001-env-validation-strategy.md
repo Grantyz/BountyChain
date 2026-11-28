@@ -6,7 +6,7 @@
 
 ## Context
 
-The StellarEarn frontend is a Next.js application that consumes environment variables in two distinct contexts:
+The BountyChain frontend is a Next.js application that consumes environment variables in two distinct contexts:
 
 1. **`NEXT_PUBLIC_*` variables** — inlined by the Next.js compiler at build time into the client bundle. Dynamic access via `process.env[name]` returns `undefined` in the browser; only static references (e.g. `process.env.NEXT_PUBLIC_API_BASE_URL`) are replaced.
 2. **Server-only variables** (e.g. `E2E_BASE_URL`) — available at runtime on the Node.js server but never sent to the browser.

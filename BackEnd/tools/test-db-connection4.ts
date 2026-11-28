@@ -4,7 +4,7 @@ async function testConnection() {
   // Try common PostgreSQL defaults
   console.log('Trying with username: postgres, password: postgres...');
   const client1 = new Client({
-    connectionString: 'postgresql://postgres:postgres@localhost:5432/stellar_earn',
+    connectionString: 'postgresql://postgres:postgres@localhost:5432/bountychain',
   });
 
   try {
@@ -21,7 +21,7 @@ async function testConnection() {
     // Try with postgres user and no password (if configured for trust authentication)
     console.log('\nTrying with username: postgres, password: (none)...');
     const client2 = new Client({
-      connectionString: 'postgresql://postgres:@localhost:5432/stellar_earn',
+      connectionString: 'postgresql://postgres:@localhost:5432/bountychain',
     });
     
     try {
@@ -38,7 +38,7 @@ async function testConnection() {
       console.log('\nPlease check your PostgreSQL installation:');
       console.log('- Is PostgreSQL installed and running?');
       console.log('- What are the correct credentials?');
-      console.log('- Is the stellar_earn database created?');
+      console.log('- Is the bountychain database created?');
       console.log('- Check pg_hba.conf for authentication method');
     }
   } finally {

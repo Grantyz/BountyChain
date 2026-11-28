@@ -59,7 +59,7 @@ export class AppWebsocketGateway
       await this.wsService.restoreSubscriptions(client);
 
       client.emit('connected', {
-        message: 'Connected to StellarEarn WebSocket',
+        message: 'Connected to BountyChain WebSocket',
         socketId: client.id,
         user: client.data.user,
         timestamp: new Date().toISOString(),

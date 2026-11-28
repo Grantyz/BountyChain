@@ -1,6 +1,6 @@
 # Backend Authentication and Session Policy
 
-This policy defines how StellarEarn authenticates users and services, how long
+This policy defines how BountyChain authenticates users and services, how long
 credentials remain valid, and how sessions are invalidated. It applies to the
 NestJS API, wallet-signature login, refresh-token rotation, administrative
 sessions, and machine credentials.

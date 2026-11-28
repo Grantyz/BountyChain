@@ -14,7 +14,7 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  *   2. Creates a unique index on (tenantId, resourceType, periodStart) so the
  *      upsert-style inserts are truly atomic.
  *
- * See https://github.com/EarnQuestOne/stellar_Earn/issues/1904
+ * See https://github.com/Grantyz/BountyChain/issues/1904
  */
 export class AddQuotaUsageUniqueIndex1820000000100 implements MigrationInterface {
   name = 'AddQuotaUsageUniqueIndex1820000000100';

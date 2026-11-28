@@ -2,14 +2,14 @@
 
 ## Purpose
 
-This document describes how top-level leadership works at StellarEarn: is there
+This document describes how top-level leadership works at BountyChain: is there
 a council, a lead, or neither, who is accountable for what, and how
 accountability is renewed. It complements [CHARTER.md](CHARTER.md) (authority),
 [TSC.md](TSC.md) (technical authority), and [ROLES.md](ROLES.md) (role matrix).
 
 ## The model at a glance
 
-StellarEarn uses a **maintainer collective with a rotating facilitator**, not a
+BountyChain uses a **maintainer collective with a rotating facilitator**, not a
 board and not a single owner.
 
 - **The council** is the set of maintainers, acting together as the

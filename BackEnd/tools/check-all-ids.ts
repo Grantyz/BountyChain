@@ -4,12 +4,12 @@ async function checkAllIds() {
   console.log('Checking all ids in typeorm_migrations...');
   
   const client = new Client({
-    connectionString: 'postgresql://postgres:000000@localhost:5432/stellar_earn',
+    connectionString: 'postgresql://postgres:000000@localhost:5432/bountychain',
   });
 
   try {
     await client.connect();
-    console.log('✅ Connected to stellar_earn database');
+    console.log('✅ Connected to bountychain database');
     
     // Get all ids and names
     try {

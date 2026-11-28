@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Dependency Audit Script for stellar_Earn
+# Dependency Audit Script for BountyChain
 # This script performs comprehensive dependency security checks
 
 set -e
@@ -62,7 +62,7 @@ install_cargo_tools() {
 
 # Function to audit Rust dependencies
 audit_rust_dependencies() {
-    local contract_dir="contracts/earn-quest"
+    local contract_dir="contracts/bounty-chain"
     
     if [ ! -d "$contract_dir" ]; then
         print_error "Contract directory $contract_dir not found"
@@ -164,32 +164,32 @@ generate_report() {
 # Dependency Audit Report
 
 **Generated:** $(date)
-**Repository:** stellar_Earn
+**Repository:** BountyChain
 
 ## Executive Summary
 
-This report contains the results of comprehensive dependency security audits for the stellar_Earn project.
+This report contains the results of comprehensive dependency security audits for the BountyChain project.
 
 ## Rust Dependencies Audit
 
 ### Cargo Audit Results
 \`\`\`
-$(cd contracts/earn-quest && cargo audit 2>&1 || echo "Audit completed with issues")
+$(cd contracts/bounty-chain && cargo audit 2>&1 || echo "Audit completed with issues")
 \`\`\`
 
 ### Cargo Deny Advisory Results
 \`\`\`
-$(cd contracts/earn-quest && cargo deny check advisories 2>&1 || echo "Deny check completed with issues")
+$(cd contracts/bounty-chain && cargo deny check advisories 2>&1 || echo "Deny check completed with issues")
 \`\`\`
 
 ### Cargo Deny License Results
 \`\`\`
-$(cd contracts/earn-quest && cargo deny check licenses 2>&1 || echo "License check completed with issues")
+$(cd contracts/bounty-chain && cargo deny check licenses 2>&1 || echo "License check completed with issues")
 \`\`\`
 
 ### Outdated Dependencies
 \`\`\`
-$(cd contracts/earn-quest && cargo outdated 2>&1 || echo "Outdated check completed")
+$(cd contracts/bounty-chain && cargo outdated 2>&1 || echo "Outdated check completed")
 \`\`\`
 
 ## Node.js Dependencies Audit
@@ -232,7 +232,7 @@ fix_dependencies() {
     print_status "Attempting to fix common dependency issues..."
     
     # Fix Rust dependencies
-    cd contracts/earn-quest
+    cd contracts/bounty-chain
     
     # Update dependencies
     print_status "Updating Rust dependencies..."
@@ -260,7 +260,7 @@ fix_dependencies() {
 
 # Main execution
 main() {
-    print_status "Starting comprehensive dependency audit for stellar_Earn..."
+    print_status "Starting comprehensive dependency audit for BountyChain..."
     
     # Install tools
     install_cargo_tools

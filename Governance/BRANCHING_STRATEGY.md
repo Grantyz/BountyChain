@@ -1,6 +1,6 @@
 # Branching Strategy
 
-This document describes the branches used in the StellarEarn repository, their
+This document describes the branches used in the BountyChain repository, their
 purpose, naming conventions, and the flow between them.
 
 ## Primary branches

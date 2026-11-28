@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document defines the formal conflict resolution framework and escalation ladder for the StellarEarn project. Technical, procedural, or interpersonal disagreements can arise during project governance, pull-request reviews, architecture decisions, or community interactions. This policy establishes a structured, transparent, and timely path to resolve conflicts constructively while preserving project velocity and healthy community standards.
+This document defines the formal conflict resolution framework and escalation ladder for the BountyChain project. Technical, procedural, or interpersonal disagreements can arise during project governance, pull-request reviews, architecture decisions, or community interactions. This policy establishes a structured, transparent, and timely path to resolve conflicts constructively while preserving project velocity and healthy community standards.
 
 ## Principles
 

@@ -72,7 +72,7 @@ describe('ThemeProvider - Hydration Safety', () => {
 
   it('should sync with localStorage after hydration', async () => {
     // Set localStorage before render
-    localStorage.setItem('stellar_earn_theme', 'dark');
+    localStorage.setItem('bountychain_theme', 'dark');
 
     render(
       <ThemeProvider>
@@ -111,7 +111,7 @@ describe('ThemeProvider - Hydration Safety', () => {
     });
 
     // Verify localStorage updated
-    expect(localStorage.getItem('stellar_earn_theme')).toBe('dark');
+    expect(localStorage.getItem('bountychain_theme')).toBe('dark');
   });
 
   it('should handle localStorage errors gracefully', async () => {

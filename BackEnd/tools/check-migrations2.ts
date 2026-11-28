@@ -4,12 +4,12 @@ async function checkMigrations() {
   console.log('Checking which migrations have been applied...');
   
   const client = new Client({
-    connectionString: 'postgresql://postgres:000000@localhost:5432/stellar_earn',
+    connectionString: 'postgresql://postgres:000000@localhost:5432/bountychain',
   });
 
   try {
     await client.connect();
-    console.log('✅ Connected to stellar_earn database');
+    console.log('✅ Connected to bountychain database');
     
     // Get list of applied migrations
     try {

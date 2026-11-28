@@ -1,12 +1,12 @@
 # Sponsorship Acceptance Policy
 
-This document defines the criteria and process for accepting sponsorships for the StellarEarn project. Sponsorships are distinct from grants: sponsors provide funding or in-kind support in exchange for defined visibility, while grants are awarded to advance project goals without commercial reciprocity.
+This document defines the criteria and process for accepting sponsorships for the BountyChain project. Sponsorships are distinct from grants: sponsors provide funding or in-kind support in exchange for defined visibility, while grants are awarded to advance project goals without commercial reciprocity.
 
 ## Acceptance Criteria
 
 A sponsorship is accepted only when all of the following are met:
 
-- **Mission alignment**: The sponsor's values and business do not conflict with StellarEarn's mission, Code of Conduct, or the interests of the Stellar ecosystem.
+- **Mission alignment**: The sponsor's values and business do not conflict with BountyChain's mission, Code of Conduct, or the interests of the Stellar ecosystem.
 - **No editorial control**: The sponsor does not receive influence over technical roadmap, governance decisions, or personnel matters.
 - **Transparency**: The sponsorship terms (amount or value, duration, deliverables) are recorded in a public agreement or disclosed in the project's financial transparency reports.
 - **Brand usage**: Sponsor logo and name may appear only in agreed-upon locations (e.g., README sponsors section, event materials, website footer). No implied endorsement of the sponsor's products or services.

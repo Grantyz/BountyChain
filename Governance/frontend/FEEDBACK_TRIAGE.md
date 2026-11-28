@@ -1,6 +1,6 @@
 # Frontend User-Feedback Triage Process
 
-This process defines how user feedback about the StellarEarn frontend is
+This process defines how user feedback about the BountyChain frontend is
 collected, labelled, routed, and resolved. It covers in-app feedback, support
 conversations, GitHub issues, community channels, accessibility reports, and
 feedback received during beta programs.

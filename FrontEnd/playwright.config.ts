@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * StellarEarn – Optimised Playwright configuration
+ * BountyChain – Optimised Playwright configuration
  * Issue #399 | Close #399
  *
  * Key improvements over the default config:

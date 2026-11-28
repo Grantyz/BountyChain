@@ -3,7 +3,7 @@
 ## Purpose
 
 This document defines how a new subproject is proposed, incubated, and
-accepted under the StellarEarn umbrella. It exists so that new work items have
+accepted under the BountyChain umbrella. It exists so that new work items have
 a well-defined home with clear expectations, instead of starting informally
 and drifting.
 

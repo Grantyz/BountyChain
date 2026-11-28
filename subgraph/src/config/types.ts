@@ -1,7 +1,7 @@
 // =============================================================================
-// TypeScript types for all EarnQuest contract events
+// TypeScript types for all BountyChain contract events
 // =============================================================================
-// Mirrors the event data structures from contracts/earn-quest/src/events.rs
+// Mirrors the event data structures from contracts/bounty-chain/src/events.rs
 // =============================================================================
 
 // ── Enum types ────────────────────────────────────────────────────────────────

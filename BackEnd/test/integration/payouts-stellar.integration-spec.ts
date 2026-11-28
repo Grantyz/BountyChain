@@ -39,7 +39,7 @@ describe('Payouts-Stellar Integration', () => {
           port: parseInt(process.env.DB_PORT || '5432'),
           username: process.env.DB_USERNAME || 'postgres',
           password: process.env.DB_PASSWORD || 'password',
-          database: process.env.DB_DATABASE || 'stellar_earn_test_integration',
+          database: process.env.DB_DATABASE || 'bountychain_test_integration',
           entities: [Payout, User],
           autoLoadEntities: true,
           synchronize: false,

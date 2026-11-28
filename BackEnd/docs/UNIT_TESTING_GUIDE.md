@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document outlines best practices for writing comprehensive unit tests for the StellarEarn backend service. Following these guidelines will ensure maintainable, reliable, and effective test coverage.
+This document outlines best practices for writing comprehensive unit tests for the BountyChain backend service. Following these guidelines will ensure maintainable, reliable, and effective test coverage.
 
 ## Table of Contents
 

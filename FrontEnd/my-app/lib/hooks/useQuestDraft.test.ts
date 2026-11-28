@@ -7,7 +7,7 @@ import {
   defaultQuestWizardData,
 } from '@/lib/schemas/quest.schema';
 
-const STORAGE_KEY = 'stellar_earn_quest_wizard_draft_v1';
+const STORAGE_KEY = 'stellar_bounty_chain_wizard_draft_v1';
 
 describe('useQuestDraft', () => {
   beforeEach(() => {

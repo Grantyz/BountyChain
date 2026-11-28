@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the rollback strategy for failed contract upgrade deployments on the EarnQuest platform.
+This document describes the rollback strategy for failed contract upgrade deployments on the BountyChain platform.
 
 Soroban smart contracts on Stellar are upgradeable — the contract code (WASM) can be replaced while preserving all on-chain storage and state. However, a failed or buggy upgrade can leave the contract in an unusable state. This rollback strategy ensures you can always recover.
 

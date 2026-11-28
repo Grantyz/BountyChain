@@ -1,7 +1,7 @@
 # Backend Rate-Limiting and Quota Governance
 
 This policy defines default rate limits, per-tier quotas, and the approval path
-for exceptions in StellarEarn backend services. It applies to public API routes,
+for exceptions in BountyChain backend services. It applies to public API routes,
 authenticated endpoints, authentication flows, webhooks, and outbound provider
 calls.
 

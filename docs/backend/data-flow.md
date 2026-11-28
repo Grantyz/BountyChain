@@ -1,6 +1,6 @@
 # Data Flow &amp; Diagrams
  
-How a unit of work moves through the StellarEarn backend. All diagrams are [Mermaid](https://mermaid.js.org/) and render on GitHub as-is.
+How a unit of work moves through the BountyChain backend. All diagrams are [Mermaid](https://mermaid.js.org/) and render on GitHub as-is.
  
 ---
  

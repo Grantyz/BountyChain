@@ -1,6 +1,6 @@
 # Frontend Offline and PWA Support Policy
 
-This policy defines what StellarEarn's progressive web app may do offline, how
+This policy defines what BountyChain's progressive web app may do offline, how
 the service worker is updated, and which data must never be cached. It applies to
 the Next.js application in `FrontEnd/my-app`, its web manifest, and every service
 worker or offline fallback shipped with the frontend.

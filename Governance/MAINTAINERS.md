@@ -3,7 +3,7 @@
 ## Purpose
 
 This document is the single source of truth for who currently maintains the
-StellarEarn repository and which areas each maintainer is responsible for. It
+BountyChain repository and which areas each maintainer is responsible for. It
 complements `.github/CODEOWNERS`, which remains the code-level source of truth
 for automated review assignment on every path.
 

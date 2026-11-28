@@ -1,4 +1,4 @@
-import { StellarEarn } from '@contracts/earn-quest/bindings/index';
+import { BountyChain } from '@contracts/bounty-chain/bindings/index';
 import { env } from '@/lib/config/env';
 
 export interface ClaimResult {
@@ -9,7 +9,7 @@ export interface ClaimResult {
   timestamp: string;
 }
 
-export async function createStellarEarnClient(): Promise<StellarEarn> {
+export async function createBountyChainClient(): Promise<BountyChain> {
   const rpcUrl = env.sorobanRpcUrl();
   const contractId = env.contractId();
 
@@ -20,7 +20,7 @@ export async function createStellarEarnClient(): Promise<StellarEarn> {
     throw new Error('CONTRACT_ID is not configured');
   }
 
-  const client = new StellarEarn({ rpcUrl, contractId });
+  const client = new BountyChain({ rpcUrl, contractId });
   await client.connect();
   return client;
 }
@@ -34,7 +34,7 @@ export async function claimReward(
   contractId?: string
 ): Promise<ClaimResult> {
   try {
-    const client = new StellarEarn({
+    const client = new BountyChain({
       rpcUrl: rpcUrl ?? env.sorobanRpcUrl(),
       contractId: contractId ?? env.contractId(),
     });

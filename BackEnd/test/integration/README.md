@@ -1,6 +1,6 @@
 # Integration Tests
 
-This directory contains integration tests that verify the interaction between multiple modules in the Stellar Earn application.
+This directory contains integration tests that verify the interaction between multiple modules in the BountyChain application.
 
 ## Overview
 
@@ -36,7 +36,7 @@ Integration tests ensure that different parts of the application work together c
 ### Prerequisites
 
 1. Ensure PostgreSQL is running
-2. Create a test database: `stellar_earn_test_integration`
+2. Create a test database: `bountychain_test_integration`
 3. Copy `.env.test` from `.env.example` and configure test database settings
 
 ### Commands
@@ -57,7 +57,7 @@ npm run test:integration -- --watch
 
 ## Test Database
 
-Integration tests use a separate database (`stellar_earn_test_integration`) to avoid interfering with development data. The database is:
+Integration tests use a separate database (`bountychain_test_integration`) to avoid interfering with development data. The database is:
 
 - Dropped and recreated before each test run
 - Synchronized with entities automatically

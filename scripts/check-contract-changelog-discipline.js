@@ -3,9 +3,9 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const CHANGELOG_PATH = 'contracts/earn-quest/CHANGELOG.md';
-const CONTRACT_IMPLEMENTATION_PREFIXES = ['contracts/earn-quest/src/'];
-const CONTRACT_IMPLEMENTATION_FILES = new Set(['contracts/earn-quest/Cargo.toml']);
+const CHANGELOG_PATH = 'contracts/bounty-chain/CHANGELOG.md';
+const CONTRACT_IMPLEMENTATION_PREFIXES = ['contracts/bounty-chain/src/'];
+const CONTRACT_IMPLEMENTATION_FILES = new Set(['contracts/bounty-chain/Cargo.toml']);
 const ZERO_SHA_PATTERN = /^0+$/;
 
 function normalizePath(filePath) {
@@ -124,7 +124,7 @@ function validateBreakingEntries(changelogContent) {
   if (!unreleasedSection) {
     return {
       ok: false,
-      errors: ['contracts/earn-quest/CHANGELOG.md must include an `## [Unreleased]` section.'],
+      errors: ['contracts/bounty-chain/CHANGELOG.md must include an `## [Unreleased]` section.'],
     };
   }
 
@@ -180,7 +180,7 @@ function evaluateContractChangelogDiscipline({
 
   if (!wasChangelogUpdated(normalizedFiles)) {
     errors.push(
-      'Contract implementation changes require an update to contracts/earn-quest/CHANGELOG.md in the same PR.'
+      'Contract implementation changes require an update to contracts/bounty-chain/CHANGELOG.md in the same PR.'
     );
   }
 

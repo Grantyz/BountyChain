@@ -3,7 +3,7 @@
 On-chain contracts cannot be deleted. **Deprecation** tells integrators and users to
 stop relying on a deployment; **sunset** is the controlled wind-down before that
 deployment is treated as **retired** (frozen, replaced, and no longer supported).
-This policy applies to StellarEarn Soroban contracts and their published deployment
+This policy applies to BountyChain Soroban contracts and their published deployment
 addresses.
 
 - **Owner:** Contract maintainers, with the security team
@@ -27,7 +27,7 @@ contract deployments** and their retirement on chain.
 
 ## Definitions
 
-- **Contract version** — A named release line (for example `earn-quest v2`) bound to
+- **Contract version** — A named release line (for example `bounty-chain v2`) bound to
   an immutable wasm hash and one or more network deployment addresses recorded in
   DEPLOY_PROVENANCE.md.
 - **Deprecated** — The deployment remains callable, but maintainers announce that new

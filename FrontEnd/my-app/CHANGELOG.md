@@ -4,7 +4,7 @@
 
 # Frontend Changelog
 
-All notable changes to the **StellarEarn Frontend** (`FrontEnd/my-app`) are
+All notable changes to the **BountyChain Frontend** (`FrontEnd/my-app`) are
 documented in this file.
 
 The format is based on
@@ -54,11 +54,11 @@ _None yet._
 
 ### 鉁� Added
 
-- **Skeleton loading states for async card grids** ([FE-050](https://github.com/Kappa16/stellar_Earn/issues/050)).
+- **Skeleton loading states for async card grids** ([FE-050](https://github.com/Kappa16/BountyChain/issues/050)).
   - Improved user experience with loading state indicators while fetching data.
   - Enhanced API client and validation modules for better async handling.
 - **Frontend changelog policy** for breaking type / model changes
-  ([FE-068](https://github.com/Kappa16/stellar_Earn/issues/068)).
+  ([FE-068](https://github.com/Kappa16/BountyChain/issues/068)).
     - New canonical `FrontEnd/my-app/CHANGELOG.md` (this file).
       - New policy document at
           [`docs/TYPE_CHANGES_POLICY.md`](./docs/TYPE_CHANGES_POLICY.md).
@@ -69,7 +69,7 @@ _None yet._
                           `npm run changelog:check` and the
                               [`frontend-changelog.yml`](../../.github/workflows/frontend-changelog.yml)
                                   workflow.
-- **React Query (`@tanstack/react-query`) integration for server-state caching** ([#2034](https://github.com/EarnQuestOne/stellar_Earn/issues/2034)).
+- **React Query (`@tanstack/react-query`) integration for server-state caching** ([#2034](https://github.com/Grantyz/BountyChain/issues/2034)).
   - Installed `@tanstack/react-query` v5 and wired a shared `QueryClient` into `RootProviders` so all hooks share one in-memory cache.
   - `lib/query/client.ts` - pre-configured `QueryClient` (60 s stale, 5 min gc, 2 retries, no window-focus refetch by default).
   - `lib/query/keys.ts` - centralized key factories for quests, submissions, reputation, user stats, and profile enabling targeted cache invalidation.
@@ -87,12 +87,12 @@ _None yet._
   | Navigate away and back within stale window | 1 GET `/quests` on each visit | 0 (served from cache; background revalidation only after 2 min) |
   | Filter change (new query key) | 1 GET `/quests` | 1 GET `/quests` (no change; each distinct key still fetches once) |
 
-- **`lib/api/submissions.ts` — `submitProof` helper** ([#1688](https://github.com/EarnQuestOne/stellar_Earn/issues/1688)).
+- **`lib/api/submissions.ts` — `submitProof` helper** ([#1688](https://github.com/Grantyz/BountyChain/issues/1688)).
   - New exported function that wraps the upload-then-create flow for quest proof submission.
   - For file proofs larger than 5 MB, calls `uploadProofFile` first (with progress tracking via XHR) then forwards the resulting IPFS URL to `createSubmission`; smaller proofs are inlined directly.
   - Consumed by the new `components/submission/SubmissionForm` multi-step form component.
 
-- **Admin quest table pagination + memoized rows** ([#2166](https://github.com/EarnQuestOne/stellar_Earn/issues/2166)).
+- **Admin quest table pagination + memoized rows** ([#2166](https://github.com/Grantyz/BountyChain/issues/2166)).
   - `components/admin/QuestTable.tsx` now paginates client-side (10 / 25 / 50 / 100 rows per page) instead of rendering every quest at once, with Previous / Next controls and a page-range readout.
   - Rows are extracted into a `React.memo`'d `QuestTableRow` and `QuestRowActions` is memoized; row action callbacks are stabilized with `useCallback` so a single checkbox toggle or sort change no longer rebuilds every row.
   - Added a benchmark harness (`scripts/benchmarks/quest-table.render.bench.tsx`, run via `npm run benchmark:quest-table`) with before/after measurements committed under `scripts/benchmarks/results/`.
@@ -173,4 +173,4 @@ _None yet._
 
                                                                           ---
 
-                                                                          [Unreleased]: https://github.com/Kappa16/stellar_Earn/compare/HEAD
+                                                                          [Unreleased]: https://github.com/Kappa16/BountyChain/compare/HEAD

@@ -1,5 +1,5 @@
 /**
- * Robust date parsing and formatting utilities for StellarEarn.
+ * Robust date parsing and formatting utilities for BountyChain.
  *
  * All functions accept arbitrary input and apply guardrails so callers
  * never have to handle NaN dates, null/undefined values, or thrown

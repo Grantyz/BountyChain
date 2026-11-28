@@ -38,7 +38,7 @@ export const ApiUnreachableFallback: React.FC<ApiUnreachableFallbackProps> = ({
       </h2>
 
       <p className="text-gray-600 dark:text-gray-300 mb-2 max-w-md">
-        We could not reach the StellarEarn API. You might still be able to
+        We could not reach the BountyChain API. You might still be able to
         browse cached content, but actions like submitting quests or claiming
         rewards are unavailable until the connection is restored.
       </p>

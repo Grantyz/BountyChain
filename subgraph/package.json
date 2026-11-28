@@ -1,7 +1,7 @@
 {
-  "name": "stellar-earn-subgraph",
+  "name": "bountychain-subgraph",
   "version": "1.0.0",
-  "description": "Subgraph indexer for EarnQuest Soroban contract events on Stellar",
+  "description": "Subgraph indexer for BountyChain Soroban contract events on Stellar",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",

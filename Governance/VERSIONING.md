@@ -1,11 +1,11 @@
 # Semantic Versioning Policy
 
-This document defines how StellarEarn increments version numbers, uses
+This document defines how BountyChain increments version numbers, uses
 pre-release and build metadata, and communicates version meaning to consumers.
 
 ## Adopted standard
 
-StellarEarn follows [Semantic Versioning 2.0.0](https://semver.org/) (SemVer).
+BountyChain follows [Semantic Versioning 2.0.0](https://semver.org/) (SemVer).
 A version number takes the form `MAJOR.MINOR.PATCH`, optionally followed by a
 pre-release identifier and build metadata:
 
@@ -57,7 +57,7 @@ Reset PATCH to 0 when MAJOR or MINOR is incremented.
 ## Pre-release identifiers
 
 Pre-release versions are denoted by appending a hyphen and a dot-separated
-sequence of identifiers after the PATCH component. StellarEarn uses the
+sequence of identifiers after the PATCH component. BountyChain uses the
 following identifiers in order:
 
 | Identifier | Meaning |
@@ -76,7 +76,7 @@ Pre-release versions have lower precedence than the associated release:
 
 Build metadata is appended after a `+` sign (e.g. `1.2.0+20260901.sha.a1b2c3`).
 Build metadata is informational only and must not be used to determine version
-precedence. StellarEarn uses build metadata only in CI artefacts; published
+precedence. BountyChain uses build metadata only in CI artefacts; published
 release tags never include a `+` component.
 
 ## Version precedence and comparison

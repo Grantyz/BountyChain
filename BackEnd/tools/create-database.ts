@@ -13,14 +13,14 @@ async function createDatabase() {
     await client.connect();
     console.log('Connected to PostgreSQL server');
     
-    // Create stellar_earn database
-    await client.query('CREATE DATABASE stellar_earn;');
-    console.log('✅ Database "stellar_earn" created successfully!');
+    // Create bountychain database
+    await client.query('CREATE DATABASE bountychain;');
+    console.log('✅ Database "bountychain" created successfully!');
     
   } catch (error) {
     console.error('❌ Error creating database:', error);
     if (error.code === '42P04') {
-      console.log('⚠️  Database "stellar_earn" already exists');
+      console.log('⚠️  Database "bountychain" already exists');
     }
   } finally {
     await client.end();

@@ -27,7 +27,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
-CONTRACT_DIR="${PROJECT_ROOT}/contracts/earn-quest"
+CONTRACT_DIR="${PROJECT_ROOT}/contracts/bounty-chain"
 SNAPSHOT_DIR="${SCRIPT_DIR}/.snapshots"
 
 # -- Defaults -----------------------------------------------------------------
@@ -281,7 +281,7 @@ perform_rollback() {
       cd "$CONTRACT_DIR"
       cargo build --release --target wasm32-unknown-unknown
 
-      wasm_path="${CONTRACT_DIR}/target/wasm32-unknown-unknown/release/earn_quest.wasm"
+      wasm_path="${CONTRACT_DIR}/target/wasm32-unknown-unknown/release/bounty_chain.wasm"
       
       # Restore current state
       git -C "$PROJECT_ROOT" checkout HEAD -- contracts/
@@ -366,7 +366,7 @@ perform_rollback() {
   warn "Next steps:"
   echo "  1. Investigate why the upgrade failed"
   echo "  2. Fix the issue in the contract code"
-  echo "  3. Run tests: cd contracts/earn-quest && cargo test"
+  echo "  3. Run tests: cd contracts/bounty-chain && cargo test"
   echo "  4. Re-deploy when ready: ./deploy-contract.sh --upgrade"
 }
 
@@ -374,7 +374,7 @@ perform_rollback() {
 # MAIN
 # =============================================================================
 
-section "EarnQuest Contract Rollback Manager"
+section "BountyChain Contract Rollback Manager"
 
 if [[ "$LIST_SNAPSHOTS" == true ]]; then
   list_snapshots
@@ -388,9 +388,9 @@ fi
 
 if [[ "$SNAPSHOT_ONLY" == true ]]; then
   info "Saving current deployment snapshot..."
-  WASM_PATH="${CONTRACT_DIR}/target/wasm32-unknown-unknown/release/earn_quest.optimized.wasm"
+  WASM_PATH="${CONTRACT_DIR}/target/wasm32-unknown-unknown/release/bounty_chain.optimized.wasm"
   if [[ ! -f "$WASM_PATH" ]]; then
-    WASM_PATH="${CONTRACT_DIR}/target/wasm32-unknown-unknown/release/earn_quest.wasm"
+    WASM_PATH="${CONTRACT_DIR}/target/wasm32-unknown-unknown/release/bounty_chain.wasm"
   fi
   save_snapshot "${EXISTING_CONTRACT_ID:-}" "$WASM_PATH" "manual"
   exit 0

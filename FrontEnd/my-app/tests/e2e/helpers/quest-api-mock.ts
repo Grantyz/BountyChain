@@ -5,7 +5,7 @@ export const MOCK_PUBLIC_QUEST: QuestResponse = {
   id: 'quest-public-1',
   contractQuestId: '1',
   title: 'Documentation Quest',
-  description: 'Write documentation for the StellarEarn platform.',
+  description: 'Write documentation for the BountyChain platform.',
   category: 'Docs',
   difficulty: 'beginner',
   rewardAmount: '100',

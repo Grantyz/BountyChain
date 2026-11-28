@@ -163,7 +163,7 @@ export function WalletConnectionModal() {
                         Connect Wallet
                       </h2>
                       <p className="mt-2 text-sm text-zinc-500 dark:text-dark-muted">
-                        Choose your preferred wallet to continue to StellarEarn
+                        Choose your preferred wallet to continue to BountyChain
                       </p>
                     </div>
 

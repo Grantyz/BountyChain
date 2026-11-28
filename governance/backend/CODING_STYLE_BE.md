@@ -1,7 +1,7 @@
 # Backend Coding-Style and Linting Governance
 
 ## Overview
-This document defines the official coding-style, formatting, and static analysis (linting) standards for backend services in **EarnQuestOne/stellar_Earn**. Enforcing consistent code standards ensures high maintainability, reduces cognitive overhead, and prevents common runtime errors across microservices and Stellar blockchain integration modules.
+This document defines the official coding-style, formatting, and static analysis (linting) standards for backend services in **Grantyz/BountyChain**. Enforcing consistent code standards ensures high maintainability, reduces cognitive overhead, and prevents common runtime errors across microservices and Stellar blockchain integration modules.
 
 ---
 

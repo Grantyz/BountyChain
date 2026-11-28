@@ -40,7 +40,7 @@ describe('Email-Notifications Integration', () => {
           port: parseInt(process.env.DB_PORT || '5432'),
           username: process.env.DB_USERNAME || 'postgres',
           password: process.env.DB_PASSWORD || 'password',
-          database: process.env.DB_DATABASE || 'stellar_earn_test_integration',
+          database: process.env.DB_DATABASE || 'bountychain_test_integration',
           entities: [User, Notification],
           autoLoadEntities: true,
           synchronize: false,
@@ -306,7 +306,7 @@ describe('Email-Notifications Integration', () => {
         userId: user.id,
         type: NotificationType.INFO,
         title: 'Welcome!',
-        message: 'Welcome to Stellar Earn platform.',
+        message: 'Welcome to BountyChain platform.',
         metadata: { welcomeBonus: 10 },
         read: false,
       });

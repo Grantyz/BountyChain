@@ -1,6 +1,6 @@
 # Frontend Empty-State and Loading-State Policy
 
-This policy defines the states every data-driven view in the StellarEarn
+This policy defines the states every data-driven view in the BountyChain
 frontend must support: loading, empty, error, partial, offline, and
 unauthorized. It applies to the Next.js application in `FrontEnd/my-app` and to
 every component that fetches or displays remote data.

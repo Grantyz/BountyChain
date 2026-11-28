@@ -1,6 +1,6 @@
 # Frontend Build Reproducibility Policy
 
-This policy defines how the StellarEarn frontend is built so that the same
+This policy defines how the BountyChain frontend is built so that the same
 source revision produces the same output across developer machines and CI. It
 applies to the Next.js application in `FrontEnd/my-app`, its dependency graph,
 the build environment, and any packaged artifact published from a build.

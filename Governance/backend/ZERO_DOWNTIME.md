@@ -1,7 +1,7 @@
 # Backend Zero-Downtime Migration Policy
 
 ## Overview
-This document defines the official zero-downtime migration and schema evolution policy for **EarnQuestOne/stellar_Earn**. Ensuring zero downtime during deployments is critical for maintaining high availability across distributed backend services and Stellar blockchain synchronization workers.
+This document defines the official zero-downtime migration and schema evolution policy for **Grantyz/BountyChain**. Ensuring zero downtime during deployments is critical for maintaining high availability across distributed backend services and Stellar blockchain synchronization workers.
 
 ---
 

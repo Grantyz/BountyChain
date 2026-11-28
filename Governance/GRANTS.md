@@ -1,10 +1,10 @@
 # Grant Application and Disbursement Process
 
-This document defines how contributors and external applicants can request grants from the StellarEarn treasury, how applications are evaluated, and how approved grants are disbursed in milestone-based payments.
+This document defines how contributors and external applicants can request grants from the BountyChain treasury, how applications are evaluated, and how approved grants are disbursed in milestone-based payments.
 
 ## Eligibility
 
-- Open to any individual or team whose proposed work advances StellarEarn's mission.
+- Open to any individual or team whose proposed work advances BountyChain's mission.
 - Applicants must not have an unresolved Code of Conduct violation.
 - Current maintainers may apply but must recuse themselves from review and approval.
 

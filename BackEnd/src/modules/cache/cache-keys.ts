@@ -6,14 +6,14 @@ export const CACHE_NS_VERSION = 'v1';
  *   <namespace>:<version>:<entity>:<id>
  *
  * @example
- *   redisKey('user', '42')        // "stellar_earn:v1:user:42"
- *   redisKey('quest', 'abc', 5)   // "stellar_earn:v1:quest:abc:5"
+ *   redisKey('user', '42')        // "bountychain:v1:user:42"
+ *   redisKey('quest', 'abc', 5)   // "bountychain:v1:quest:abc:5"
  */
 export function redisKey(
   entity: string,
   ...parts: (string | number)[]
 ): string {
-  return ['stellar_earn', CACHE_NS_VERSION, entity, ...parts].join(':');
+  return ['bountychain', CACHE_NS_VERSION, entity, ...parts].join(':');
 }
 
 /** Pre-built key factories for common entities. */

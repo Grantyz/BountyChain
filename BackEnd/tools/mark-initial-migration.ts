@@ -4,12 +4,12 @@ async function markInitialMigration() {
   console.log('Marking initial schema migration as applied...');
   
   const client = new Client({
-    connectionString: 'postgresql://postgres:000000@localhost:5432/stellar_earn',
+    connectionString: 'postgresql://postgres:000000@localhost:5432/bountychain',
   });
 
   try {
     await client.connect();
-    console.log('✅ Connected to stellar_earn database');
+    console.log('✅ Connected to bountychain database');
     
     // Insert the initial schema migration
     const result = await client.query(

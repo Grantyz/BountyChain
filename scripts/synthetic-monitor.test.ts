@@ -54,7 +54,7 @@ async function checkPage(
   const start = Date.now();
   try {
     const res = await fetchFn(url, {
-      headers: { 'User-Agent': 'StellarEarn-SyntheticMonitor/1.0' },
+      headers: { 'User-Agent': 'BountyChain-SyntheticMonitor/1.0' },
       signal: AbortSignal.timeout(timeoutMs),
     });
     const durationMs = Date.now() - start;
@@ -94,11 +94,11 @@ function makeThrowingFetch(message: string): typeof fetch {
 
 async function test_checkPage_passes_when_status_ok_and_markers_present() {
   const result = await checkPage(
-    makeFetch(200, '<html>StellarEarn quest board</html>'),
+    makeFetch(200, '<html>BountyChain quest board</html>'),
     'http://localhost:3000',
     'Homepage',
     '/',
-    ['stellarearn', 'quest'],
+    ['bountychain', 'quest'],
   );
   assert.equal(result.passed, true);
   assert.equal(result.statusCode, 200);
@@ -111,7 +111,7 @@ async function test_checkPage_fails_when_status_not_ok() {
     'http://localhost:3000',
     'Homepage',
     '/',
-    ['stellarearn'],
+    ['bountychain'],
   );
   assert.equal(result.passed, false);
   assert.equal(result.statusCode, 503);
@@ -137,7 +137,7 @@ async function test_checkPage_fails_on_network_error() {
     'http://localhost:3000',
     'Homepage',
     '/',
-    ['stellarearn'],
+    ['bountychain'],
   );
   assert.equal(result.passed, false);
   assert.match(result.error!, /ECONNREFUSED/);
@@ -145,11 +145,11 @@ async function test_checkPage_fails_on_network_error() {
 
 async function test_checkPage_marker_check_is_case_insensitive() {
   const result = await checkPage(
-    makeFetch(200, '<html>STELLAREARN QUEST</html>'),
+    makeFetch(200, '<html>bountychain QUEST</html>'),
     'http://localhost:3000',
     'Homepage',
     '/',
-    ['stellarearn', 'quest'],
+    ['bountychain', 'quest'],
   );
   assert.equal(result.passed, true);
 }
@@ -158,7 +158,7 @@ async function test_checkPage_url_is_constructed_correctly() {
   let capturedUrl = '';
   const capturingFetch: typeof fetch = async (url, _init) => {
     capturedUrl = url.toString();
-    return { ok: true, status: 200, text: async () => 'quest stellarearn' } as Response;
+    return { ok: true, status: 200, text: async () => 'quest bountychain' } as Response;
   };
   await checkPage(capturingFetch, 'https://example.com', 'Quest Board', '/quests', ['quest']);
   assert.equal(capturedUrl, 'https://example.com/quests');

@@ -1,7 +1,7 @@
 # =============================================================================
-# EarnQuest Subgraph — GraphQL Schema
+# BountyChain Subgraph — GraphQL Schema
 # =============================================================================
-# Maps all 21 events from the Soroban earn-quest contract (events.rs)
+# Maps all 21 events from the Soroban bounty-chain contract (events.rs)
 # =============================================================================
 
 # ── Enums ──────────────────────────────────────────────────────────────────────

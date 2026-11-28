@@ -1,7 +1,7 @@
 # Backend Service-to-Service Authentication Policy
 
 ## Overview
-This document defines the official Service-to-Service (S2S) authentication and authorization policy for backend microservices, background workers, and Stellar blockchain indexing daemons in **EarnQuestOne/stellar_Earn**. Securing internal service communication prevents lateral movement and unauthorized inter-service RPC executions.
+This document defines the official Service-to-Service (S2S) authentication and authorization policy for backend microservices, background workers, and Stellar blockchain indexing daemons in **Grantyz/BountyChain**. Securing internal service communication prevents lateral movement and unauthorized inter-service RPC executions.
 
 ---
 

@@ -1,6 +1,6 @@
 # Backend Observability & Metrics Policy
 
-This document establishes the official governance policy for telemetry, metrics collection, and dashboard standardization across backend services in **Stellar Earn (`EarnQuestOne/stellar_Earn`)**.
+This document establishes the official governance policy for telemetry, metrics collection, and dashboard standardization across backend services in **BountyChain (`Grantyz/BountyChain`)**.
 
 ---
 
@@ -29,7 +29,7 @@ Every backend service and microservice must expose standard application metrics 
 To maintain uniformity across Grafana, Prometheus, and CloudWatch dashboards, all metrics and dashboard panels must follow these conventions:
 
 - **Metric Naming**: Lowercase Snake Case (`[namespace]_[subsystem]_[name]_[unit]`).
-  - *Example*: `stellarearn_auth_login_attempts_total`
+  - *Example*: `bountychain_auth_login_attempts_total`
 - **Units**: Standard SI units (`seconds` for duration, `bytes` for payload sizes, `total` for counters).
 - **Dashboard Titles**: `[Environment] - [Service Name] - [Dashboard Focus]`
   - *Example*: `[Production] - Backend API - Request Throughput & Latency`

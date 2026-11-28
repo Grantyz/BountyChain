@@ -1,6 +1,6 @@
 # Frontend CDN and Caching-Header Policy
 
-This policy defines how the StellarEarn frontend is cached at the CDN and browser
+This policy defines how the BountyChain frontend is cached at the CDN and browser
 layers, which headers each response class must send, and how caches are
 invalidated on deploy. It applies to the Next.js application in `FrontEnd/my-app`
 and to every static asset served through the project's CDN.

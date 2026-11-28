@@ -3,7 +3,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { buildReleasePackage } = require('../contracts/earn-quest/scripts/package-release');
+const { buildReleasePackage } = require('../contracts/bounty-chain/scripts/package-release');
 
 function mkdtemp() {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'release-package-test-'));
@@ -26,8 +26,8 @@ function writeFile(root, rel, content) {
 function testBuildReleasePackage() {
   const tmp = mkdtemp();
   try {
-    writeFile(tmp, 'target/wasm32-unknown-unknown/release/earn_quest.wasm', 'fake-wasm-binary-');
-    writeJson(tmp, 'target/wasm32-unknown-unknown/release/earn_quest.wasm.provenance.json', {
+    writeFile(tmp, 'target/wasm32-unknown-unknown/release/bounty_chain.wasm', 'fake-wasm-binary-');
+    writeJson(tmp, 'target/wasm32-unknown-unknown/release/bounty_chain.wasm.provenance.json', {
       schemaVersion: '1.0',
       generatedAt: new Date().toISOString(),
       repository: 'test/repo',
@@ -35,7 +35,7 @@ function testBuildReleasePackage() {
       buildCommand: 'cargo build --release --target wasm32-unknown-unknown',
       target: 'wasm32-unknown-unknown',
       toolchain: 'rustc 1.0.0',
-      artifact: 'target/wasm32-unknown-unknown/release/earn_quest.wasm',
+      artifact: 'target/wasm32-unknown-unknown/release/bounty_chain.wasm',
       artifactSizeBytes: 17,
       artifactHash: crypto.createHash('sha256').update('fake-wasm-binary-').digest('hex'),
       artifactHashAlgorithm: 'sha256'
@@ -46,10 +46,10 @@ function testBuildReleasePackage() {
     const checksum = fs.readFileSync(result.checksumPath, 'utf8');
 
     assert.strictEqual(path.basename(result.releaseDir), 'release');
-    assert.strictEqual(manifest.artifact, 'earn_quest.wasm');
+    assert.strictEqual(manifest.artifact, 'bounty_chain.wasm');
     assert.strictEqual(manifest.artifactSizeBytes, 17);
     assert.strictEqual(manifest.artifactHash, crypto.createHash('sha256').update('fake-wasm-binary-').digest('hex'));
-    assert.ok(checksum.includes('earn_quest.wasm'));
+    assert.ok(checksum.includes('bounty_chain.wasm'));
     assert.ok(fs.existsSync(result.releaseWasm), 'WASM artifact should be copied into release directory');
     assert.ok(fs.existsSync(result.releaseProvenance), 'Provenance file should be copied into release directory');
   } finally {

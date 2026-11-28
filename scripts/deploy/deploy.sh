@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# StellarEarn Full-Stack Deployment Script
+# BountyChain Full-Stack Deployment Script
 # =============================================================================
 # Orchestrates deployment of all services:
 #   1. Soroban smart contract
@@ -108,7 +108,7 @@ done
 
 echo ""
 echo "╔══════════════════════════════════════════════════════════════╗"
-echo "║            StellarEarn — Full-Stack Deployment               ║"
+echo "║            BountyChain — Full-Stack Deployment               ║"
 echo "╚══════════════════════════════════════════════════════════════╝"
 echo ""
 log_info "Environment:  $DEPLOY_ENV"
@@ -161,7 +161,7 @@ deploy_contract() {
   log_info "  Deploying Soroban Smart Contract"
   log_info "══════════════════════════════════════════════════════════════"
 
-  local CONTRACT_DIR="${PROJECT_ROOT}/contracts/earn-quest"
+  local CONTRACT_DIR="${PROJECT_ROOT}/contracts/bounty-chain"
 
   # Step 1: Build WASM
   log_info "[Contract] Building WASM..."
@@ -171,7 +171,7 @@ deploy_contract() {
 
   # Step 2: Optimize WASM
   log_info "[Contract] Optimizing WASM..."
-  local WASM_PATH="target/wasm32-unknown-unknown/release/earn_quest.wasm"
+  local WASM_PATH="target/wasm32-unknown-unknown/release/bounty_chain.wasm"
   if command -v soroban >/dev/null 2>&1; then
     soroban contract optimize --wasm "$WASM_PATH" 2>/dev/null || log_warn "[Contract] Optimization skipped (soroban optimize not available)"
   fi

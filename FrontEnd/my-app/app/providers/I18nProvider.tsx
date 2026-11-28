@@ -24,7 +24,7 @@ export function I18nProvider({ children, locale }: I18nProviderProps) {
 
   useEffect(() => {
     // Load saved locale from localStorage if it exists
-    const savedLocale = localStorage.getItem('stellar_earn_locale');
+    const savedLocale = localStorage.getItem('bountychain_locale');
     if (savedLocale && (savedLocale === 'en' || savedLocale === 'es')) {
       setCurrentLocale(savedLocale);
     } else if (locale) {
@@ -57,7 +57,7 @@ export function I18nProvider({ children, locale }: I18nProviderProps) {
 // Helper to update locale
 export function useLocaleUpdater() {
   const setLocale = (newLocale: string) => {
-    localStorage.setItem('stellar_earn_locale', newLocale);
+    localStorage.setItem('bountychain_locale', newLocale);
     // Reload to apply new locale
     window.location.href = `/${newLocale}${window.location.pathname.replace(/^\/(en|es)/, '')}`;
   };

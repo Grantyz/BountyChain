@@ -22,7 +22,7 @@ export class EmailTemplateEngine {
     );
     this.appName = this.configService.get<string>(
       'email.from.name',
-      'Stellar Earn',
+      'BountyChain',
     );
   }
 

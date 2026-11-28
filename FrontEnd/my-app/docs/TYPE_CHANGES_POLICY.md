@@ -13,7 +13,7 @@
 
 ## 1. Why This Policy Exists
 
-The StellarEarn frontend is the single TypeScript consumer of:
+The BountyChain frontend is the single TypeScript consumer of:
 
 - Backend REST/Swagger contracts (`lib/api/*`, `lib/types/api.types.ts`)
 - Smart-contract event/model shapes (`lib/types/quest.ts`, `lib/types/reputation.ts`, …)

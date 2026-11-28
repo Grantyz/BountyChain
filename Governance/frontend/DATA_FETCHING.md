@@ -1,6 +1,6 @@
 # Frontend Data-Fetching and Caching Convention
 
-This convention defines how the StellarEarn frontend requests, caches,
+This convention defines how the BountyChain frontend requests, caches,
 revalidates, and invalidates server data. It applies to the Next.js application
 in `FrontEnd/my-app` and to every component that reads from the backend API.
 

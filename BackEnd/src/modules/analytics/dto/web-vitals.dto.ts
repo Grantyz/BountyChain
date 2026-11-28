@@ -66,7 +66,7 @@ export class WebVitalsDto {
   @IsString()
   @ApiPropertyOptional({
     description: 'URL of the page where the metric was recorded.',
-    example: 'https://app.stellarEarn.com/dashboard',
+    example: 'https://app.bountychain.com/dashboard',
   })
   href?: string;
 

@@ -2,7 +2,7 @@
 # =============================================================================
 # Soroban Contract Deployment Script
 # =============================================================================
-# Builds the EarnQuest WASM and deploys to Stellar network.
+# Builds the BountyChain WASM and deploys to Stellar network.
 #
 # Usage:
 #   ./deploy-contract.sh                  # Build + deploy
@@ -19,7 +19,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
-CONTRACT_DIR="${PROJECT_ROOT}/contracts/earn-quest"
+CONTRACT_DIR="${PROJECT_ROOT}/contracts/bounty-chain"
 
 # ── Defaults ──────────────────────────────────────────────────────────────────
 
@@ -79,14 +79,14 @@ fi
 
 # ── Build ─────────────────────────────────────────────────────────────────────
 
-info "Building EarnQuest contract for $NETWORK..."
+info "Building BountyChain contract for $NETWORK..."
 
 cd "$CONTRACT_DIR"
 
 info "Running cargo build..."
 cargo build --release --target wasm32-unknown-unknown
 
-WASM_PATH="target/wasm32-unknown-unknown/release/earn_quest.wasm"
+WASM_PATH="target/wasm32-unknown-unknown/release/bounty_chain.wasm"
 
 if [[ ! -f "$WASM_PATH" ]]; then
   error "WASM file not found at $WASM_PATH"

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document describes how routine decisions are made in the StellarEarn
+This document describes how routine decisions are made in the BountyChain
 project: the **lazy consensus** default, how objections escalate, what triggers
 a **formal vote**, and how decisions are recorded. It is the entry point for
 "how does a decision actually get made here?" and links to the detailed

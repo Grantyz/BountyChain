@@ -44,8 +44,8 @@ const CI_ENV_DEFAULTS: Record<string, string> = {
   DB_PORT: '5432',
   DB_USERNAME: 'postgres',
   DB_PASSWORD: 'password',
-  DB_DATABASE: 'stellar_earn',
-  DATABASE_URL: 'postgresql://postgres:password@localhost:5432/stellar_earn',
+  DB_DATABASE: 'bountychain',
+  DATABASE_URL: 'postgresql://postgres:password@localhost:5432/bountychain',
   REDIS_HOST: 'localhost',
   REDIS_PORT: '6379',
   REDIS_URL: 'redis://localhost:6379',
@@ -58,8 +58,8 @@ const CI_ENV_DEFAULTS: Record<string, string> = {
   SOROBAN_SECRET_KEY:
     'SAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
   SENDGRID_API_KEY: 'SG.dummy',
-  EMAIL_FROM_ADDRESS: 'noreply@stellarearn.com',
-  EMAIL_FROM_NAME: 'StellarEarn',
+  EMAIL_FROM_ADDRESS: 'noreply@bountychain.com',
+  EMAIL_FROM_NAME: 'BountyChain',
   APP_URL: 'http://localhost:3000',
   STELLAR_MOCK_CURRENT_LEDGER: '60000000',
 };
@@ -98,7 +98,7 @@ async function main(): Promise<void> {
   });
 
   const builder = new DocumentBuilder()
-    .setTitle('StellarEarn API')
+    .setTitle('BountyChain API')
     .setDescription('OpenAPI generation smoke test for backend CI')
     .setVersion('1.0')
     .addServer('/api/v1', 'API v1')

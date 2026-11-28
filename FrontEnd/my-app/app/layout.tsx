@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: 'StellarEarn - Quest-Based Earning Platform',
+  title: 'BountyChain - Quest-Based Earning Platform',
   description:
     'Complete quests, earn rewards, and build your on-chain reputation with Stellar',
 };

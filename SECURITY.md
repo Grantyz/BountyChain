@@ -4,13 +4,13 @@
 
 **Please do not open a public GitHub issue for security vulnerabilities.**
 
-If you discover a security vulnerability in StellarEarn — in the smart contract
-(`contracts/earn-quest`), the backend, the frontend, or the CI/deployment
+If you discover a security vulnerability in BountyChain — in the smart contract
+(`contracts/bounty-chain`), the backend, the frontend, or the CI/deployment
 pipeline — report it privately using one of:
 
 - **GitHub Private Vulnerability Reporting**: use the repository's
   **Security → Report a vulnerability** tab (preferred).
-- **Email**: security@earnquest.one *(maintainers: replace with a monitored
+- **Email**: security@bountychain.one *(maintainers: replace with a monitored
   address before publishing).*
 
 Please include:

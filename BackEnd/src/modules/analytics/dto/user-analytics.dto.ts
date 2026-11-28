@@ -36,7 +36,7 @@ export class UserMetrics {
 
   @ApiProperty({
     description: 'User display name',
-    example: 'stellar_earner',
+    example: 'bountychainer',
     nullable: true,
   })
   username: string;

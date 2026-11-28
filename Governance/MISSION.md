@@ -2,7 +2,7 @@
 
 ## Mission
 
-StellarEarn turns verifiable work into on-chain achievement. We give projects a
+BountyChain turns verifiable work into on-chain achievement. We give projects a
 transparent way to post quests, contributors a clear way to complete and prove
 they did the work, and everyone a trustworthy way to settle rewards on Stellar.
 
@@ -40,7 +40,7 @@ promised, and should not be assumed by contributors or users:
   for other ledgers is not a goal.
 - **Custodial custody of user funds.** The project does not hold or manage user
   assets beyond the escrow required to settle a quest's reward.
-- **General-purpose project management.** StellarEarn is not a replacement for
+- **General-purpose project management.** BountyChain is not a replacement for
   an issue tracker, a time-tracking suite, or a full applicant-tracking system.
 - **Financial or investment advice.** The project does not offer token
   investment products, yield, or financial recommendations.

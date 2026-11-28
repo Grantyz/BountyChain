@@ -9,7 +9,7 @@ export const config = {
   /** Soroban RPC endpoint */
   rpcUrl: process.env.RPC_URL || 'https://soroban-testnet.stellar.org',
 
-  /** EarnQuest contract ID (C... address) */
+  /** BountyChain contract ID (C... address) */
   contractId: process.env.CONTRACT_ID || '',
 
   /** Network passphrase */
@@ -27,7 +27,7 @@ export const config = {
   startLedger: parseInt(process.env.START_LEDGER || '0', 10),
 
   /** SQLite database path */
-  dbPath: process.env.DB_PATH || './data/earn-quest-subgraph.db',
+  dbPath: process.env.DB_PATH || './data/bounty-chain-subgraph.db',
 
   /** GraphQL API port */
   apiPort: parseInt(process.env.API_PORT || '4000', 10),

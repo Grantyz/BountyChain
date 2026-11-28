@@ -16,7 +16,7 @@ function generateKeys() {
         type: 'pkcs8',
         format: 'pem',
         cipher: 'aes-256-cbc',
-        passphrase: 'stellar-earn-secret'
+        passphrase: 'bountychain-secret'
       }
     });
 

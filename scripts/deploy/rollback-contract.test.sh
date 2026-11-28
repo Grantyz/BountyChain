@@ -87,7 +87,7 @@ cat > "$FAKE_SNAPSHOT" <<EOF
   "contract_id": "CTEST123456789ABCDEF",
   "local_wasm_hash": "abc123def456",
   "onchain_wasm_hash": "",
-  "wasm_path": "/tmp/fake_earn_quest.wasm",
+  "wasm_path": "/tmp/fake_bounty_chain.wasm",
   "git_commit": "a1b2c3d",
   "git_branch": "main"
 }

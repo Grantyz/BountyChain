@@ -29,12 +29,12 @@ const homeMetadata = {
   en: {
     title: 'Complete Quests and Earn Stellar Rewards',
     description:
-      'Discover community quests, earn Stellar rewards, and build your on-chain reputation with StellarEarn.',
+      'Discover community quests, earn Stellar rewards, and build your on-chain reputation with BountyChain.',
   },
   es: {
     title: 'Completa misiones y gana recompensas Stellar',
     description:
-      'Descubre misiones de la comunidad, gana recompensas Stellar y construye tu reputación on-chain con StellarEarn.',
+      'Descubre misiones de la comunidad, gana recompensas Stellar y construye tu reputación on-chain con BountyChain.',
   },
 };
 

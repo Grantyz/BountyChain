@@ -1,4 +1,4 @@
-export const ONBOARDING_STORAGE_KEY = 'stellar_earn_onboarding_state_v1';
+export const ONBOARDING_STORAGE_KEY = 'bountychain_onboarding_state_v1';
 
 export type TourTooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
 

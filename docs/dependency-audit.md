@@ -1,6 +1,6 @@
 # Dependency Audit Guide
 
-This document explains the dependency audit implementation for the stellar_Earn project.
+This document explains the dependency audit implementation for the BountyChain project.
 
 ## Overview
 
@@ -48,13 +48,13 @@ The dependency audit system provides automated security vulnerability scanning a
 
 ### Security Configuration
 
-#### Cargo Deny Configuration (`contracts/earn-quest/deny.toml`)
+#### Cargo Deny Configuration (`contracts/bounty-chain/deny.toml`)
 
 **License Policy:**
 - **Allowed**: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, CC0-1.0, MPL-2.0
 - **Denied**: GPL-2.0, GPL-3.0, AGPL-1.0, AGPL-3.0
 - **Copyleft**: Warn level (review required)
-- **Scope**: Enforced against the `contracts/earn-quest` dependency tree in CI and local audit tooling
+- **Scope**: Enforced against the `contracts/bounty-chain` dependency tree in CI and local audit tooling
 
 **Security Thresholds:**
 - **Vulnerabilities**: Deny (fail build)
@@ -88,7 +88,7 @@ The dependency audit system provides automated security vulnerability scanning a
 
 **Rust Dependencies:**
 ```bash
-cd contracts/earn-quest
+cd contracts/bounty-chain
 
 # Security audit
 cargo audit
@@ -191,7 +191,7 @@ Running the audit script generates:
 
 **Cargo audit fails on dependency conflicts:**
 ```bash
-cd contracts/earn-quest
+cd contracts/bounty-chain
 cargo update
 cargo audit
 ```
@@ -257,7 +257,7 @@ Consider integrating with:
 ### Key Files
 
 - `.github/workflows/dependency-audit.yml` - CI/CD workflow
-- `contracts/earn-quest/deny.toml` - Cargo deny configuration
+- `contracts/bounty-chain/deny.toml` - Cargo deny configuration
 - `scripts/audit-dependencies.sh` - Local audit script
 - `docs/dependency-audit.md` - This documentation
 
@@ -296,4 +296,4 @@ For issues with the dependency audit system:
 ---
 
 *Last updated: $(date)*
-*Part of stellar_Earn security implementation*
+*Part of BountyChain security implementation*

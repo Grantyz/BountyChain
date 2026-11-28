@@ -1,5 +1,5 @@
 /**
- * Axios-based HTTP client for the StellarEarn API.
+ * Axios-based HTTP client for the BountyChain API.
  *
  * Features:
  * - Uses httpOnly cookies for secure token storage (no localStorage)

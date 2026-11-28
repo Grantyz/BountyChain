@@ -8,8 +8,8 @@ served from memory/Redis instead.
 ## Components
 
 - `JobResultStatusCacheService` (`src/modules/jobs/services/job-result-status-cache.service.ts`)
-  - Payout poll entries: `stellar_earn:v1:payout_poll:{payoutId}:{viewerScope}`
-  - Job status entries: `stellar_earn:v1:job_status:{jobId}` (written when job logs update)
+  - Payout poll entries: `bountychain:v1:payout_poll:{payoutId}:{viewerScope}`
+  - Job status entries: `bountychain:v1:job_status:{jobId}` (written when job logs update)
 - `PayoutsService.getPayoutById` — cache-aside read path for pollers
 - `PayoutsService.persistPayout` — invalidates payout poll keys after mutations
 - `JobLogService` — write-through job status/result snapshots on lifecycle updates

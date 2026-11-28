@@ -1,7 +1,7 @@
 # Database Indexes Documentation
 
 ## Overview
-This document provides comprehensive documentation for all database indexes in the Stellar Earn application. It includes the purpose, usage patterns, and maintenance guidelines for each index.
+This document provides comprehensive documentation for all database indexes in the BountyChain application. It includes the purpose, usage patterns, and maintenance guidelines for each index.
 
 ## Table of Contents
 1. [User Table Indexes](#user-table-indexes)
@@ -694,11 +694,11 @@ ORDER BY pg_total_relation_size(schemaname||'.'||tablename) DESC;
 Enable slow query logging in PostgreSQL:
 ```sql
 -- Set slow query threshold to 100ms
-ALTER DATABASE stellar_earn SET log_min_duration_statement = 100;
+ALTER DATABASE bountychain SET log_min_duration_statement = 100;
 
 -- Enable query statistics
-ALTER DATABASE stellar_earn SET track_activities = on;
-ALTER DATABASE stellar_earn SET track_counts = on;
+ALTER DATABASE bountychain SET track_activities = on;
+ALTER DATABASE bountychain SET track_counts = on;
 ```
 
 ### Index Effectiveness Metrics
@@ -776,7 +776,7 @@ Understand the current index status, missing indexes, query patterns, and expect
 
 ### 2. Backup Database (Production Only)
 ```bash
-pg_dump -h localhost -U postgres -d stellar_earn > backup_$(date +%Y%m%d_%H%M%S).sql
+pg_dump -h localhost -U postgres -d bountychain > backup_$(date +%Y%m%d_%H%M%S).sql
 ```
 
 ### 3. Run the Migration

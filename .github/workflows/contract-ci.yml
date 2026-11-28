@@ -20,7 +20,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     defaults:
       run:
-        working-directory: contracts/earn-quest
+        working-directory: contracts/bounty-chain
         shell: bash
 
     steps:
@@ -39,15 +39,15 @@ jobs:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-          key: ${{ runner.os }}-cargo-registry-${{ hashFiles('contracts/earn-quest/Cargo.lock') }}
+          key: ${{ runner.os }}-cargo-registry-${{ hashFiles('contracts/bounty-chain/Cargo.lock') }}
           restore-keys: |
             ${{ runner.os }}-cargo-registry-
 
       - name: Cache target directory
         uses: actions/cache@v4
         with:
-          path: contracts/earn-quest/target
-          key: ${{ runner.os }}-cargo-target-${{ hashFiles('contracts/earn-quest/Cargo.lock') }}
+          path: contracts/bounty-chain/target
+          key: ${{ runner.os }}-cargo-target-${{ hashFiles('contracts/bounty-chain/Cargo.lock') }}
           restore-keys: |
             ${{ runner.os }}-cargo-target-
 

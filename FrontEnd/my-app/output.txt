@@ -1,4 +1,4 @@
-C:\Users\USER\OneDrive\Desktop\Open Source Projects\stellar_Earn\Frontend\my-app
+C:\Users\USER\OneDrive\Desktop\Open Source Projects\BountyChain\Frontend\my-app
 ├── app
 |  ├── 500
 |  ├── admin

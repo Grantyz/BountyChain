@@ -1,6 +1,6 @@
 # Deprecation and Breaking-Change Policy
 
-This document defines how StellarEarn deprecates existing functionality,
+This document defines how BountyChain deprecates existing functionality,
 communicates deprecations to consumers, and eventually removes or changes
 deprecated items in a breaking way.
 

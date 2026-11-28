@@ -56,8 +56,8 @@ export async function generateMetadata({
     (locale === 'es' ? `Misión ${shortId}` : `Quest ${shortId}`);
   const fallbackDescription =
     locale === 'es'
-      ? 'Consulta los requisitos, la recompensa y la fecha límite de esta misión de StellarEarn.'
-      : 'Review this StellarEarn quest’s requirements, reward, and submission deadline.';
+      ? 'Consulta los requisitos, la recompensa y la fecha límite de esta misión de BountyChain.'
+      : 'Review this BountyChain quest’s requirements, reward, and submission deadline.';
 
   return createPageMetadata({
     title,

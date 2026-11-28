@@ -1,6 +1,6 @@
 # Meeting Minutes Archive
 
-This folder is the canonical archive for StellarEarn **governance meeting
+This folder is the canonical archive for BountyChain **governance meeting
 minutes**. It defines where minutes live, how each file is named, and the
 template every set of minutes follows.
 

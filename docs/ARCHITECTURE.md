@@ -1,6 +1,6 @@
 # Architecture
 
-> A complete reference of how the **five components** of StellarEarn — the Frontend, the Backend, the Soroban Smart Contract, the Subgraph event indexer, and the Database — fit together, exchange data, and ship to production.
+> A complete reference of how the **five components** of BountyChain — the Frontend, the Backend, the Soroban Smart Contract, the Subgraph event indexer, and the Database — fit together, exchange data, and ship to production.
 
 This document has two halves:
 
@@ -13,7 +13,7 @@ Both halves are intended to be readable independently; the cross-component half 
 
 ## Table of Contents
 
-- [1. What StellarEarn is](#1-what-stellarearn-is)
+- [1. What BountyChain is](#1-what-bountychain-is)
 - [2. The 5 components](#2-the-5-components)
 - [3. System topology](#3-system-topology)
 - [4. The quest lifecycle, end-to-end](#4-the-quest-lifecycle-end-to-end)
@@ -35,9 +35,9 @@ Both halves are intended to be readable independently; the cross-component half 
 
 ---
 
-## 1. What StellarEarn is
+## 1. What BountyChain is
 
-**StellarEarn** is a *quest-based earning platform* on Stellar / Soroban. Teams create quests (a task + reward + verifier), contributors submit proofs of completion, verifiers approve them, and rewards are paid out — partly on-chain via a Soroban smart contract, partly through a backend "payouts" ledger that mirrors chain settlement.
+**BountyChain** is a *quest-based earning platform* on Stellar / Soroban. Teams create quests (a task + reward + verifier), contributors submit proofs of completion, verifiers approve them, and rewards are paid out — partly on-chain via a Soroban smart contract, partly through a backend "payouts" ledger that mirrors chain settlement.
 
 Five components collaborate to make this work. Each one has a non-trivial responsibility that would be expensive to host in any of the others:
 
@@ -96,7 +96,7 @@ A NestJS application with ⇆O 20+ feature modules. Persistence via TypeORM + Po
 - Sentry — error tracking
 - OTel — distributed tracing
 
-### 2.3 Smart Contract — `contracts/earn-quest/` *(canonical Rust)*
+### 2.3 Smart Contract — `contracts/bounty-chain/` *(canonical Rust)*
 
 A `#![no_std]` Soroban contract compiled to Wasm. It implements the quest lifecycle: register → submit proof → approve/reject (with escrow payout + reputation grant on approval) → expire/cancel/pause/upgrade. Lifecycle emissions drive the subgraph.
 
@@ -181,7 +181,7 @@ flowchart LR
   end
 
   subgraph CHAIN["Contract — Soroban / WASM"]
-    C1[earn-quest.wasm]:::ct
+    C1[bounty-chain.wasm]:::ct
     C2[Contract storage<br/>storage.rs]:::ct
   end
 
@@ -241,7 +241,7 @@ sequenceDiagram
     participant DB as Postgres
     participant Mod as Moderation +<br/>Quota
     participant Stellar as StellarService<br/>(stellar-sdk)
-    participant Chain as Contract<br/>(earn-quest)
+    participant Chain as Contract<br/>(bounty-chain)
     participant Sub as Subgraph<br/>listener
     participant SG as Subgraph<br/>GraphQL
     participant Wallet as Wallet<br/>(Freighter)
@@ -501,7 +501,7 @@ flowchart TB
   SubNode["Subgraph Node<br/>(Docker)"]:::sg
   SubDB[("Subgraph Postgres")]:::db
   Soroban["Soroban RPC<br/>+ Stellar Horizon"]:::ct
-  SorobanContract["earn-quest.wasm<br/>(on-chain storage)"]:::ct
+  SorobanContract["bounty-chain.wasm<br/>(on-chain storage)"]:::ct
 
   Browser -- "static + client JS" --> Vercel
   Vercel -- "/api/v1/* HTTPS" --> NestJS
@@ -547,8 +547,8 @@ bash scripts/validate-env-parity.sh FrontEnd/my-app/.env.example FrontEnd/my-app
 3. **`executeStellarPayment` is mocked in dev / unimplemented in prod.**
    `PayoutsService.executeStellarPayment` returns `mock_tx_${now}_${id}` plus a random ledger in dev/test, and throws `Stellar payment not implemented for production` outside of those. The settlement-finality state machine, cron jobs, retry logic, and admin retry endpoint are all correctly modeled — only the actual Stellar SDK call needs wiring.
 
-4. **The contract is in `contracts/earn-quest/`.**
-   `contracts/earn-quest/` is the single canonical source of truth for Soroban contract development.
+4. **The contract is in `contracts/bounty-chain/`.**
+   `contracts/bounty-chain/` is the single canonical source of truth for Soroban contract development.
 
 5. **`scripts/migrate-contract-storage.mjs` does schema-version migration offline.**
    The tool reads `state.json` (exported from `soroban contract dump`), splits legacy `metadata → metadata_core + metadata_extended`, splits `escrow → escrow_balances + escrow_meta`, normalizes `platform_stats → platform_counters`, and bumps `schema_version: 1 → 2`. **No on-chain auto-migration** is wired — running it without first exporting state will silently drop fields.
@@ -572,7 +572,7 @@ bash scripts/validate-env-parity.sh FrontEnd/my-app/.env.example FrontEnd/my-app
 - `BackEnd/README.md` — NestJS quickstart, module list, env vars, deployment
 - `FrontEnd/ReadMe Frontend.md` — Next.js quickstart, hooks, components, deployment
 - `FrontEnd/my-app/README.md` — Next.js dev details, env validation, test commands
-- `contracts/earn-quest/README.md` — contract API, build/test/deploy
+- `contracts/bounty-chain/README.md` — contract API, build/test/deploy
 - `BackEnd/src/database/migrations/` — TypeORM migration history + `data-source.ts`
 - `script-inventory.md` — repo-maintained scripts (deploy, audit, monitor)
 - `docs/backend/data-flow.md` — backend-only data flow with module relationships
@@ -1048,4 +1048,4 @@ graph TB
 
 ---
 
-*Maintained by the StellarEarn architecture group. Updates should keep §1–§10 (cross-component) and §11–§19 (NestJS-internal) in sync when modules or contracts change. Diagrams render natively in GitHub, GitLab, Notion, VS Code Markdown preview, and mermaid.live.*
+*Maintained by the BountyChain architecture group. Updates should keep §1–§10 (cross-component) and §11–§19 (NestJS-internal) in sync when modules or contracts change. Diagrams render natively in GitHub, GitLab, Notion, VS Code Markdown preview, and mermaid.live.*

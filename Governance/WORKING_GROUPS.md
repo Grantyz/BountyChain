@@ -3,7 +3,7 @@
 ## Purpose
 
 This document defines how working groups and special interest groups (SIGs)
-are formed, run, and dissolved under the StellarEarn umbrella. It gives
+are formed, run, and dissolved under the BountyChain umbrella. It gives
 long-lived bodies a home and a default exit, so groups neither start ad-hoc
 nor linger after their work is done.
 

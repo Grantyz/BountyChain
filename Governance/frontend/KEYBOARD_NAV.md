@@ -1,6 +1,6 @@
 # Frontend Keyboard-Navigation and Focus Policy
 
-This policy defines the keyboard and focus requirements for the StellarEarn
+This policy defines the keyboard and focus requirements for the BountyChain
 frontend. Every task that can be completed with a pointer must be completable
 with a keyboard alone, with a visible and predictable focus path.
 

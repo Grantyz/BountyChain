@@ -18,8 +18,8 @@ describe('EmailService', () => {
 
   const mockConfigValues: Record<string, any> = {
     'email.sendgrid.apiKey': '',
-    'email.from.email': 'test@stellarearn.com',
-    'email.from.name': 'Stellar Earn Test',
+    'email.from.email': 'test@bountychain.com',
+    'email.from.name': 'BountyChain Test',
     'email.replyTo': 'support@test.com',
     'email.sendgrid.webhookVerificationKey': 'test-webhook-key',
     'email.appUrl': 'http://localhost:3000',

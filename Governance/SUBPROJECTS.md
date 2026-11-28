@@ -2,7 +2,7 @@
 
 ## Purpose
 
-StellarEarn is a monorepo with several distinct areas (contracts, backend,
+BountyChain is a monorepo with several distinct areas (contracts, backend,
 frontend, subgraph, and tooling). This document defines how governance applies
 to each area: who owns it, how much autonomy it has, and what stays centralized.
 It complements [SUBPROJECT_ACCEPTANCE.md](SUBPROJECT_ACCEPTANCE.md), which

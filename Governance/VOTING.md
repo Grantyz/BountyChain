@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document defines the formal voting procedures, quorum thresholds, majority rules, and timelines for technical and governance decision-making within the StellarEarn project. It applies whenever informal consensus cannot be reached or when project policies require a formal vote.
+This document defines the formal voting procedures, quorum thresholds, majority rules, and timelines for technical and governance decision-making within the BountyChain project. It applies whenever informal consensus cannot be reached or when project policies require a formal vote.
 
 ## Voting Body & Eligibility
 

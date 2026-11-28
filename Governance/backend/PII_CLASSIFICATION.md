@@ -3,7 +3,7 @@
 This policy defines how backend services collect, classify, store, access, and
 share personally identifiable information (PII). It applies to the NestJS API,
 background workers, scheduled jobs, logs, backups, exports, and every
-third-party integration that receives data from StellarEarn.
+third-party integration that receives data from BountyChain.
 
 - **Owner:** Backend maintainers, with the security team as co-owner
 - **Review cadence:** every 6 months, and after any data-protection incident

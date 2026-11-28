@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the caching layer implementation for the StellarEarn backend API. The caching strategy uses NestJS Cache Manager with support for both in-memory and Redis-backed caching.
+This document describes the caching layer implementation for the BountyChain backend API. The caching strategy uses NestJS Cache Manager with support for both in-memory and Redis-backed caching.
 
 ## Architecture
 

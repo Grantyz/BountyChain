@@ -11,7 +11,7 @@ export function generateChallengeMessage(
   stellarAddress: string,
   timestamp: number,
 ): string {
-  return `StellarEarn Authentication\n\nSign this message to authenticate with your Stellar wallet.\n\nAddress: ${stellarAddress}\nTimestamp: ${timestamp}\n\nThis signature will not trigger any blockchain transaction or cost any fees.`;
+  return `BountyChain Authentication\n\nSign this message to authenticate with your Stellar wallet.\n\nAddress: ${stellarAddress}\nTimestamp: ${timestamp}\n\nThis signature will not trigger any blockchain transaction or cost any fees.`;
 }
 
 /**

@@ -4,7 +4,7 @@
  * Usage:
  *   pm2 start ecosystem.config.js --env production
  *   pm2 reload ecosystem.config.js --env production   # zero-downtime reload
- *   pm2 stop stellar-earn-api
+ *   pm2 stop bountychain-api
  *
  * Profiling (heap snapshot):
  *   Set PROFILING_ENABLED=true and POST /api/v1/process/heap/snapshot
@@ -16,7 +16,7 @@
 module.exports = {
   apps: [
     {
-      name: 'stellar-earn-api',
+      name: 'bountychain-api',
 
       // Entry point after `npm run build`
       script: './dist/main.js',

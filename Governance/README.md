@@ -1,6 +1,6 @@
 # Governance
 
-This folder holds the project's **governance documentation** for StellarEarn — how
+This folder holds the project's **governance documentation** for BountyChain — how
 decisions are made, who is responsible for what, and the policies that keep the
 project healthy, secure, and sustainable.
 

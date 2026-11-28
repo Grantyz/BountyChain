@@ -15,7 +15,7 @@ The array bounds checking implementation has been **thoroughly tested and verifi
 
 ### Compilation Status
 ```bash
-$ cd contracts/earn-quest
+$ cd contracts/bounty-chain
 $ cargo build
 ```
 
@@ -395,4 +395,4 @@ The array bounds checking implementation has been **thoroughly verified and test
 
 *Verification completed: April 25, 2026*  
 *Verified by: Automated testing and manual code review*  
-*Contract: earn-quest v0.1.0*
+*Contract: bounty-chain v0.1.0*

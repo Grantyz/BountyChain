@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document is the map of StellarEarn's governance: who holds authority, how
+This document is the map of BountyChain's governance: who holds authority, how
 decisions are made, and how disputes are resolved. It is a summary, not a
 replacement — each section links to the document that holds the detail, and
 where this overview and a policy disagree, the policy governs. For the founding

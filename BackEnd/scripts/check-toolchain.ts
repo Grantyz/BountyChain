@@ -2,7 +2,7 @@
  * check-toolchain.ts
  *
  * Onboarding preflight script that validates every tool required to develop,
- * build, and deploy the stellar_Earn backend and smart contracts.
+ * build, and deploy the BountyChain backend and smart contracts.
  *
  * Usage:
  *   ts-node scripts/check-toolchain.ts
@@ -316,7 +316,7 @@ function padEnd(s: string, len: number): string {
 function printHeader(): void {
   const line = '─'.repeat(72);
   console.log('');
-  console.log(bold(cyan('  stellar_Earn – Toolchain Preflight Check')));
+  console.log(bold(cyan('  BountyChain – Toolchain Preflight Check')));
   console.log(dim(`  Run: npm run check:toolchain  |  ${new Date().toISOString()}`));
   console.log(dim(`  ${line}`));
   console.log(

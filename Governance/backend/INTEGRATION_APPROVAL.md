@@ -1,6 +1,6 @@
 # Backend Third-Party Integration Approval Policy
 
-This document establishes the official governance policy for evaluating, approving, and integrating third-party APIs, external SDKs, cloud services, and auxiliary libraries into backend services for **Stellar Earn (`EarnQuestOne/stellar_Earn`)**.
+This document establishes the official governance policy for evaluating, approving, and integrating third-party APIs, external SDKs, cloud services, and auxiliary libraries into backend services for **BountyChain (`Grantyz/BountyChain`)**.
 
 ---
 

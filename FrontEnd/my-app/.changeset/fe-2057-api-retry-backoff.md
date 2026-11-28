@@ -9,7 +9,7 @@ issue: 2057
 ## Added
 
 - **`lib/api/retry-policy.ts`** — new transport-agnostic retry module
-  ([#2057](https://github.com/EarnQuestOne/stellar_Earn/issues/2057)).
+  ([#2057](https://github.com/Grantyz/BountyChain/issues/2057)).
   - `DEFAULT_RETRY_POLICY` — 3 retries, 1 s initial delay, 8 s cap, jitter on.
   - `computeBackoffDelayMs()` — exponential growth clamped by `maxDelayMs`,
     using equal jitter so half the delay stays deterministic (retries always

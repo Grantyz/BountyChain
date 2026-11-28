@@ -269,7 +269,7 @@ export function createApiServer(): express.Application {
 
   // Health check endpoint
   app.get('/health', (_req: any, res: any) => {
-    res.json({ status: 'ok', service: 'stellar-earn-subgraph' });
+    res.json({ status: 'ok', service: 'bountychain-subgraph' });
   });
 
   return app;

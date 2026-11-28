@@ -31,7 +31,7 @@ jobs:
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: password
-          POSTGRES_DB: stellar_earn_test_integration
+          POSTGRES_DB: bountychain_test_integration
         ports:
           - 5432:5432
         options: >-
@@ -59,8 +59,8 @@ jobs:
       DB_PORT: 5432
       DB_USERNAME: postgres
       DB_PASSWORD: password
-      DB_DATABASE: stellar_earn_test_integration
-      DATABASE_URL: postgresql://postgres:password@localhost:5432/stellar_earn_test_integration
+      DB_DATABASE: bountychain_test_integration
+      DATABASE_URL: postgresql://postgres:password@localhost:5432/bountychain_test_integration
       REDIS_HOST: localhost
       REDIS_PORT: 6379
       REDIS_URL: redis://localhost:6379
@@ -74,8 +74,8 @@ jobs:
       HORIZON_URL: https://horizon-testnet.stellar.org
       SOROBAN_RPC_URL: https://soroban-testnet.stellar.org
       SENDGRID_API_KEY: ""
-      EMAIL_FROM_ADDRESS: test@stellarearn.com
-      EMAIL_FROM_NAME: Stellar Earn Test
+      EMAIL_FROM_ADDRESS: test@bountychain.com
+      EMAIL_FROM_NAME: BountyChain Test
       APP_URL: http://localhost:3000
 
     steps:
