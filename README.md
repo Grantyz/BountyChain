@@ -10,14 +10,33 @@ Millions of freelancers, open-source contributors and distributed teams struggle
 
 BountyChain uses **Stellar** and **Soroban smart contracts** to hold rewards in escrow, verify the work, and **release payment automatically** when the work is done. Every completed task builds a **portable, on-chain reputation** that contributors carry from project to project.
 
-It starts with the clearest case, **open-source contributions verified from GitHub**:
+### Ways to get paid
 
-| Contribution | How it is verified | What happens |
+Any event that can be checked automatically, or signed off by a trusted person, can release a reward from escrow:
+
+| Area | Get paid when… | How it is verified |
 |---|---|---|
-| Pull request merged | GitHub webhook | Reward released from escrow to the contributor |
-| Issue resolved | Linked PR closes the issue | Reward released |
-| Documentation updated | Merged change under `docs/` | Reward released |
-| Test coverage increased | CI coverage report crosses the target | Reward released |
+| **Code** | Your pull request is merged | GitHub webhook |
+| | An issue you fixed is closed as resolved | Closing PR or commit |
+| | Test coverage reaches the target | CI coverage report |
+| | A bug is fixed with a regression test | The test fails on the old code and passes on the new |
+| | A performance target is met | Benchmark run in CI |
+| | A release is published | Git tag, or a package on npm or crates.io |
+| | A security vulnerability you reported is confirmed | Maintainer confirmation (security bounty) |
+| **Content and community** | Docs, a tutorial or a translation is merged or published | Merged change or reviewed link |
+| | Your answer is accepted in GitHub Discussions | Accepted-answer event |
+| | You run a workshop or meetup | Attendee check-in list |
+| **Freelance** | A deliverable is accepted, or the client doesn't respond by the review deadline | Client sign-off, or automatic release after, for example, 7 days |
+| | Time passes on an ongoing contract | Streaming payments, for example weekly |
+| **Stellar** | A Soroban contract you wrote is deployed and verified | Contract on testnet or mainnet matches the reviewed code |
+| | A dApp reaches an on-chain goal (users, transactions) | Oracle reading of on-chain data |
+| | A grant milestone is approved | DAO vote |
+| **Ongoing rewards** | You maintain a project (fast responses, regular releases) | Monthly maintainer stipend |
+| | You rank at the top of the monthly leaderboard | Prize pool split among the top contributors |
+| | You contribute several weeks in a row | Streak reward |
+| | Someone you referred completes their first bounty | Referral reward |
+
+Verification through GitHub webhooks, the oracle and reviewer approval works today; the other triggers are on the roadmap.
 
 The same escrow and payout engine runs any kind of distributed work:
 
