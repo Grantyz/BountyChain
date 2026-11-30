@@ -1,6 +1,6 @@
 # BountyChain
 
-> **Proof-of-work rewards and trustless escrow for distributed work, on Stellar.**
+> **"BountyChain is a Stellar-powered contributor reputation and reward network that turns open-source, freelance, DAO, and community contributions into portable verifiable work credentials with instant escrow-backed payments.".**
 
 ## The problem
 
