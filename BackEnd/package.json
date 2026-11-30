@@ -1,7 +1,7 @@
 {
   "name": "BackEnd",
   "version": "0.0.1",
-  "description": "",
+  "description": "BountyChain API: contributor reputation and reward network on Stellar",
   "author": "",
   "private": true,
   "imports": {
