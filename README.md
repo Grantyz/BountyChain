@@ -1,14 +1,42 @@
 # BountyChain
 
-> **"BountyChain is a Stellar-powered contributor reputation and reward network that turns open-source, freelance, DAO, and community contributions into portable verifiable work credentials with instant escrow-backed payments.".**
+> **The contributor reputation and reward network for the internet workforce, built on Stellar.**
+
+BountyChain turns open-source, freelance, community, grant and DAO contributions into **verifiable proof of work**, paid through **escrow-backed global payments**. Organisations fund work, verification happens automatically, payment is released in seconds, and contributors build a **portable reputation** that follows them across projects, communities and ecosystems.
+
+Every completed task becomes more than a payment: a merged pull request, an approved milestone, a documentation update or a workshop becomes a verifiable record on the contributor's profile.
 
 ## The problem
 
-Millions of freelancers, open-source contributors and distributed teams struggle with **late payments**, **payment disputes** and **proving their contribution history** across platforms. Cross-border payouts are slow and expensive, and work done for one community rarely counts anywhere else.
+The internet has made work global, but reputation is still fragmented. A developer may contribute on GitHub, take part in DAOs, finish freelance contracts, mentor communities and write documentation, yet that track record is scattered across dozens of platforms. At the same time:
+
+- Freelancers face late payments and payment disputes.
+- Open-source contributors struggle to get paid for their work.
+- Grant recipients spend a lot of effort proving that milestones are done.
+- Communities lack transparent incentive systems.
+- Employers and organisations can't easily verify a contributor's real track record.
+- Contributors rebuild trust from zero every time they join a new ecosystem.
+
+Most platforms track tasks. Very few create portable, verifiable proof of contribution.
 
 ## The solution
 
-BountyChain uses **Stellar** and **Soroban smart contracts** to hold rewards in escrow, verify the work, and **release payment automatically** when the work is done. Every completed task builds a **portable, on-chain reputation** that contributors carry from project to project.
+Organisations lock rewards in **Soroban escrow contracts**. Contributors do the work. Verification happens automatically through GitHub events, CI, trusted reviewers, on-chain activity or approved oracles. Once the work is verified:
+
+1. the payment is released automatically,
+2. the contribution is recorded,
+3. the contributor's reputation is updated, and
+4. the history becomes publicly verifiable.
+
+Every contribution is both a **payment event** and a **reputation event**. BountyChain turns payments into reputation, and reputation into opportunity.
+
+### Contributor Passport
+
+Each verified contribution updates the contributor's profile: completed bounties, merged pull requests, grant milestones, freelance engagements, community and governance contributions, reputation score, XP, level, skill badges and earnings history.
+
+Unlike platform-specific ratings, the passport is **portable**, **publicly verifiable**, **tamper-resistant** and **based on real, paid work**, so contributors can move between projects without rebuilding trust from zero.
+
+> **Today:** reputation, XP, levels, badges and payout history are recorded, and each wallet has a public profile page. **Next:** the portable passport linked to GitHub, with an embeddable badge and verifiable payout links ([#13](https://github.com/Grantyz/BountyChain/issues/13)).
 
 ### Ways to get paid
 
@@ -38,68 +66,91 @@ Any event that can be checked automatically, or signed off by a trusted person, 
 
 Verification through GitHub webhooks, the oracle and reviewer approval works today; the other triggers are on the roadmap.
 
-The same escrow and payout engine runs any kind of distributed work:
+## Use cases
 
-- **Open-source rewards** for contributors and maintainers
-- **Team bounties** for internal tasks
-- **Freelance contracts** with **milestone payments**
-- **Community quests** for growth and engagement
-- **Grants** and **DAO incentives**
+The same escrow, verification and reputation engine powers:
 
-## Features
-
-| | Feature | Status |
-|---|---|---|
-| ✅ | Bounty management (criteria, deadlines, proof requirements) | Available |
-| ✅ | Smart escrow in a Soroban contract | Available |
-| ✅ | Automated verification (GitHub webhooks, oracle, reviewer approval) | Available |
-| ✅ | Automatic payouts in Stellar assets | Available |
-| ✅ | Reputation scoring (XP, levels, badges) | Available |
-| ✅ | Dispute handling | Available |
-| ✅ | Analytics and leaderboards | Available |
-| ✅ | USDC settlement | Available (any Stellar asset can be the reward token) |
-| 🔜 | Milestone payouts for freelance contracts | Planned |
-| 🔜 | Cross-border payouts in the contributor's currency (path payments, anchor cash-out) | Planned |
-| 🔜 | DAO governance support (multisig and DAO-funded bounties) | Planned |
-
-## Benefits
-
-- **Low transaction costs:** a payout costs a fraction of a cent, so even small bounties make sense
-- **Global payouts:** contributors anywhere get paid in USDC or XLM within seconds, and can cash out through Stellar anchors
-- **Transparent work history:** every task, approval and payment is recorded on-chain
-- **Fewer disputes:** funds are locked up front and released by clear rules, with an on-chain dispute process when needed
-- **Fast settlement:** Stellar finalises payments in about five seconds
-
-## Why Stellar?
-
-- **Payments first:** Stellar was built for fast, low-cost transfers and remittances, which is exactly what frequent micro-payouts need.
-- **USDC and asset issuance:** rewards can be paid in USDC, XLM or a project's own token, with trustlines built in.
-- **On/off-ramps:** anchors (SEP-24/SEP-31) let contributors turn rewards into local currency.
-- **Soroban smart contracts:** Rust-based contracts handle escrow, verification and conditional payouts safely and predictably.
-
-Learn more: [Stellar Developers](https://developers.stellar.org/) | [Soroban Documentation](https://developers.stellar.org/docs/smart-contracts)
+| Open source | Freelancing | Communities | Grants | DAOs |
+|---|---|---|---|---|
+| Contribution rewards, maintainer incentives, documentation and security bounties | Milestone contracts, escrow-backed agreements, cross-border payouts, retainers | Ambassador programmes, community quests, moderation rewards, events | Foundation grant distribution, milestone tracking, public accountability | Governance incentives, proposal rewards, treasury-funded tasks |
 
 ## What makes BountyChain different
 
-Most bounty platforms are a payments page bolted onto a task list. BountyChain is built around what only Stellar can do cheaply and globally:
+Most bounty systems solve payments. **BountyChain solves trust**: escrow-backed payments, automated verification, portable reputation, cross-border settlement and contributor identity in one network, built on what Stellar does cheaply and globally.
 
-| | What it means | Built on | Issue |
+| | Capability | Built on | Issue |
 |---|---|---|---|
-| 🏷️ **Bounties from a GitHub label** | Add `bounty:50-USDC` to an issue and the reward is locked in escrow | GitHub App + Soroban escrow | [#4](https://github.com/Grantyz/BountyChain/issues/4) |
-| ⚡ **Paid the moment the PR is merged** | A merged PR that closes the issue releases the reward automatically | GitHub webhooks + contract payout | [#5](https://github.com/Grantyz/BountyChain/issues/5) |
-| 🎁 **Pay contributors who have no wallet yet** | The reward waits as a claimable balance until they sign in with GitHub | Stellar claimable balances | [#6](https://github.com/Grantyz/BountyChain/issues/6) |
-| 🔗 **One verified GitHub ↔ Stellar identity** | Payouts always reach the right person | SEP-10 + GitHub OAuth | [#7](https://github.com/Grantyz/BountyChain/issues/7) |
-| 👥 **Co-authors share the reward** | `Co-authored-by:` trailers split the payout in one transaction | Soroban multi-recipient payout | [#8](https://github.com/Grantyz/BountyChain/issues/8) |
-| 💱 **Fund in one asset, get paid in another** | Sponsor funds in XLM or EURC; contributor receives USDC or a local stablecoin | Path payments | [#9](https://github.com/Grantyz/BountyChain/issues/9) |
-| 🏦 **Cash out to local currency** | Bank transfer, mobile money or MoneyGram | Anchors (SEP-24) | [#10](https://github.com/Grantyz/BountyChain/issues/10) |
-| 🔐 **No seed phrases** | Fingerprint or face ID wallet | Passkey smart wallets | [#11](https://github.com/Grantyz/BountyChain/issues/11) |
-| ⛽ **No XLM needed** | BountyChain covers reserves and fees for new contributors | Sponsored reserves + fee bumps | [#12](https://github.com/Grantyz/BountyChain/issues/12) |
-| 🪪 **Portable contributor passport** | A verifiable history of paid work that any platform or employer can read | On-chain payout records | [#13](https://github.com/Grantyz/BountyChain/issues/13) |
-| 📑 **Milestone escrow** | Freelance contracts and grants paid milestone by milestone | Soroban escrow | [#14](https://github.com/Grantyz/BountyChain/issues/14) |
-| 🌱 **Matching-fund rounds** | Community donations to open source matched from a pool (quadratic funding) | Soroban round contract | [#15](https://github.com/Grantyz/BountyChain/issues/15) |
-| 🗝️ **Multisig treasuries** | Organisation and DAO funds released only with M-of-N approval | Stellar multisig / Soroban | [#16](https://github.com/Grantyz/BountyChain/issues/16) |
-| 🔍 **Reviewers get paid too** | Part of a bounty goes to the maintainers who reviewed the PR | GitHub reviews + split payout | [#17](https://github.com/Grantyz/BountyChain/issues/17) |
-| 📊 **Public bounty explorer** | Open bounties, total paid and top contributors, all verifiable on-chain | Indexer / subgraph | [#18](https://github.com/Grantyz/BountyChain/issues/18) |
+| 🏷️ | **GitHub-native bounties:** add `bounty:50-USDC` to an issue to lock the reward | GitHub App + Soroban escrow | [#4](https://github.com/Grantyz/BountyChain/issues/4) |
+| ⚡ | **Paid the moment work is verified**, for example when the PR is merged | Webhooks + contract payout | [#5](https://github.com/Grantyz/BountyChain/issues/5) |
+| 🎁 | **Claim without a wallet:** the reward waits until the contributor signs in | Stellar claimable balances | [#6](https://github.com/Grantyz/BountyChain/issues/6) |
+| 🔗 | **One verified GitHub ↔ Stellar identity** | SEP-10 + GitHub OAuth | [#7](https://github.com/Grantyz/BountyChain/issues/7) |
+| 👥 | **Co-authors share the reward** in one transaction | Multi-recipient payout | [#8](https://github.com/Grantyz/BountyChain/issues/8) |
+| 💱 | **Fund in one asset, get paid in another** (XLM, EURC, USDC, local stablecoins) | Path payments | [#9](https://github.com/Grantyz/BountyChain/issues/9) |
+| 🏦 | **Cash out to local currency** (bank, mobile money, MoneyGram) | Anchors (SEP-24) | [#10](https://github.com/Grantyz/BountyChain/issues/10) |
+| 🔐 | **No seed phrases:** fingerprint or face ID wallet | Passkey smart wallets | [#11](https://github.com/Grantyz/BountyChain/issues/11) |
+| ⛽ | **No XLM needed** to get started | Sponsored reserves + fee bumps | [#12](https://github.com/Grantyz/BountyChain/issues/12) |
+| 🪪 | **Contributor Passport:** portable, verifiable proof of work | On-chain payout records | [#13](https://github.com/Grantyz/BountyChain/issues/13) |
+| 📑 | **Milestone escrow** for freelance contracts and grants | Soroban escrow | [#14](https://github.com/Grantyz/BountyChain/issues/14) |
+| 🌱 | **Matching-fund rounds** (quadratic funding) for open source | Soroban round contract | [#15](https://github.com/Grantyz/BountyChain/issues/15) |
+| 🗝️ | **Multisig treasuries:** M-of-N release for teams and DAOs | Stellar multisig / Soroban | [#16](https://github.com/Grantyz/BountyChain/issues/16) |
+| 🔍 | **Reviewers get paid** for validating contributions | GitHub reviews + split payout | [#17](https://github.com/Grantyz/BountyChain/issues/17) |
+| 📊 | **Public explorer** of bounties and payouts | Indexer / subgraph | [#18](https://github.com/Grantyz/BountyChain/issues/18) |
+
+## Feature status
+
+| Feature | Status |
+|---|---|
+| Bounty management (criteria, deadlines, proof requirements) | ✅ Available |
+| Soroban escrow contract | ✅ Available |
+| Automated verification (GitHub webhooks, oracle, reviewer approval) | ✅ Available |
+| Automatic payouts in USDC, XLM or any Stellar asset | ✅ Available |
+| Reputation scoring, XP, levels and badges | ✅ Available |
+| Dispute handling | ✅ Available |
+| Analytics and leaderboards | ✅ Available |
+| Contributor profile per wallet | ✅ Available |
+| Portable Contributor Passport (GitHub-linked, embeddable, verifiable) | 🟡 In progress ([#13](https://github.com/Grantyz/BountyChain/issues/13)) |
+| Receive a different asset than the one funded (path payments) | 🔜 Planned ([#9](https://github.com/Grantyz/BountyChain/issues/9)) |
+| Local-currency cash-out | 🔜 Planned ([#10](https://github.com/Grantyz/BountyChain/issues/10)) |
+| Milestone payments | 🔜 Planned ([#14](https://github.com/Grantyz/BountyChain/issues/14)) |
+| Matching-fund rounds | 🔜 Planned ([#15](https://github.com/Grantyz/BountyChain/issues/15)) |
+| DAO and multisig treasury support | 🔜 Planned ([#16](https://github.com/Grantyz/BountyChain/issues/16)) |
+| Contributor Credit Score | 🔜 Planned |
+
+## Roadmap
+
+**Contributor Credit Score.** A non-financial trust score built from delivery consistency, contribution quality, completion rate, review quality, community reputation and long-term participation, so organisations can find trusted contributors before allocating grants, contracts or ecosystem funding.
+
+**Verification beyond GitHub:**
+
+| Technical | Community | Ecosystem | Knowledge | Professional |
+|---|---|---|---|---|
+| GitHub, GitLab, Bitbucket, CI/CD | Discord, Telegram, forum moderation, events | DAO governance, proposals, contract deployments, grants | Documentation, research, tutorials, education | Freelance milestones, consulting, long-term and team contracts |
+
+## Open-source funding
+
+BountyChain complements funding programmes such as **Drips**, **Gitcoin** and the **Stellar Community Fund**. Funding answers *who should receive resources?* BountyChain answers *who delivered the work?* Organisations define measurable outcomes, lock rewards transparently, verify contributions, pay contributors automatically and track their reputation over time, closing the loop from funding to delivery.
+
+## Why Stellar?
+
+- **Fast settlement:** rewards arrive in about five seconds, not days.
+- **Micropayments:** fees are a fraction of a cent, so small and frequent rewards make sense.
+- **Native assets:** pay in USDC, XLM, project-issued or ecosystem tokens, with trustlines built in.
+- **Soroban:** secure, predictable and low-cost escrow, reputation and payout logic.
+- **Onboarding and global reach:** claimable balances, path payments, anchors, passkeys and sponsored fees (see the table above) let anyone earn, convert and cash out without prior crypto experience.
+
+Learn more: [Stellar Developers](https://developers.stellar.org/) | [Soroban Documentation](https://developers.stellar.org/docs/smart-contracts)
+
+## Benefits
+
+| Contributors | Organisations | Ecosystems |
+|---|---|---|
+| Instant global payouts, portable reputation, verifiable work history, fewer payment disputes | Transparent accountability, automated verification, trustless payouts, better contributor discovery, less admin work | Stronger incentives, more participation, accountable grants, transparent funding outcomes |
+
+## Vision
+
+BountyChain aims to be the **trust layer for distributed work**: a proof-of-work graph for internet-native contributors, the way LinkedIn became the graph for traditional employment.
+
+> **Work once. Get paid instantly. Build reputation forever.**
 
 ## Architecture
 
