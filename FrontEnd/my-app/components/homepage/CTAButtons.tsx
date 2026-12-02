@@ -5,7 +5,7 @@ import Link from 'next/link';
 export default function CTAButtons() {
   return (
     <div
-      className="flex flex-wrap justify-center gap-3"
+      className="flex flex-wrap justify-center gap-3 lg:justify-start"
       role="group"
       aria-label="Call to action"
     >
