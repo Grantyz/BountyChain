@@ -18,8 +18,7 @@ node scripts/backend-changelog.js generate --base <sha> --head <sha> --dry-run
 - **`check`** — fails when a PR modifies a module's implementation files but does
   not update that module's `CHANGELOG.md` in the same PR. Breaking changes must
   carry Conventional Commit metadata (`type(scope)!:`) and a `BREAKING CHANGE:`
-  footer. Runs automatically via
-  [`.github/workflows/backend-changelog.yml`](../.github/workflows/backend-changelog.yml).
+  footer. Run it locally with `node scripts/backend-changelog.js check`.
 - **`generate`** — parses Conventional Commits in a range, groups them per module
   by commit **scope** (e.g. `feat(auth): …` → the `auth` module), categorises
   them using [Keep a Changelog](https://keepachangelog.com/) headings
