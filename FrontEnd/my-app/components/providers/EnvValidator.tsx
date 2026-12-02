@@ -8,6 +8,7 @@
  */
 
 import React, { useEffect, useState } from 'react';
+import { DEFAULT_API_BASE_URL } from '@/lib/config/defaults';
 
 // Client-side validation for NEXT_PUBLIC_* variables.
 // Next.js only inlines these into the browser bundle when you use **static**
@@ -16,9 +17,17 @@ import React, { useEffect, useState } from 'react';
 function validateClientEnv() {
   const errors: { variable: string; description: string; example: string }[] =
     [];
+  const warnings: string[] = [];
 
   const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-  if (!apiBaseUrl) {
+  if (!apiBaseUrl && process.env.NODE_ENV === 'development') {
+    // In development, fall back to the local backend (same default as the
+    // server-side config in lib/config/env.ts) instead of blocking the app.
+    warnings.push(
+      `NEXT_PUBLIC_API_BASE_URL is not set; using ${DEFAULT_API_BASE_URL}. ` +
+        'Copy .env.example to .env.local to configure it.'
+    );
+  } else if (!apiBaseUrl) {
     errors.push({
       variable: 'NEXT_PUBLIC_API_BASE_URL',
       description: 'Backend API base URL',
@@ -29,7 +38,7 @@ function validateClientEnv() {
   return {
     valid: errors.length === 0,
     errors,
-    warnings: [],
+    warnings,
   };
 }
 

@@ -1,6 +1,7 @@
 import createMiddleware from 'next-intl/middleware';
 import { locales, defaultLocale, localeCookie } from '@/lib/i18n';
 import type { NextRequest } from 'next/server';
+import { DEFAULT_API_BASE_URL } from '@/lib/config/defaults';
 
 // ---------------------------------------------------------------------------
 // CSP origin constants
@@ -87,7 +88,7 @@ const i18nMiddleware = createMiddleware({
 export function middleware(request: NextRequest) {
   const nonce = generateNonce();
   const apiBaseUrl =
-    process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000';
+    process.env.NEXT_PUBLIC_API_BASE_URL || DEFAULT_API_BASE_URL;
 
   // Expose the nonce to Server Components via headers()
   request.headers.set('x-nonce', nonce);
