@@ -1,8 +1,14 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  NotFoundException,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { createHash } from 'crypto';
+import { Keypair } from 'stellar-sdk';
 import {
   GithubBounty,
   GithubBountySource,
@@ -18,6 +24,10 @@ import {
   parseBountyCommand,
   parseBountyLabel,
 } from './bounty-command.parser';
+import { User } from '../users/entities/user.entity';
+import { StellarSubmissionService } from '../stellar/stellar-submission.service';
+import { PayoutsService } from '../payouts/payouts.service';
+import { PayoutType } from '../payouts/entities/payout.entity';
 
 export interface GithubWebhookResult {
   status: 'processed' | 'ignored' | 'duplicate';
@@ -46,6 +56,12 @@ interface GithubWebhookPayload {
   issue?: GithubIssuePayload;
   comment?: { body?: string; user?: { login?: string; type?: string } };
   label?: { name?: string };
+  pull_request?: {
+    number?: number;
+    body?: string | null;
+    merged?: boolean;
+    user?: { login?: string; id?: number };
+  };
   repository?: GithubRepositoryPayload;
   sender?: { login?: string; type?: string };
 }
@@ -59,8 +75,12 @@ export class GithubBountyService {
     private readonly bountyRepository: Repository<GithubBounty>,
     @InjectRepository(GithubWebhookDelivery)
     private readonly deliveryRepository: Repository<GithubWebhookDelivery>,
+    @InjectRepository(User)
+    private readonly usersRepository: Repository<User>,
     private readonly configService: ConfigService,
     private readonly githubApi: GithubApiService,
+    private readonly stellarSubmission: StellarSubmissionService,
+    private readonly payoutsService: PayoutsService,
   ) {}
 
   /**
@@ -120,11 +140,7 @@ export class GithubBountyService {
       case 'issue_comment':
         return this.handleIssueCommentEvent(payload);
       case 'pull_request':
-        return {
-          status: 'ignored',
-          event: eventType,
-          reason: 'Pull request events are handled by the escrow release flow',
-        };
+        return this.handlePullRequestEvent(payload);
       default:
         return {
           status: 'ignored',
@@ -305,6 +321,256 @@ export class GithubBountyService {
   }
 
   /** Issue #5: release escrow when a PR that closes a bounty issue is merged. */
+  private async handlePullRequestEvent(
+    payload: GithubWebhookPayload,
+  ): Promise<GithubWebhookResult> {
+    if (payload.action !== 'closed') {
+      return {
+        status: 'ignored',
+        event: 'pull_request',
+        action: payload.action,
+      };
+    }
+
+    const pullRequest = payload.pull_request;
+    const repoFullName = payload.repository?.full_name;
+
+    // A PR closed without merging must never release funds.
+    if (!pullRequest?.merged) {
+      return {
+        status: 'ignored',
+        event: 'pull_request',
+        action: payload.action,
+        reason: 'Pull request was closed without being merged',
+      };
+    }
+
+    if (!repoFullName || !pullRequest.number) {
+      return {
+        status: 'ignored',
+        reason: 'Missing repository or pull request number',
+      };
+    }
+
+    const closingIssues = await this.githubApi.findClosingIssueNumbers(
+      repoFullName,
+      pullRequest.number,
+      pullRequest.body,
+    );
+
+    if (closingIssues.length === 0) {
+      return {
+        status: 'ignored',
+        event: 'pull_request',
+        reason: 'Merged pull request does not close any issue',
+      };
+    }
+
+    const releases = [];
+    for (const issueNumber of closingIssues) {
+      releases.push(
+        await this.releaseBounty({
+          repoFullName,
+          issueNumber,
+          prNumber: pullRequest.number,
+          authorLogin: pullRequest.user?.login,
+          authorGithubId: pullRequest.user?.id,
+        }),
+      );
+    }
+
+    return {
+      status: 'processed',
+      event: 'pull_request',
+      action: payload.action,
+      data: { releases },
+    };
+  }
+
+  private async releaseBounty(input: {
+    repoFullName: string;
+    issueNumber: number;
+    prNumber: number;
+    authorLogin?: string;
+    authorGithubId?: number;
+  }): Promise<Record<string, unknown>> {
+    const { repoFullName, issueNumber, prNumber } = input;
+
+    const bounty = await this.bountyRepository.findOne({
+      where: { repoFullName, issueNumber },
+    });
+
+    if (!bounty) {
+      return { issueNumber, status: 'no-bounty' };
+    }
+
+    if (bounty.status === GithubBountyStatus.UNFUNDED) {
+      await this.commentOnIssue(
+        repoFullName,
+        prNumber,
+        `### BountyChain: no payout\n\nThe bounty for #${issueNumber} is **unfunded**, so no reward was released when this pull request was merged. The maintainer must fund the escrow first.`,
+      );
+      return { issueNumber, status: 'unfunded' };
+    }
+
+    if (bounty.status === GithubBountyStatus.RELEASED) {
+      return { issueNumber, status: 'already-released' };
+    }
+
+    if (bounty.status !== GithubBountyStatus.FUNDED) {
+      return { issueNumber, status: `not-releasable:${bounty.status}` };
+    }
+
+    const contributor = await this.findContributor(
+      input.authorLogin,
+      input.authorGithubId,
+    );
+
+    if (!contributor?.stellarAddress) {
+      await this.commentOnIssue(
+        repoFullName,
+        prNumber,
+        `### BountyChain: payout pending\n\nThe bounty for #${issueNumber} is funded, but **@${input.authorLogin ?? 'author'} has no Stellar address linked** to their GitHub account yet. Sign in to BountyChain and link a wallet to receive ${bounty.rewardAmount} ${bounty.rewardAsset}.`,
+      );
+      return { issueNumber, status: 'no-stellar-address' };
+    }
+
+    // Atomic funded -> releasing transition. A replayed webhook (or two
+    // delivery IDs for the same merge) can never pass this guard twice.
+    const claimed = await this.claimForRelease(bounty.id);
+    if (!claimed) {
+      return { issueNumber, status: 'already-claimed' };
+    }
+
+    try {
+      const verification = await this.stellarSubmission.approveSubmission(
+        bounty.contractTaskId,
+        contributor.stellarAddress,
+        this.resolveVerifierAddress(),
+      );
+
+      bounty.approvalTransactionHash = verification.transactionHash;
+
+      const payout = await this.payoutsService.createPayout({
+        stellarAddress: contributor.stellarAddress,
+        amount: Number(bounty.rewardAmount),
+        asset: bounty.rewardAsset,
+        type: PayoutType.QUEST_REWARD,
+      });
+
+      bounty.status = GithubBountyStatus.RELEASED;
+      bounty.releasedToStellarAddress = contributor.stellarAddress;
+      bounty.payoutId = payout.id;
+      bounty.releasedByPrNumber = prNumber;
+      bounty.releasedAt = new Date();
+      bounty.failureReason = null;
+      await this.bountyRepository.save(bounty);
+
+      await this.commentOnIssue(
+        repoFullName,
+        prNumber,
+        `### BountyChain: bounty paid\n\nMerged! The escrowed bounty for #${issueNumber} was released.\n\n- **Amount:** ${bounty.rewardAmount} ${bounty.rewardAsset}\n- **Recipient:** \`${contributor.stellarAddress}\`\n- **Approval tx:** \`${verification.transactionHash}\`\n- **Payout:** \`${payout.id}\``,
+      );
+
+      this.logger.log(
+        `Released bounty ${bounty.id} for ${repoFullName}#${issueNumber} to ${contributor.stellarAddress}`,
+      );
+
+      return {
+        issueNumber,
+        status: 'released',
+        transactionHash: verification.transactionHash,
+        payoutId: payout.id,
+      };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+
+      if (bounty.approvalTransactionHash) {
+        // Funds were committed on-chain; stop retrying so a transient payout
+        // error can never result in a double payout.
+        bounty.status = GithubBountyStatus.FAILED;
+        bounty.failureReason = message;
+        await this.bountyRepository.save(bounty);
+      } else {
+        // Nothing was paid; allow a later retry to start from a clean state.
+        bounty.status = GithubBountyStatus.FUNDED;
+        await this.bountyRepository.save(bounty);
+      }
+
+      this.logger.error(
+        `Failed to release bounty ${bounty.id}: ${message}`,
+        error instanceof Error ? error.stack : undefined,
+      );
+      throw error;
+    }
+  }
+
+  private async claimForRelease(bountyId: string): Promise<boolean> {
+    const result = await this.bountyRepository
+      .createQueryBuilder()
+      .update(GithubBounty)
+      .set({ status: GithubBountyStatus.RELEASING })
+      .where('id = :id AND status = :status', {
+        id: bountyId,
+        status: GithubBountyStatus.FUNDED,
+      })
+      .execute();
+
+    return (result.affected ?? 0) > 0;
+  }
+
+  private async findContributor(
+    login?: string,
+    githubId?: number,
+  ): Promise<User | null> {
+    if (githubId) {
+      const byId = await this.usersRepository.findOne({
+        where: { githubId: String(githubId) },
+      });
+      if (byId?.stellarAddress) {
+        return byId;
+      }
+    }
+
+    if (!login) {
+      return null;
+    }
+
+    return this.usersRepository
+      .createQueryBuilder('user')
+      .where('user.deletedAt IS NULL')
+      .andWhere('user.stellarAddress IS NOT NULL')
+      .andWhere(
+        `(LOWER(user.username) = LOWER(:login)
+          OR LOWER(user."socialLinks"->>'github') LIKE LOWER(:handle))`,
+        {
+          login,
+          handle: `%${login}%`,
+        },
+      )
+      .getOne();
+  }
+
+  private resolveVerifierAddress(): string {
+    const configured = this.configService.get<string>(
+      'GITHUB_BOUNTY_VERIFIER_ADDRESS',
+    );
+    if (configured) {
+      return configured;
+    }
+
+    const secret =
+      this.configService.get<string>('STELLAR_ADMIN_SECRET') ||
+      this.configService.get<string>('SOROBAN_SECRET_KEY');
+    if (!secret) {
+      throw new ServiceUnavailableException(
+        'No verifier configured; set GITHUB_BOUNTY_VERIFIER_ADDRESS or STELLAR_ADMIN_SECRET',
+      );
+    }
+
+    return Keypair.fromSecret(secret).publicKey();
+  }
+
   /**
    * Records a confirmed escrow deposit for a bounty created from GitHub. The
    * funding flow calls this once the maintainer's wallet has submitted the

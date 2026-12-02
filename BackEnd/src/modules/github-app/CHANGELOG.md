@@ -7,21 +7,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- GitHub App webhook endpoint (`POST /github-app/webhook`) for `issues` and
-  `issue_comment` events, with `X-Hub-Signature-256` verification against
-  `GITHUB_APP_WEBHOOK_SECRET`.
+- GitHub App webhook endpoint (`POST /github-app/webhook`) for `issues`,
+  `issue_comment` and `pull_request` events, with `X-Hub-Signature-256`
+  verification against `GITHUB_APP_WEBHOOK_SECRET`.
 - Bounty creation from a `bounty:<amount>-<asset>` issue label or a
   `/bounty <amount> <asset>` issue comment. The bot comment marks the bounty as
   **unfunded** and includes a funding link for the escrow deposit.
-- Replay protection via a unique `X-GitHub-Delivery` record, so a repeated
-  delivery is acknowledged without creating the bounty twice.
-- `parseBountyLabel`, `parseBountyCommand` and `parseBountyTrigger` utilities
-  with unit tests.
+- `markBountyFunded` lifecycle hook for the escrow-deposit flow.
+- Automatic escrow release when a merged pull request closes a funded bounty
+  issue: the PR author's GitHub account is resolved to a linked Stellar
+  address, `approve_submission` is invoked on-chain, and the payout is queued.
+  The PR receives a comment with the approval transaction hash and payout ID.
+- Replay protection at two levels: a unique `X-GitHub-Delivery` record and an
+  atomic `funded -> releasing` bounty transition, so a replayed webhook never
+  pays twice. Pull requests closed without merging release nothing.
+- `parseBountyLabel`, `parseBountyCommand`, `parseBountyTrigger` and
+  `parseClosingIssueNumbers` utilities with unit tests.
 - `github_bounties` and `github_webhook_deliveries` tables and their reversible
   migration.
-- `markBountyFunded` lifecycle hook for the escrow-deposit flow.
 
 ### Configuration
 
-- `GITHUB_APP_WEBHOOK_SECRET`, `GITHUB_APP_TOKEN` and
-  `BOUNTY_FUNDING_BASE_URL` (documented in `BackEnd/.env.example`).
+- `GITHUB_APP_WEBHOOK_SECRET`, `GITHUB_APP_TOKEN`,
+  `GITHUB_BOUNTY_VERIFIER_ADDRESS` and `BOUNTY_FUNDING_BASE_URL` (documented in
+  `BackEnd/.env.example`).

@@ -18,6 +18,11 @@ function createService() {
     delete: jest.fn(async () => ({ affected: 1 })),
   };
 
+  const usersRepository: any = {
+    findOne: jest.fn(),
+    createQueryBuilder: jest.fn(),
+  };
+
   const configService: any = {
     get: jest.fn((key: string) => {
       if (key === 'GITHUB_BOUNTY_VERIFIER_ADDRESS') return 'GVERIFIER';
@@ -31,18 +36,41 @@ function createService() {
     commentOnIssue: jest.fn(async () => 'https://github.com/comment/1'),
   };
 
+  const stellarSubmission: any = {
+    approveSubmission: jest.fn(),
+  };
+
+  const payoutsService: any = {
+    createPayout: jest.fn(),
+  };
+
   const service = new GithubBountyService(
     bountyRepository,
     deliveryRepository,
+    usersRepository,
     configService,
     githubApi,
+    stellarSubmission,
+    payoutsService,
   );
 
   return {
     service,
     bountyRepository,
     deliveryRepository,
+    usersRepository,
     githubApi,
+    stellarSubmission,
+    payoutsService,
+  };
+}
+
+function createQueryBuilderMock(affected: number) {
+  return {
+    update: jest.fn().mockReturnThis(),
+    set: jest.fn().mockReturnThis(),
+    where: jest.fn().mockReturnThis(),
+    execute: jest.fn(async () => ({ affected })),
   };
 }
 
@@ -142,6 +170,199 @@ describe('GithubBountyService', () => {
 
       expect(result.status).toBe('ignored');
       expect(githubApi.commentOnIssue).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('issue #5: release escrow when the linked PR is merged', () => {
+    it('releases nothing when the PR is closed without merging', async () => {
+      const { service, githubApi, stellarSubmission, payoutsService } =
+        createService();
+
+      const result = await service.processWebhook(
+        'pull_request',
+        'delivery-4',
+        {
+          action: 'closed',
+          pull_request: { number: 21, merged: false, body: 'Closes #5' },
+          repository: { full_name: REPO },
+        },
+      );
+
+      expect(result.status).toBe('ignored');
+      expect(githubApi.findClosingIssueNumbers).not.toHaveBeenCalled();
+      expect(stellarSubmission.approveSubmission).not.toHaveBeenCalled();
+      expect(payoutsService.createPayout).not.toHaveBeenCalled();
+    });
+
+    it('does not pay an unfunded bounty', async () => {
+      const { service, bountyRepository, githubApi, payoutsService } =
+        createService();
+      githubApi.findClosingIssueNumbers.mockResolvedValue([5]);
+      bountyRepository.findOne.mockResolvedValue({
+        id: 'b1',
+        repoFullName: REPO,
+        issueNumber: 5,
+        status: GithubBountyStatus.UNFUNDED,
+      });
+
+      const result = await service.processWebhook(
+        'pull_request',
+        'delivery-5',
+        {
+          action: 'closed',
+          pull_request: { number: 21, merged: true, body: 'Closes #5' },
+          repository: { full_name: REPO },
+        },
+      );
+
+      expect(result.data).toEqual({
+        releases: [{ issueNumber: 5, status: 'unfunded' }],
+      });
+      expect(payoutsService.createPayout).not.toHaveBeenCalled();
+    });
+
+    it('approves and queues a payout for a funded bounty', async () => {
+      const {
+        service,
+        bountyRepository,
+        usersRepository,
+        githubApi,
+        stellarSubmission,
+        payoutsService,
+      } = createService();
+
+      githubApi.findClosingIssueNumbers.mockResolvedValue([5]);
+      bountyRepository.findOne.mockResolvedValue({
+        id: 'b1',
+        repoFullName: REPO,
+        issueNumber: 5,
+        status: GithubBountyStatus.FUNDED,
+        rewardAmount: '50',
+        rewardAsset: 'USDC',
+        contractTaskId: 'ghb123',
+      });
+      bountyRepository.createQueryBuilder.mockReturnValue(
+        createQueryBuilderMock(1),
+      );
+      usersRepository.findOne.mockResolvedValue({
+        id: 'user-1',
+        stellarAddress: 'GABC',
+      });
+      stellarSubmission.approveSubmission.mockResolvedValue({
+        transactionHash: 'tx-approval',
+        ledger: 10,
+        success: true,
+      });
+      payoutsService.createPayout.mockResolvedValue({ id: 'payout-1' });
+
+      const result = await service.processWebhook(
+        'pull_request',
+        'delivery-6',
+        {
+          action: 'closed',
+          pull_request: {
+            number: 21,
+            merged: true,
+            body: 'Closes #5',
+            user: { login: 'contributor', id: 42 },
+          },
+          repository: { full_name: REPO },
+        },
+      );
+
+      expect(stellarSubmission.approveSubmission).toHaveBeenCalledWith(
+        'ghb123',
+        'GABC',
+        'GVERIFIER',
+      );
+      expect(payoutsService.createPayout).toHaveBeenCalledWith(
+        expect.objectContaining({
+          stellarAddress: 'GABC',
+          amount: 50,
+          asset: 'USDC',
+        }),
+      );
+      expect(bountyRepository.save).toHaveBeenCalledWith(
+        expect.objectContaining({
+          status: GithubBountyStatus.RELEASED,
+          payoutId: 'payout-1',
+          approvalTransactionHash: 'tx-approval',
+        }),
+      );
+      expect(result.status).toBe('processed');
+      expect(githubApi.commentOnIssue).toHaveBeenCalledWith(
+        REPO,
+        21,
+        expect.stringContaining('bounty paid'),
+      );
+    });
+
+    it('never pays twice when the atomic release claim is lost', async () => {
+      const {
+        service,
+        bountyRepository,
+        usersRepository,
+        githubApi,
+        stellarSubmission,
+        payoutsService,
+      } = createService();
+
+      githubApi.findClosingIssueNumbers.mockResolvedValue([5]);
+      bountyRepository.findOne.mockResolvedValue({
+        id: 'b1',
+        repoFullName: REPO,
+        issueNumber: 5,
+        status: GithubBountyStatus.FUNDED,
+        rewardAmount: '50',
+        rewardAsset: 'USDC',
+        contractTaskId: 'ghb123',
+      });
+      bountyRepository.createQueryBuilder.mockReturnValue(
+        createQueryBuilderMock(0),
+      );
+      usersRepository.findOne.mockResolvedValue({
+        id: 'user-1',
+        stellarAddress: 'GABC',
+      });
+
+      const result = await service.processWebhook(
+        'pull_request',
+        'delivery-7',
+        {
+          action: 'closed',
+          pull_request: {
+            number: 21,
+            merged: true,
+            body: 'Closes #5',
+            user: { login: 'contributor', id: 42 },
+          },
+          repository: { full_name: REPO },
+        },
+      );
+
+      expect(result.data).toEqual({
+        releases: [{ issueNumber: 5, status: 'already-claimed' }],
+      });
+      expect(stellarSubmission.approveSubmission).not.toHaveBeenCalled();
+      expect(payoutsService.createPayout).not.toHaveBeenCalled();
+    });
+
+    it('acknowledges a replayed delivery without running it again', async () => {
+      const { service, deliveryRepository, payoutsService } = createService();
+      deliveryRepository.findOne.mockResolvedValue({ id: 'delivery-1' });
+
+      const result = await service.processWebhook(
+        'pull_request',
+        'delivery-8',
+        {
+          action: 'closed',
+          pull_request: { number: 21, merged: true, body: 'Closes #5' },
+          repository: { full_name: REPO },
+        },
+      );
+
+      expect(result.status).toBe('duplicate');
+      expect(payoutsService.createPayout).not.toHaveBeenCalled();
     });
   });
 });
