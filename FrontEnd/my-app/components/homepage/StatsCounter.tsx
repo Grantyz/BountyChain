@@ -97,7 +97,7 @@ export default function StatsCounter() {
   return (
     <div
       ref={ref}
-      className="flex flex-wrap justify-center gap-10 sm:gap-16"
+      className="flex flex-wrap justify-center gap-10 sm:gap-16 lg:justify-start"
       role="region"
       aria-label="Platform statistics"
     >

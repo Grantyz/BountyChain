@@ -9,7 +9,7 @@ const INDICATORS = [
 export default function TrustIndicators() {
   return (
     <div
-      className="flex flex-wrap justify-center gap-3"
+      className="flex flex-wrap justify-center gap-3 lg:justify-start"
       role="list"
       aria-label="Trust indicators"
     >
