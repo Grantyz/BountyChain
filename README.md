@@ -306,7 +306,7 @@ stellar contract deploy \
 
 ## API
 
-The backend exposes a REST API documented via OpenAPI/Swagger (generated in CI by the *OpenAPI Generation Check* workflow). Run the backend and browse the Swagger UI, or consult the generated OpenAPI spec, for the authoritative, always-current endpoint list — routes are intentionally not hardcoded here to avoid drift.
+The backend exposes a REST API documented via OpenAPI/Swagger. Run the backend and browse the Swagger UI, or generate the spec with `npm run openapi:generate` in `BackEnd/`, for the authoritative, always-current endpoint list — routes are intentionally not hardcoded here to avoid drift.
 
 ## Testing
 
@@ -329,12 +329,11 @@ cd contracts/bounty-chain && cargo test
 
 GitHub Actions gate every PR (see `.github/workflows/`):
 
-- **backend-ci / backend-lint / backend-integration** — build, lint, and integration tests for `BackEnd`
-- **backend-changelog** — enforces per-module `CHANGELOG.md` updates
-- **frontend-ci / frontend-vitest-cache / accessibility** — build, unit, and a11y tests for `FrontEnd/my-app`
-- **contract-ci** — `cargo build/test`, `fmt --check`, `clippy -D warnings`, and wasm build on Ubuntu + Windows
+- **backend-ci** — build, lint and format check for `BackEnd`
+- **backend-integration** — integration tests for `BackEnd` against Postgres
+- **frontend-ci** — lint, typecheck, format check, unit tests and build for `FrontEnd/my-app`
+- **contract-ci** — `cargo build/test`, `fmt --check`, `clippy -D warnings`, and wasm build
 - **secret-scan** — scans for committed secrets
-- **testnet-canary-deployment** — contract canary deploy to testnet
 
 ## Contributing
 
