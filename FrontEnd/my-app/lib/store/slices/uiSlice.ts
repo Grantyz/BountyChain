@@ -24,7 +24,9 @@ export const createUISlice: StateCreator<UISlice> = (set) => ({
   theme: 'light',
   sidebarOpen: false,
   modal: null,
-  isOnline: typeof navigator !== 'undefined' ? navigator.onLine : true,
+  // Node 21+ has a global navigator with onLine undefined during SSR, so only
+  // an explicit `false` counts as offline.
+  isOnline: typeof navigator === 'undefined' || navigator.onLine !== false,
   isApiReachable: true,
   hasRetryableError: false,
   retryFunction: null,

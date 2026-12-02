@@ -11,6 +11,7 @@ import { ConsentBanner } from '@/components/analytics/ConsentBanner';
 import { SkipToContent } from '@/components/a11y/SkipToContent';
 import PerformanceMonitor from '@/components/ui/PerformanceMonitor';
 import { EnvValidator } from '@/components/providers/EnvValidator';
+import { WebVitals } from '@/components/web-vitals';
 import { SWRegister } from '@/components/SWRegister';
 import { GlobalOfflineIndicator } from '@/components/quest/GlobalOfflineIndicator';
 import { createPageMetadata, getLocale } from '@/lib/seo';
@@ -24,6 +25,12 @@ const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
 });
+
+// Load translations on the server so the page renders in the first HTML
+// response, without a client-side loading screen.
+async function loadMessages(locale: string) {
+  return (await import(`@/lib/i18n/messages/${locale}.json`)).default;
+}
 
 const homeMetadata = {
   en: {
@@ -61,6 +68,7 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>;
 }>) {
   const { locale } = await params;
+  const messages = await loadMessages(getLocale(locale));
   const nonce = (await headers()).get('x-nonce') ?? undefined;
 
   return (
@@ -72,14 +80,17 @@ export default async function RootLayout({
           <link rel="stylesheet" href="/styles/HeroSection.css" />
         </noscript>
         {/* Render-blocking script prevents flash of unstyled theme on first paint */}
-        <script src="/theme-init.js" nonce={nonce} />
+        {/* Browsers hide nonce values from the DOM, so the client always sees an
+            empty nonce. suppressHydrationWarning avoids a false mismatch. */}
+        <script src="/theme-init.js" nonce={nonce} suppressHydrationWarning />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <WebVitals />
         <EnvValidator>
           <RootProviders>
-            <I18nProvider locale={locale}>
+            <I18nProvider locale={locale} messages={messages}>
               <SkipToContent />
               <SWRegister />
               {/* Global connectivity banner — covers every route so users get

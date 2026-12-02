@@ -51,7 +51,8 @@ export function useNetworkStatus(): NetworkStatus {
   // isOnlineRef lets us read the current value synchronously inside callbacks
   // without a stale-closure issue.
   const isOnlineRef = useRef<boolean>(
-    typeof navigator !== 'undefined' ? navigator.onLine : true
+    // Node 21+ has a global navigator with onLine undefined during SSR.
+    typeof navigator === 'undefined' || navigator.onLine !== false
   );
 
   // -----------------------------------------------------------------------
