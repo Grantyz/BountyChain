@@ -41,13 +41,20 @@ function buildCspHeader(nonce: string, apiBaseUrl: string): string {
   connectSrc += ` ${STELLAR_TESTNET_SOROBAN} ${STELLAR_TESTNET_HORIZON} ${STELLAR_MAINNET_HORIZON} ${STELLAR_MAINNET_SOROBAN}`;
   connectSrc += ` ${SENTRY_INGEST}`;
 
+  // The Next.js dev server (React Refresh / webpack) evaluates code with eval().
+  // Without 'unsafe-eval' the client bundle fails to start in development and
+  // the app never hydrates. Production builds do not need it, so it is only
+  // added in development.
+  const devEval =
+    process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : '';
+
   return [
     "default-src 'self'",
     // Nonce restricts inline script execution to those carrying the per-request
     // nonce. 'unsafe-inline' is retained as a temporary fallback for Next.js 15
     // hydration scripts that are injected without a nonce attribute. When Next.js
     // adds native nonce support the 'unsafe-inline' token can be removed.
-    `script-src 'self' 'nonce-${nonce}' 'unsafe-inline'`,
+    `script-src 'self' 'nonce-${nonce}' 'unsafe-inline'${devEval}`,
     // 'unsafe-inline' kept for style-src (Tailwind utility classes, CSS vars)
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "img-src 'self' data: blob: https:",
