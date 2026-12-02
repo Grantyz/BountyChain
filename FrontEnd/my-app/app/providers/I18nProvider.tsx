@@ -16,11 +16,24 @@ async function loadMessages(locale: string) {
 interface I18nProviderProps {
   children: React.ReactNode;
   locale?: string;
+  /**
+   * Messages for `locale`, loaded on the server. When provided, the page
+   * renders immediately (including in the first server HTML) instead of
+   * showing a loading screen while messages load in the browser.
+   */
+  messages?: AbstractIntlMessages;
 }
 
-export function I18nProvider({ children, locale }: I18nProviderProps) {
-  const [messages, setMessages] = useState<AbstractIntlMessages | null>(null);
-  const [currentLocale, setCurrentLocale] = useState(locale || defaultLocale);
+export function I18nProvider({
+  children,
+  locale,
+  messages: initialMessages,
+}: I18nProviderProps) {
+  const initialLocale = locale || defaultLocale;
+  const [messages, setMessages] = useState<AbstractIntlMessages | null>(
+    initialMessages ?? null
+  );
+  const [currentLocale, setCurrentLocale] = useState(initialLocale);
 
   useEffect(() => {
     // Load saved locale from localStorage if it exists
@@ -33,8 +46,10 @@ export function I18nProvider({ children, locale }: I18nProviderProps) {
   }, [locale]);
 
   useEffect(() => {
+    // Server-provided messages already match the initial locale.
+    if (initialMessages && currentLocale === initialLocale) return;
     loadMessages(currentLocale).then(setMessages);
-  }, [currentLocale]);
+  }, [currentLocale, initialLocale, initialMessages]);
 
   if (!messages) {
     return (

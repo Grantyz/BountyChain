@@ -55,7 +55,9 @@ export class APIBootstrapErrorBoundary extends React.Component<
       error: null,
       errorInfo: null,
       retryCount: 0,
-      isOffline: typeof navigator !== 'undefined' ? !navigator.onLine : false,
+      // Only an explicit `false` means offline: Node 21+ has a global
+      // `navigator` whose `onLine` is undefined during server rendering.
+      isOffline: typeof navigator !== 'undefined' && navigator.onLine === false,
     };
   }
 
@@ -116,7 +118,7 @@ export class APIBootstrapErrorBoundary extends React.Component<
       errorInfo: null,
       isOffline:
         isNetworkError ||
-        (typeof navigator !== 'undefined' && !navigator.onLine),
+        (typeof navigator !== 'undefined' && navigator.onLine === false),
     };
   }
 
@@ -162,7 +164,9 @@ export class APIBootstrapErrorBoundary extends React.Component<
       error: null,
       errorInfo: null,
       retryCount: prevState.retryCount + 1,
-      isOffline: typeof navigator !== 'undefined' ? !navigator.onLine : false,
+      // Only an explicit `false` means offline: Node 21+ has a global
+      // `navigator` whose `onLine` is undefined during server rendering.
+      isOffline: typeof navigator !== 'undefined' && navigator.onLine === false,
     }));
   };
 

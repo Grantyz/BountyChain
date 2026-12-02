@@ -84,16 +84,10 @@ export function EnvValidator({ children }: EnvValidatorProps) {
     }
   }, []);
 
-  // Show loading state during validation
+  // Render the page straight away while the check runs, so the homepage is
+  // the first thing visitors see instead of a loading screen.
   if (isValidating) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-zinc-950">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
-          <p className="text-zinc-400">Initializing application...</p>
-        </div>
-      </div>
-    );
+    return <>{children}</>;
   }
 
   // Show error page if validation failed
