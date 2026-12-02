@@ -421,7 +421,7 @@ describe('QuestsService', () => {
 - Changes to `contracts/bounty-chain/src/**` must update [contracts/bounty-chain/CHANGELOG.md](contracts/bounty-chain/CHANGELOG.md)
 - Contract-breaking changes must use Conventional Commit breaking metadata (`type(scope)!:`) and a `BREAKING CHANGE:` explanation
 - Contract-breaking changelog entries must live under `## [Unreleased]` -> `### Breaking Changes` and include impact, affected files, and migration steps
-- See [contracts/bounty-chain/docs/CHANGELOG_DISCIPLINE.md](contracts/bounty-chain/docs/CHANGELOG_DISCIPLINE.md) for the full policy and CI-enforced expectations
+- See [contracts/bounty-chain/docs/CHANGELOG_DISCIPLINE.md](contracts/bounty-chain/docs/CHANGELOG_DISCIPLINE.md) for the full policy and CI-enforced expectations.
 
 ---
 
