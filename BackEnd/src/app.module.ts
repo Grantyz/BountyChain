@@ -26,6 +26,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { CacheModule as AppCacheModule } from './modules/cache/cache.module';
 import { EmailModule } from './modules/email/email.module';
 import { FeatureFlagsModule } from './modules/feature-flags/feature-flags.module';
+import { GithubAppModule } from './modules/github-app/github-app.module';
 import { HealthModule } from './modules/health/health.module';
 import { JobsModule } from './modules/jobs/jobs.module';
 import { ModerationModule } from './modules/moderation/moderation.module';
@@ -91,6 +92,7 @@ const dataSourceProvider = shouldInitializeDatabaseConnection()
     EmailModule,
     TraceModule,
     FeatureFlagsModule,
+    GithubAppModule,
     HealthModule,
     JobsModule,
     ModerationModule,
