@@ -1,5 +1,9 @@
 import { z } from 'zod';
 
+import { DEFAULT_API_BASE_URL } from './defaults';
+
+export { DEFAULT_API_BASE_URL };
+
 /**
  * Required environment variables for the application
  */
@@ -9,7 +13,7 @@ const REQUIRED_ENV_VARS = {
     description: 'Backend API base URL',
     example: 'http://localhost:3001',
     required: true,
-    default: 'http://localhost:3000',
+    default: DEFAULT_API_BASE_URL,
   },
 } as const;
 

@@ -2,6 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import React from 'react';
 import { EnvValidator } from '@/components/providers/EnvValidator';
+import { DEFAULT_API_BASE_URL } from '@/lib/config/defaults';
 
 /**
  * FE-038: Unit Tests for EnvValidator Component
@@ -107,6 +108,42 @@ describe('EnvValidator Component - Unit Tests', () => {
         },
         { timeout: 2000 }
       );
+    });
+  });
+
+  describe('Development fallback', () => {
+    it('renders children with the default API URL when the variable is missing in development', async () => {
+      const originalEnv = process.env.NEXT_PUBLIC_API_BASE_URL;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      delete (process.env as any).NEXT_PUBLIC_API_BASE_URL;
+      vi.stubEnv('NODE_ENV', 'development');
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+      try {
+        render(
+          <EnvValidator>
+            <div data-testid="dev-content">Content</div>
+          </EnvValidator>
+        );
+
+        await waitFor(() => {
+          expect(screen.getByTestId('dev-content')).toBeInTheDocument();
+        });
+        expect(
+          screen.queryByText(/configuration error/i)
+        ).not.toBeInTheDocument();
+        expect(
+          warn.mock.calls.some((args) =>
+            String(args[0]).includes(DEFAULT_API_BASE_URL)
+          )
+        ).toBe(true);
+      } finally {
+        warn.mockRestore();
+        vi.unstubAllEnvs();
+        if (originalEnv) {
+          process.env.NEXT_PUBLIC_API_BASE_URL = originalEnv;
+        }
+      }
     });
   });
 
