@@ -22,8 +22,8 @@ export function GithubLinkCard() {
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState<string | null>(null);
 
-  const githubProof = searchParams.get('githubProof');
-  const oauthError = searchParams.get('error');
+  const githubProof = searchParams?.get('githubProof') ?? null;
+  const oauthError = searchParams?.get('error') ?? null;
 
   useEffect(() => {
     let cancelled = false;
