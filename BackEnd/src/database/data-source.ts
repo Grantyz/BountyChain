@@ -22,6 +22,7 @@ import { EventStore } from '../events/entities/event-store.entity';
 import { PoisonMessage } from '../events/entities/poison-message.entity';
 import { FailedWebhookEvent } from '../modules/webhooks/entities/failed-webhook-event.entity';
 import { Dispute } from '../modules/disputes/entities/dispute.entity';
+import { GithubWalletLink } from '../modules/identity/entities/github-wallet-link.entity';
 import { GithubBounty } from '../modules/github-app/entities/github-bounty.entity';
 import { GithubWebhookDelivery } from '../modules/github-app/entities/github-webhook-delivery.entity';
 
@@ -118,6 +119,7 @@ export const dataSourceOptions: DataSourceOptions = {
     Dispute,
     GithubBounty,
     GithubWebhookDelivery,
+    GithubWalletLink,
   ],
 
   migrations: [path.join(__dirname, 'migrations', '*.{ts,js}')],

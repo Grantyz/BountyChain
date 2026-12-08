@@ -38,6 +38,23 @@ export default function SettingsPage() {
 
           <section className="rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
             <h2 className="text-lg font-semibold text-zinc-900 dark:text-white">
+              Linked accounts
+            </h2>
+            <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+              Link your GitHub account to your Stellar wallet with SEP-10.
+            </p>
+            <div className="mt-4">
+              <Link
+                href="/settings/github"
+                className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary"
+              >
+                Manage GitHub Link
+              </Link>
+            </div>
+          </section>
+
+          <section className="rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+            <h2 className="text-lg font-semibold text-zinc-900 dark:text-white">
               Notifications
             </h2>
             <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
