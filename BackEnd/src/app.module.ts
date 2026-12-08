@@ -23,6 +23,7 @@ import { ETagInterceptor } from './common/interceptors/etag.interceptor';
 import { AdminModule } from './modules/admin/admin.module';
 import { AnalyticsModule } from './modules/analytics/analytics.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { IdentityModule } from './modules/identity/identity.module';
 import { CacheModule as AppCacheModule } from './modules/cache/cache.module';
 import { EmailModule } from './modules/email/email.module';
 import { FeatureFlagsModule } from './modules/feature-flags/feature-flags.module';
@@ -88,6 +89,7 @@ const dataSourceProvider = shouldInitializeDatabaseConnection()
     AdminModule,
     AnalyticsModule,
     AuthModule,
+    IdentityModule,
     AppCacheModule,
     EmailModule,
     TraceModule,
