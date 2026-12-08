@@ -23,6 +23,7 @@ import { PoisonMessage } from '../events/entities/poison-message.entity';
 import { FailedWebhookEvent } from '../modules/webhooks/entities/failed-webhook-event.entity';
 import { Dispute } from '../modules/disputes/entities/dispute.entity';
 import { GithubWalletLink } from '../modules/identity/entities/github-wallet-link.entity';
+import { ClaimableReward } from '../modules/claims/entities/claimable-reward.entity';
 import { GithubBounty } from '../modules/github-app/entities/github-bounty.entity';
 import { GithubWebhookDelivery } from '../modules/github-app/entities/github-webhook-delivery.entity';
 
@@ -120,6 +121,7 @@ export const dataSourceOptions: DataSourceOptions = {
     GithubBounty,
     GithubWebhookDelivery,
     GithubWalletLink,
+    ClaimableReward,
   ],
 
   migrations: [path.join(__dirname, 'migrations', '*.{ts,js}')],
