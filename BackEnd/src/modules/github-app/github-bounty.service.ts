@@ -2,6 +2,7 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  Optional,
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -28,6 +29,7 @@ import { User } from '../users/entities/user.entity';
 import { StellarSubmissionService } from '../stellar/stellar-submission.service';
 import { PayoutsService } from '../payouts/payouts.service';
 import { PayoutType } from '../payouts/entities/payout.entity';
+import { CoAuthorRewardsService } from '../payouts/services/co-author-rewards.service';
 
 export interface GithubWebhookResult {
   status: 'processed' | 'ignored' | 'duplicate';
@@ -60,6 +62,7 @@ interface GithubWebhookPayload {
     number?: number;
     body?: string | null;
     merged?: boolean;
+    merge_commit_sha?: string | null;
     user?: { login?: string; id?: number };
   };
   repository?: GithubRepositoryPayload;
@@ -81,6 +84,8 @@ export class GithubBountyService {
     private readonly githubApi: GithubApiService,
     private readonly stellarSubmission: StellarSubmissionService,
     private readonly payoutsService: PayoutsService,
+    @Optional()
+    private readonly coAuthorRewards?: CoAuthorRewardsService,
   ) {}
 
   /**
@@ -375,6 +380,7 @@ export class GithubBountyService {
           prNumber: pullRequest.number,
           authorLogin: pullRequest.user?.login,
           authorGithubId: pullRequest.user?.id,
+          mergeCommitSha: pullRequest.merge_commit_sha ?? undefined,
         }),
       );
     }
@@ -393,6 +399,7 @@ export class GithubBountyService {
     prNumber: number;
     authorLogin?: string;
     authorGithubId?: number;
+    mergeCommitSha?: string;
   }): Promise<Record<string, unknown>> {
     const { repoFullName, issueNumber, prNumber } = input;
 
@@ -451,12 +458,21 @@ export class GithubBountyService {
 
       bounty.approvalTransactionHash = verification.transactionHash;
 
-      const payout = await this.payoutsService.createPayout({
-        stellarAddress: contributor.stellarAddress,
-        amount: Number(bounty.rewardAmount),
-        asset: bounty.rewardAsset,
-        type: PayoutType.QUEST_REWARD,
-      });
+      // Issue #8: a merged PR may have co-authors. Their trailers live on the
+      // merge commit, and every co-author with a linked wallet shares the
+      // reward. A single linked contributor keeps the existing 1:1 payout.
+      const recipients = await this.resolveRewardRecipients(
+        input.repoFullName,
+        input.mergeCommitSha,
+        contributor.stellarAddress,
+      );
+
+      const payouts = await this.createReleasePayouts(
+        recipients,
+        Number(bounty.rewardAmount),
+        bounty.rewardAsset,
+      );
+      const payout = payouts[0];
 
       bounty.status = GithubBountyStatus.RELEASED;
       bounty.releasedToStellarAddress = contributor.stellarAddress;
@@ -469,7 +485,7 @@ export class GithubBountyService {
       await this.commentOnIssue(
         repoFullName,
         prNumber,
-        `### BountyChain: bounty paid\n\nMerged! The escrowed bounty for #${issueNumber} was released.\n\n- **Amount:** ${bounty.rewardAmount} ${bounty.rewardAsset}\n- **Recipient:** \`${contributor.stellarAddress}\`\n- **Approval tx:** \`${verification.transactionHash}\`\n- **Payout:** \`${payout.id}\``,
+        `### BountyChain: bounty paid\n\nMerged! The escrowed bounty for #${issueNumber} was released.\n\n- **Amount:** ${bounty.rewardAmount} ${bounty.rewardAsset}\n- **${recipients.length > 1 ? 'Recipients (equal split)' : 'Recipient'}:** ${recipients.map((address) => `\`${address}\``).join(', ')}\n- **Approval tx:** \`${verification.transactionHash}\`\n- **Payout:** \`${payout.id}\``,
       );
 
       this.logger.log(
@@ -503,6 +519,78 @@ export class GithubBountyService {
       );
       throw error;
     }
+  }
+
+  /**
+   * Resolves the reward recipients for a merged PR: the PR author plus any
+   * `Co-authored-by:` trailer emails that belong to users with a linked
+   * Stellar wallet. Co-authors without a wallet are skipped and never block
+   * the primary contributor's reward.
+   */
+  private async resolveRewardRecipients(
+    repoFullName: string,
+    mergeCommitSha: string | undefined,
+    primaryAddress: string,
+  ): Promise<string[]> {
+    const recipients = [primaryAddress];
+
+    if (!mergeCommitSha || !this.coAuthorRewards) {
+      return recipients;
+    }
+
+    const message = await this.githubApi.getMergeCommitMessage(
+      repoFullName,
+      mergeCommitSha,
+    );
+    if (!message) {
+      return recipients;
+    }
+
+    const coAuthors = this.coAuthorRewards.parseCoAuthors(message);
+    for (const coAuthor of coAuthors) {
+      const user = await this.usersRepository
+        .createQueryBuilder('user')
+        .where('user.deletedAt IS NULL')
+        .andWhere('user.stellarAddress IS NOT NULL')
+        .andWhere('LOWER(user.email) = LOWER(:email)', {
+          email: coAuthor.email,
+        })
+        .getOne();
+
+      if (user?.stellarAddress && !recipients.includes(user.stellarAddress)) {
+        recipients.push(user.stellarAddress);
+      }
+    }
+
+    return recipients;
+  }
+
+  /**
+   * Creates one payout per recipient. Uses the atomic split-payout path when
+   * available and more than one contributor is being paid.
+   */
+  private async createReleasePayouts(
+    recipients: string[],
+    amount: number,
+    asset: string,
+  ): Promise<Array<{ id: string }>> {
+    if (recipients.length > 1) {
+      const splitPayouts = await this.payoutsService.createSplitPayouts({
+        stellarAddresses: recipients,
+        amount,
+        asset,
+        type: PayoutType.QUEST_REWARD,
+      });
+      return splitPayouts.map((payout) => ({ id: payout.id }));
+    }
+
+    const payout = await this.payoutsService.createPayout({
+      stellarAddress: recipients[0],
+      amount,
+      asset,
+      type: PayoutType.QUEST_REWARD,
+    });
+    return [{ id: payout.id }];
   }
 
   private async claimForRelease(bountyId: string): Promise<boolean> {

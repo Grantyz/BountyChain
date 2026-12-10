@@ -21,7 +21,11 @@ import {
   PayoutOutbox,
   PayoutOutboxStatus,
 } from './entities/payout-outbox.entity';
-import { ClaimPayoutDto, CreatePayoutDto } from './dto/claim-payout.dto';
+import {
+  ClaimPayoutDto,
+  CreatePayoutDto,
+  CreateSplitPayoutDto,
+} from './dto/claim-payout.dto';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PayoutProcessedEvent } from '../../events/dto/payout-processed.event';
 import { PayoutFailedEvent } from '../../events/dto/payout-failed.event';
@@ -47,6 +51,7 @@ import { StellarService } from '../stellar/stellar.service';
 import { StellarPaymentService } from '../stellar/stellar-payment.service';
 import { JobResultStatusCacheService } from '../jobs/services/job-result-status-cache.service';
 import { IdempotencyService } from './services/idempotency.service';
+import { CoAuthorRewardsService } from './services/co-author-rewards.service';
 import { User } from '../users/entities/user.entity';
 
 @Injectable()
@@ -71,6 +76,8 @@ export class PayoutsService {
     private readonly idempotencyService: IdempotencyService,
     @Optional()
     private readonly stellarPaymentService?: StellarPaymentService,
+    @Optional()
+    private readonly coAuthorRewardsService?: CoAuthorRewardsService,
     @Optional()
     @InjectRepository(User)
     private readonly usersRepository?: Repository<User>,
@@ -108,6 +115,82 @@ export class PayoutsService {
         });
 
         return this.persistPayoutWithOutbox(payout);
+      },
+      this.getPayoutBulkheadOptions(),
+    );
+  }
+
+  /**
+   * Creates one payout per recipient for a shared bounty (#8).
+   *
+   * Shares are either equal or supplied as basis points, and are always
+   * guaranteed to add up to the full reward. All payouts land in the same DB
+   * transaction as their outbox intents, so the split is all-or-nothing.
+   */
+  async createSplitPayouts(dto: CreateSplitPayoutDto): Promise<Payout[]> {
+    const splitService =
+      this.coAuthorRewardsService ?? new CoAuthorRewardsService();
+
+    if (dto.sharesBps && dto.sharesBps.length !== dto.stellarAddresses.length) {
+      throw new BadRequestException(
+        'sharesBps must contain one share per recipient',
+      );
+    }
+
+    const shares = dto.sharesBps
+      ? splitService.splitByShares(
+          dto.amount,
+          dto.stellarAddresses.map((address, index) => ({
+            address,
+            shareBps: dto.sharesBps![index],
+          })),
+        )
+      : splitService.splitEqually(dto.amount, dto.stellarAddresses);
+
+    // Defensive: the calculations above must always conserve the reward.
+    if (!splitService.sharesAddUp(dto.amount, shares)) {
+      throw new BadRequestException('Reward shares do not add up to the total');
+    }
+
+    return this.bulkheadService.runWithBulkhead(
+      'payouts',
+      async () => {
+        for (const share of shares) {
+          await this.quotaService.enforcePayoutQuota(
+            share.address,
+            share.amount,
+          );
+        }
+
+        const saved = await this.payoutRepository.manager.transaction(
+          async (manager) => {
+            const persisted: Payout[] = [];
+            for (const share of shares) {
+              const payout = this.payoutRepository.create({
+                stellarAddress: share.address,
+                amount: share.amount,
+                asset: dto.asset || 'XLM',
+                type: dto.type || PayoutType.QUEST_REWARD,
+                questId: dto.questId ?? null,
+                submissionId: dto.submissionId ?? null,
+                status: PayoutStatus.PENDING,
+                maxRetries: this.maxAutomaticPayoutRetries,
+              });
+              const row = await manager.save(payout);
+              await this.enqueuePayoutOutbox(manager, row);
+              persisted.push(row);
+            }
+            return persisted;
+          },
+        );
+
+        await Promise.all(
+          saved.map((payout) =>
+            this.jobResultStatusCache.invalidatePayout(payout.id),
+          ),
+        );
+
+        return saved;
       },
       this.getPayoutBulkheadOptions(),
     );

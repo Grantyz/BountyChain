@@ -705,6 +705,82 @@ impl BountyChainContract {
         Ok(())
     }
 
+    /// Claims a quest reward and pays several co-authors in one transaction.
+    ///
+    /// `recipients` is a list of `(address, amount)` shares. The shares must
+    /// add up to the full `quest.reward_amount` so a split can never leave
+    /// escrowed funds stranded or overpay the contributors. Each share is
+    /// transferred from the quest escrow in the same transaction, so either
+    /// every co-author is paid or none is.
+    ///
+    /// `submitter` is the contributor whose approved submission is being
+    /// claimed and must authorize the call; the co-authors only need to be
+    /// valid recipient addresses.
+    pub fn claim_reward_split(
+        env: Env,
+        quest_id: Symbol,
+        submitter: Address,
+        recipients: Vec<(Address, i128)>,
+    ) -> Result<(), Error> {
+        bump_instance_ttl(&env);
+
+        security::require_not_paused(&env)?;
+        security::nonreentrant_enter(&env)?;
+        gas_budget::reset_call_budget(&env);
+        gas_budget::enforce_budget(&env, &soroban_sdk::symbol_short!("clm_rwd"))?;
+        submitter.require_auth();
+
+        let split_total = payout::validate_split_shares(&recipients)?;
+
+        // Single read of quest and submission for all subsequent operations
+        let quest = storage::get_quest(&env, &quest_id)?;
+        let submission = storage::get_submission(&env, &quest_id, &submitter)?;
+
+        submission::validate_claim_data(&quest, &submission)?;
+
+        // Acceptance criterion: shares always add up to the full reward.
+        if split_total != quest.reward_amount {
+            return Err(Error::InvalidSplitAmount);
+        }
+
+        // CEI: mark the submission fully paid and count the claim before any
+        // external token call. A re-entrant claim sees `Paid` and is rejected.
+        let mut submission = submission;
+        submission.claimed_amount = quest.reward_amount;
+        submission.status = types::SubmissionStatus::Paid;
+        storage::set_submission(&env, &quest_id, &submitter, &submission);
+
+        let mut quest = quest;
+        quest.total_claims = quest
+            .total_claims
+            .checked_add(1)
+            .ok_or(Error::ArithmeticOverflow)?;
+        storage::set_quest(&env, &quest_id, &quest);
+
+        for (recipient, amount) in recipients.iter() {
+            payout::transfer_reward_from_escrow(
+                &env,
+                &quest_id,
+                &quest.reward_asset,
+                &recipient,
+                amount,
+            )?;
+
+            events::reward_claimed(
+                &env,
+                quest_id.clone(),
+                recipient.clone(),
+                quest.reward_asset.clone(),
+                amount,
+            );
+        }
+
+        reputation::award_xp(&env, &submitter, 100)?;
+
+        security::nonreentrant_exit(&env);
+        Ok(())
+    }
+
     /// Initiates a clawback of a post-payout reward (SuperAdmin only).
     ///
     /// The first SuperAdmin records the clawback intent. A *different* SuperAdmin

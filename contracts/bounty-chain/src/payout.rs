@@ -1,7 +1,34 @@
 use crate::errors::Error;
 use crate::escrow;
 use crate::storage;
-use soroban_sdk::{token, Address, Env, Symbol};
+use soroban_sdk::{token, Address, Env, Symbol, Vec};
+
+/// Maximum number of co-authors that can share a single reward.
+///
+/// Bounds the gas cost of a split claim: every recipient adds one escrow
+/// debit and one token transfer to the same transaction.
+pub const MAX_SPLIT_RECIPIENTS: u32 = 20;
+
+/// Validates the recipient shares of a split payout and returns their total.
+///
+/// Rejects an empty share list, a list larger than [`MAX_SPLIT_RECIPIENTS`],
+/// non-positive shares, and totals that overflow. The caller must additionally
+/// check that the total equals the quest's full reward.
+pub fn validate_split_shares(recipients: &Vec<(Address, i128)>) -> Result<i128, Error> {
+    if recipients.is_empty() || recipients.len() > MAX_SPLIT_RECIPIENTS {
+        return Err(Error::InvalidSplitRecipients);
+    }
+
+    let mut total: i128 = 0;
+    for (_, amount) in recipients.iter() {
+        if amount <= 0 {
+            return Err(Error::InvalidSplitAmount);
+        }
+        total = total.checked_add(amount).ok_or(Error::ArithmeticOverflow)?;
+    }
+
+    Ok(total)
+}
 
 /// Validates that a reward-claim amount is strictly positive.
 ///

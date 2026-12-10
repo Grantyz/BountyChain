@@ -192,4 +192,10 @@ pub enum Error {
     // Self-verification guard (issue #2281)
     /// A submitter cannot act as their own verifier to approve their submission.
     SelfVerificationNotAllowed = 162,
+
+    // Split payout (issue #8)
+    /// The split payout has no recipients or too many recipients.
+    InvalidSplitRecipients = 163,
+    /// Split shares are non-positive or do not add up to the full reward.
+    InvalidSplitAmount = 164,
 }

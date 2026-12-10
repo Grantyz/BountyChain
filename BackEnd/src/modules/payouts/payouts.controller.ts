@@ -29,7 +29,11 @@ import { RolesGuard } from '../auth/guards/roles.guard';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { Roles } from '../auth/decorators/roles.decorator';
 import type { AuthUser } from '../auth/auth.service';
-import { ClaimPayoutDto, CreatePayoutDto } from './dto/claim-payout.dto';
+import {
+  ClaimPayoutDto,
+  CreatePayoutDto,
+  CreateSplitPayoutDto,
+} from './dto/claim-payout.dto';
 import {
   PayoutQueryDto,
   PayoutHistoryResponseDto,
@@ -189,6 +193,47 @@ export class PayoutsController {
       claimedAt: payout.claimedAt,
       createdAt: payout.createdAt,
     };
+  }
+
+  @Post('admin/split')
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN)
+  @ApiOperation({
+    summary: 'Create a split payout for co-authors (Admin only)',
+  })
+  @ApiResponse({
+    status: 201,
+    description:
+      'One payout created per recipient; shares always add up to the full reward',
+    type: [PayoutResponseDto],
+  })
+  @ApiResponse({ status: 400, description: 'Invalid split or shares' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden - Admin only' })
+  async createSplitPayouts(
+    @Body() createSplitPayoutDto: CreateSplitPayoutDto,
+  ): Promise<PayoutResponseDto[]> {
+    const payouts =
+      await this.payoutsService.createSplitPayouts(createSplitPayoutDto);
+    return payouts.map((payout) => ({
+      id: payout.id,
+      stellarAddress: payout.stellarAddress,
+      amount: Number(payout.amount),
+      asset: payout.asset,
+      status: payout.status,
+      type: payout.type,
+      questId: payout.questId,
+      submissionId: payout.submissionId,
+      transactionHash: payout.transactionHash,
+      stellarLedger: payout.stellarLedger,
+      settlementConfirmations: payout.settlementConfirmations,
+      settlementConfirmedAt: payout.settlementConfirmedAt,
+      failureReason: payout.failureReason,
+      retryCount: payout.retryCount,
+      processedAt: payout.processedAt,
+      claimedAt: payout.claimedAt,
+      createdAt: payout.createdAt,
+    }));
   }
 
   @Get('admin/all')
