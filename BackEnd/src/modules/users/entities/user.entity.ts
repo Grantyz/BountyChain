@@ -108,6 +108,13 @@ export class User {
   @Column({ type: 'bigint', default: '0' })
   totalEarned: string;
 
+  /**
+   * Asset code (or `CODE:ISSUER`) the contributor wants payouts delivered in.
+   * `null` means "no preference" — the payout keeps the escrow asset.
+   */
+  @Column({ type: 'varchar', length: 69, nullable: true })
+  preferredPayoutAsset: string | null;
+
   @Column({ type: 'timestamp', nullable: true })
   lastActiveAt: Date;
 

@@ -34,6 +34,7 @@ import {
   PayoutQueryDto,
   PayoutHistoryResponseDto,
   PayoutResponseDto,
+  PayoutQuoteDto,
   PayoutStatsDto,
 } from './dto/payout-query.dto';
 import { Role } from '../../common/enums/role.enum';
@@ -110,6 +111,26 @@ export class PayoutsController {
     return this.payoutsService.getPayoutStats(user.stellarAddress);
   }
 
+  @Get(':id/quote')
+  @ApiOperation({
+    summary: 'Quote a payout in the contributor preferred asset before release',
+  })
+  @ApiParam({ name: 'id', description: 'Payout UUID' })
+  @ApiResponse({
+    status: 200,
+    description:
+      'Quote returned. conversionAvailable=false means the escrow asset will be paid.',
+    type: PayoutQuoteDto,
+  })
+  @ApiResponse({ status: 404, description: 'Payout not found' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  async getPayoutQuote(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentUser() user: AuthUser,
+  ): Promise<PayoutQuoteDto> {
+    return this.payoutsService.getPayoutQuote(id, user.stellarAddress);
+  }
+
   @Get(':id')
   @ApiOperation({ summary: 'Get payout by ID' })
   @ApiParam({ name: 'id', description: 'Payout UUID' })
@@ -149,6 +170,11 @@ export class PayoutsController {
       stellarAddress: payout.stellarAddress,
       amount: Number(payout.amount),
       asset: payout.asset,
+      deliveredAsset: payout.deliveredAsset,
+      deliveredAmount:
+        payout.deliveredAmount === null || payout.deliveredAmount === undefined
+          ? null
+          : Number(payout.deliveredAmount),
       status: payout.status,
       type: payout.type,
       questId: payout.questId,

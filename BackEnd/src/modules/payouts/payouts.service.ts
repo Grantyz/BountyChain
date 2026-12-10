@@ -4,6 +4,7 @@ import {
   BadRequestException,
   ConflictException,
   Logger,
+  Optional,
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -28,6 +29,7 @@ import {
   PayoutQueryDto,
   PayoutHistoryResponseDto,
   PayoutResponseDto,
+  PayoutQuoteDto,
   PayoutStatsDto,
 } from './dto/payout-query.dto';
 import { FraudRiskRulesService } from './services/fraud-risk-rules.service';
@@ -42,8 +44,10 @@ import { JobsService } from '../jobs/jobs.service';
 import { QUEUES } from '../jobs/jobs.constants';
 import { BulkheadService } from '../../common/services/bulkhead.service';
 import { StellarService } from '../stellar/stellar.service';
+import { StellarPaymentService } from '../stellar/stellar-payment.service';
 import { JobResultStatusCacheService } from '../jobs/services/job-result-status-cache.service';
 import { IdempotencyService } from './services/idempotency.service';
+import { User } from '../users/entities/user.entity';
 
 @Injectable()
 export class PayoutsService {
@@ -65,6 +69,11 @@ export class PayoutsService {
     private readonly stellarService: StellarService,
     private readonly jobResultStatusCache: JobResultStatusCacheService,
     private readonly idempotencyService: IdempotencyService,
+    @Optional()
+    private readonly stellarPaymentService?: StellarPaymentService,
+    @Optional()
+    @InjectRepository(User)
+    private readonly usersRepository?: Repository<User>,
   ) {
     this.metricsService.registerCounter(
       'payout_status_poll_cache_hits_total',
@@ -268,6 +277,8 @@ export class PayoutsService {
           const result = await this.executeStellarPayment(payout);
           payout.transactionHash = result.transactionHash;
           payout.stellarLedger = result.ledger;
+          payout.deliveredAsset = result.deliveredAsset;
+          payout.deliveredAmount = result.deliveredAmount;
           payout.failureReason = null;
 
           const settlement = await this.getSettlementConfirmationState(
@@ -490,10 +501,16 @@ export class PayoutsService {
 
   // ─── Stellar ───────────────────────────────────────────────────────────────
 
-  private async executeStellarPayment(
-    payout: Payout,
-  ): Promise<{ transactionHash: string; ledger: number }> {
+  private async executeStellarPayment(payout: Payout): Promise<{
+    transactionHash: string;
+    ledger: number;
+    deliveredAsset: string;
+    deliveredAmount: number;
+    converted: boolean;
+  }> {
     const nodeEnv = this.configService.get<string>('NODE_ENV', 'development');
+    const amount = Number(payout.amount);
+    const asset = payout.asset || 'XLM';
 
     if (nodeEnv === 'development' || nodeEnv === 'test') {
       await new Promise((resolve) =>
@@ -502,14 +519,135 @@ export class PayoutsService {
       return {
         transactionHash: `mock_tx_${Date.now()}_${payout.id.substring(0, 8)}`,
         ledger: Math.floor(Math.random() * 1000000) + 50000000,
+        deliveredAsset: asset,
+        deliveredAmount: amount,
+        converted: false,
       };
     }
 
-    return this.stellarService.sendPayment(
+    const preferredAsset = await this.resolvePreferredPayoutAsset(
       payout.stellarAddress,
-      Number(payout.amount),
-      payout.asset || 'XLM',
     );
+
+    if (this.stellarPaymentService) {
+      return this.stellarPaymentService.sendPaymentWithConversion({
+        recipientAddress: payout.stellarAddress,
+        amount,
+        asset,
+        preferredAsset,
+        slippageBps: this.getPayoutPathSlippageBps(),
+      });
+    }
+
+    const result = await this.stellarService.sendPayment(
+      payout.stellarAddress,
+      amount,
+      asset,
+    );
+    return {
+      ...result,
+      deliveredAsset: asset,
+      deliveredAmount: amount,
+      converted: false,
+    };
+  }
+
+  /**
+   * Returns the contributor's preferred payout asset, or `null` when they have
+   * not set one (in which case the escrow asset is paid directly).
+   */
+  private async resolvePreferredPayoutAsset(
+    stellarAddress: string,
+  ): Promise<string | null> {
+    if (!this.usersRepository) {
+      return null;
+    }
+
+    const user = await this.usersRepository.findOne({
+      where: { stellarAddress },
+    });
+
+    return user?.preferredPayoutAsset ?? null;
+  }
+
+  private getPayoutPathSlippageBps(): number {
+    const configured = Number(
+      this.configService.get<number | string>('PAYOUT_PATH_SLIPPAGE_BPS', 100),
+    );
+    return Number.isFinite(configured)
+      ? Math.min(5000, Math.max(0, configured))
+      : 100;
+  }
+
+  /**
+   * Quotes a payout in the contributor's preferred asset before release.
+   *
+   * When no preferred asset is set, or Horizon cannot find a path, the quote
+   * reports `conversionAvailable: false` and the escrow asset as the
+   * destination so callers can show the contributor exactly what they will get.
+   */
+  async getPayoutQuote(
+    payoutId: string,
+    userAddress?: string,
+  ): Promise<PayoutQuoteDto> {
+    const whereClause: Record<string, unknown> = { id: payoutId };
+    if (userAddress) whereClause.stellarAddress = userAddress;
+
+    const payout = await this.payoutRepository.findOne({
+      where: whereClause,
+    });
+    if (!payout) throw new NotFoundException('Payout not found');
+
+    const amount = Number(payout.amount);
+    const asset = payout.asset || 'XLM';
+    const slippageBps = this.getPayoutPathSlippageBps();
+    const preferredAsset = await this.resolvePreferredPayoutAsset(
+      payout.stellarAddress,
+    );
+
+    const directQuote: PayoutQuoteDto = {
+      sourceAsset: asset,
+      sourceAmount: amount,
+      destinationAsset: asset,
+      destinationAmount: amount,
+      slippageBps,
+      conversionAvailable: false,
+      path: [],
+    };
+
+    if (
+      !preferredAsset ||
+      !this.stellarPaymentService ||
+      preferredAsset.toUpperCase() === asset.toUpperCase()
+    ) {
+      return directQuote;
+    }
+
+    try {
+      const quote = await this.stellarPaymentService.findPathQuote(
+        asset,
+        amount,
+        preferredAsset,
+      );
+      if (!quote) return directQuote;
+
+      return {
+        sourceAsset: asset,
+        sourceAmount: amount,
+        destinationAsset: preferredAsset,
+        destinationAmount: Number(quote.destinationAmount),
+        slippageBps,
+        conversionAvailable: true,
+        path: quote.path,
+      };
+    } catch (error) {
+      this.logger.warn(
+        `Unable to quote payout ${payoutId} in ${preferredAsset}; returning escrow asset: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+      );
+      return directQuote;
+    }
   }
 
   // ─── Failure / retry ───────────────────────────────────────────────────────
@@ -975,6 +1113,11 @@ export class PayoutsService {
       stellarAddress: payout.stellarAddress,
       amount: Number(payout.amount),
       asset: payout.asset,
+      deliveredAsset: payout.deliveredAsset,
+      deliveredAmount:
+        payout.deliveredAmount === null || payout.deliveredAmount === undefined
+          ? null
+          : Number(payout.deliveredAmount),
       status: payout.status,
       type: payout.type,
       questId: payout.questId,

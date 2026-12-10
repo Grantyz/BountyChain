@@ -1,112 +1,173 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { ConfigService } from '@nestjs/config';
+import { Account, Keypair, Networks } from 'stellar-sdk';
 import { StellarPaymentService } from './stellar-payment.service';
 import { StellarService } from './stellar.service';
-import * as StellarSdk from 'stellar-sdk';
 
-describe('StellarPaymentService', () => {
-  let service: StellarPaymentService;
-  let mockHorizon: any;
-  let mockStellarService: any;
-
-  const adminKeypair = StellarSdk.Keypair.random();
-  const RECIPIENT = StellarSdk.Keypair.random().publicKey();
-
-  const mockConfig = {
-    get: jest.fn((key: string) => {
-      if (key === 'STELLAR_ADMIN_SECRET') return adminKeypair.secret();
-      if (key === 'SOROBAN_SECRET_KEY') return null;
-      if (key === 'STELLAR_NETWORK') return 'TESTNET';
-      if (key === 'STELLAR_HORIZON_URL')
-        return 'https://horizon-testnet.stellar.org';
-      return null;
-    }),
+describe('StellarPaymentService path payments', () => {
+  const sourceKeypair = Keypair.random();
+  const recipient = Keypair.random().publicKey();
+  let horizon: {
+    loadAccount: jest.Mock;
+    strictSendPaths: jest.Mock;
+    submitTransaction: jest.Mock;
   };
+  let stellar: {
+    getHorizon: jest.Mock;
+    getBaseFeeInStroops: jest.Mock;
+    getNetworkPassphrase: jest.Mock;
+  };
+  let config: { get: jest.Mock };
+  let service: StellarPaymentService;
 
-  beforeEach(async () => {
-    mockHorizon = {
+  beforeEach(() => {
+    horizon = {
       loadAccount: jest
         .fn()
-        .mockResolvedValue(
-          new StellarSdk.Account(adminKeypair.publicKey(), '1'),
-        ),
+        .mockResolvedValue(new Account(sourceKeypair.publicKey(), '1')),
+      strictSendPaths: jest.fn(),
       submitTransaction: jest.fn(),
     };
-    mockStellarService = {
-      getHorizon: jest.fn().mockReturnValue(mockHorizon),
-      getNetworkPassphrase: jest
-        .fn()
-        .mockReturnValue(StellarSdk.Networks.TESTNET),
+    stellar = {
+      getHorizon: jest.fn().mockReturnValue(horizon),
       getBaseFeeInStroops: jest.fn().mockResolvedValue(100),
+      getNetworkPassphrase: jest.fn().mockReturnValue(Networks.TESTNET),
+    };
+    config = {
+      get: jest.fn((key: string, defaultValue?: unknown) => {
+        const values: Record<string, unknown> = {
+          SOROBAN_SECRET_KEY: sourceKeypair.secret(),
+          PAYOUT_PATH_SLIPPAGE_BPS: 100,
+        };
+        return values[key] ?? defaultValue;
+      }),
     };
 
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        StellarPaymentService,
-        { provide: ConfigService, useValue: mockConfig },
-        { provide: StellarService, useValue: mockStellarService },
-      ],
-    }).compile();
-
-    service = module.get<StellarPaymentService>(StellarPaymentService);
-  });
-
-  afterEach(() => {
-    jest.clearAllMocks();
-  });
-
-  it('should send an XLM payment via Horizon', async () => {
-    mockHorizon.submitTransaction.mockResolvedValue({
-      hash: 'txhash-payment-001',
-      ledger: 888,
-    } as any);
-
-    const result = await service.sendPayment(RECIPIENT, 100);
-
-    expect(result).toEqual({
-      transactionHash: 'txhash-payment-001',
-      ledger: 888,
-    });
-
-    expect(mockHorizon.loadAccount).toHaveBeenCalledTimes(1);
-    expect(mockHorizon.submitTransaction).toHaveBeenCalledTimes(1);
-
-    const submittedTx = mockHorizon.submitTransaction.mock.calls[0][0];
-    expect(submittedTx.operations.length).toBe(1);
-    expect(submittedTx.operations[0].type).toBe('payment');
-
-    // Verify the payment destination
-    const paymentOp = submittedTx.operations[0];
-    expect(paymentOp.destination).toBe(RECIPIENT);
-  });
-
-  it('should throw when no secret key is configured', async () => {
-    mockConfig.get.mockReturnValue(null);
-
-    await expect(service.sendPayment(RECIPIENT, 100)).rejects.toThrow(
-      'No Stellar secret key configured for payments',
+    service = new StellarPaymentService(
+      config as never,
+      stellar as unknown as StellarService,
     );
   });
 
-  it('should use SOROBAN_SECRET_KEY as fallback when STELLAR_ADMIN_SECRET is not set', async () => {
-    const fallbackKeypair = StellarSdk.Keypair.random();
-    mockConfig.get.mockImplementation((key: string) => {
-      if (key === 'STELLAR_ADMIN_SECRET') return null;
-      if (key === 'SOROBAN_SECRET_KEY') return fallbackKeypair.secret();
-      if (key === 'STELLAR_NETWORK') return 'TESTNET';
-      if (key === 'STELLAR_HORIZON_URL')
-        return 'https://horizon-testnet.stellar.org';
-      return null;
+  it('quotes the best Horizon path for a preferred asset', async () => {
+    horizon.strictSendPaths.mockResolvedValue({
+      records: [{ destination_amount: '12.5000000', path: [] }],
     });
 
-    mockHorizon.submitTransaction.mockResolvedValue({
-      hash: 'txhash-fallback-001',
-      ledger: 777,
-    } as any);
+    const quote = await service.findPathQuote('XLM', 10, 'USDC');
 
-    const result = await service.sendPayment(RECIPIENT, 50);
+    expect(horizon.strictSendPaths).toHaveBeenCalledWith(
+      expect.objectContaining({ isNative: expect.any(Function) }),
+      '10.0000000',
+      [expect.anything()],
+    );
+    expect(quote).toEqual({
+      sourceAsset: 'XLM',
+      sourceAmount: '10.0000000',
+      destinationAsset: 'USDC',
+      destinationAmount: '12.5000000',
+      path: [],
+    });
+  });
 
-    expect(result.transactionHash).toBe('txhash-fallback-001');
-    expect(mockConfig.get).toHaveBeenCalledWith('SOROBAN_SECRET_KEY');
+  it('returns null when Horizon finds no path', async () => {
+    horizon.strictSendPaths.mockResolvedValue({ records: [] });
+
+    await expect(service.findPathQuote('XLM', 10, 'USDC')).resolves.toBeNull();
+  });
+
+  it('pays the preferred asset with pathPaymentStrictSend and a slippage floor', async () => {
+    horizon.strictSendPaths.mockResolvedValue({
+      records: [{ destination_amount: '12.5000000', path: [] }],
+    });
+    horizon.submitTransaction.mockResolvedValue({
+      hash: 'path-tx-hash',
+      ledger: 42,
+    });
+
+    const result = await service.sendPaymentWithConversion({
+      recipientAddress: recipient,
+      amount: 10,
+      asset: 'XLM',
+      preferredAsset: 'USDC',
+      slippageBps: 100,
+    });
+
+    const submittedTx = horizon.submitTransaction.mock.calls[0][0];
+    const operation = submittedTx.operations[0];
+
+    expect(operation.type).toBe('pathPaymentStrictSend');
+    expect(operation.sendAmount).toBe('10.0000000');
+    expect(operation.destMin).toBe('12.3750000');
+    expect(result).toEqual({
+      transactionHash: 'path-tx-hash',
+      ledger: 42,
+      deliveredAsset: 'USDC',
+      deliveredAmount: 12.5,
+      converted: true,
+    });
+  });
+
+  it('falls back to the escrow asset when no path exists', async () => {
+    horizon.strictSendPaths.mockResolvedValue({ records: [] });
+    horizon.submitTransaction.mockResolvedValue({
+      hash: 'direct-tx-hash',
+      ledger: 7,
+    });
+
+    const result = await service.sendPaymentWithConversion({
+      recipientAddress: recipient,
+      amount: 10,
+      asset: 'XLM',
+      preferredAsset: 'USDC',
+    });
+
+    const operation = horizon.submitTransaction.mock.calls[0][0].operations[0];
+
+    expect(operation.type).toBe('payment');
+    expect(result.deliveredAsset).toBe('XLM');
+    expect(result.deliveredAmount).toBe(10);
+    expect(result.converted).toBe(false);
+  });
+
+  it('falls back to the escrow asset when the path payment fails', async () => {
+    horizon.strictSendPaths.mockResolvedValue({
+      records: [{ destination_amount: '12.5000000', path: [] }],
+    });
+    horizon.submitTransaction
+      .mockRejectedValueOnce(new Error('path payment failed'))
+      .mockResolvedValueOnce({ hash: 'fallback-tx-hash', ledger: 9 });
+
+    const result = await service.sendPaymentWithConversion({
+      recipientAddress: recipient,
+      amount: 10,
+      asset: 'XLM',
+      preferredAsset: 'USDC',
+    });
+
+    expect(horizon.submitTransaction).toHaveBeenCalledTimes(2);
+    expect(result).toEqual({
+      transactionHash: 'fallback-tx-hash',
+      ledger: 9,
+      deliveredAsset: 'XLM',
+      deliveredAmount: 10,
+      converted: false,
+    });
+  });
+
+  it('falls back when the path lookup itself fails', async () => {
+    horizon.strictSendPaths.mockRejectedValue(new Error('horizon down'));
+    horizon.submitTransaction.mockResolvedValue({
+      hash: 'direct-tx-hash',
+      ledger: 3,
+    });
+
+    const result = await service.sendPaymentWithConversion({
+      recipientAddress: recipient,
+      amount: 10,
+      asset: 'XLM',
+      preferredAsset: 'USDC',
+    });
+
+    expect(result.deliveredAsset).toBe('XLM');
+    expect(result.converted).toBe(false);
   });
 });

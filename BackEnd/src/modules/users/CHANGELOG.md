@@ -8,6 +8,7 @@ and this module adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `preferredPayoutAsset` on `User` (and `UpdateProfileDto` / `UserResponseDto`): contributors can choose the asset their rewards are delivered in, enabling payout path payments (#9).
 - `anonymizeForErasure(userId, manager?)` — replaces a user's PII (email, stellarAddress, profile fields) with per-user tombstone values while retaining the row, used by the right-to-erasure pipeline; runs inside the caller's transaction when a manager is supplied (#2337).
 
 ### Changed
