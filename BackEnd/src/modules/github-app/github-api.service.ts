@@ -11,6 +11,10 @@ interface GithubCommentResponse {
   html_url: string;
 }
 
+interface GithubCommitResponse {
+  commit?: { message?: string };
+}
+
 interface GraphqlClosingIssuesResponse {
   data?: {
     repository?: {
@@ -88,6 +92,42 @@ export class GithubApiService {
       throw new ServiceUnavailableException(
         `Failed to post GitHub comment: ${message}`,
       );
+    }
+  }
+
+  /**
+   * Fetches the commit message for a merge commit.
+   *
+   * Used to read `Co-authored-by:` trailers so a merged bounty can be split
+   * between its co-authors (#8). Returns `null` when no token is configured or
+   * the commit cannot be read, so bounty release never depends on this call.
+   */
+  async getMergeCommitMessage(
+    repoFullName: string,
+    commitSha: string,
+  ): Promise<string | null> {
+    const token = this.token;
+    if (!token) {
+      return null;
+    }
+
+    const [owner, repo] = this.splitRepo(repoFullName);
+
+    try {
+      const response = await this.httpClient
+        .create('medium')
+        .get<GithubCommitResponse>(
+          `${this.apiBaseUrl}/repos/${owner}/${repo}/commits/${commitSha}`,
+          { headers: this.headers(token) },
+        );
+      return response.data.commit?.message ?? null;
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'unknown GitHub API error';
+      this.logger.warn(
+        `Failed to read merge commit ${commitSha} for ${repoFullName}: ${message}`,
+      );
+      return null;
     }
   }
 

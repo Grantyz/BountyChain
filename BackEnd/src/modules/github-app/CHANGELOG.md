@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Co-author reward splitting (#8): when a merged PR's merge commit has `Co-authored-by:` trailers, every co-author with a linked Stellar wallet is paid an equal share of the bounty through the atomic split-payout path. Co-authors without a wallet are skipped and never block the primary contributor.
+- `GithubApiService.getMergeCommitMessage` reads a merge commit message for trailer parsing, returning `null` (rather than failing the release) when the API is unavailable.
 - GitHub App webhook endpoint (`POST /github-app/webhook`) for `issues`,
   `issue_comment` and `pull_request` events, with `X-Hub-Signature-256`
   verification against `GITHUB_APP_WEBHOOK_SECRET`.

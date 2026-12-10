@@ -11,6 +11,7 @@ import { User } from '../users/entities/user.entity';
 import { IdempotencyService } from './services/idempotency.service';
 import { IdempotencyInterceptor } from './interceptors/idempotency.interceptor';
 import { FraudRiskRulesService } from './services/fraud-risk-rules.service';
+import { CoAuthorRewardsService } from './services/co-author-rewards.service';
 import { QuotaModule } from '../quota/quota.module';
 import { JobsModule } from '../jobs/jobs.module';
 import { BulkheadService } from '../../common/services/bulkhead.service';
@@ -29,10 +30,16 @@ import { StellarModule } from '../stellar/stellar.module';
   providers: [
     PayoutsService,
     FraudRiskRulesService,
+    CoAuthorRewardsService,
     IdempotencyService,
     IdempotencyInterceptor,
     BulkheadService,
   ],
-  exports: [PayoutsService, FraudRiskRulesService, IdempotencyService],
+  exports: [
+    PayoutsService,
+    FraudRiskRulesService,
+    CoAuthorRewardsService,
+    IdempotencyService,
+  ],
 })
 export class PayoutsModule {}
