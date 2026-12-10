@@ -23,16 +23,16 @@ automated review routing, and this roster is updated to match.
 
 | Maintainer        | GitHub                                             | Areas                                                       |
 | ----------------- | -------------------------------------------------- | ----------------------------------------------------------- |
-| Rukayat Zakariyau | [@RUKAYAT-CODER](https://github.com/RUKAYAT-CODER) | Repository-wide default owner; Backend; Frontend; Contracts |
+| Halimat Yisau       | [@Nimatstar](https://github.com/Nimatstar) | Repository-wide default owner; Backend; Frontend; Contracts |
 
 ## Areas of responsibility
 
 | Area               | Covered paths    | CODEOWNERS entry |
 | ------------------ | ---------------- | ---------------- |
-| Repository default | `*` (every path) | `@RUKAYAT-CODER` |
-| Backend            | `BackEnd/`       | `@RUKAYAT-CODER` |
-| Frontend           | `FrontEnd/`      | `@RUKAYAT-CODER` |
-| Contracts          | `contracts/`     | `@RUKAYAT-CODER` |
+| Repository default | `*` (every path) | `@Nimatstar` |
+| Backend            | `BackEnd/`       | `@Nimatstar` |
+| Frontend           | `FrontEnd/`      | `@Nimatstar` |
+| Contracts          | `contracts/`     | `@Nimatstar` |
 
 ## How the roster is updated
 
