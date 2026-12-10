@@ -66,6 +66,15 @@ export class PayoutResponseDto {
   @ApiProperty() stellarAddress: string;
   @ApiProperty() amount: number;
   @ApiProperty() asset: string;
+  @ApiPropertyOptional({
+    description:
+      'Asset actually delivered after a path payment (defaults to `asset` while pending)',
+  })
+  deliveredAsset?: string | null;
+  @ApiPropertyOptional({
+    description: 'Amount actually delivered in `deliveredAsset`',
+  })
+  deliveredAmount?: number | null;
   @ApiProperty({ enum: PayoutStatus }) status: PayoutStatus;
   @ApiProperty({ enum: PayoutType }) type: PayoutType;
   @ApiPropertyOptional() questId?: string | null;
@@ -88,6 +97,45 @@ export class PayoutResponseDto {
 export class PayoutHistoryResponseDto extends PaginatedResponseDto<PayoutResponseDto> {
   @ApiProperty({ type: [PayoutResponseDto] })
   declare data: PayoutResponseDto[];
+}
+
+export class PayoutQuoteDto {
+  @ApiProperty({ description: 'Asset the payout is funded in' })
+  sourceAsset: string;
+
+  @ApiProperty({
+    description: 'Amount that will be sent from the escrow asset',
+  })
+  sourceAmount: number;
+
+  @ApiProperty({
+    description:
+      'Asset the contributor will receive (escrow asset when no conversion is available)',
+  })
+  destinationAsset: string;
+
+  @ApiProperty({
+    description:
+      'Quoted amount the contributor will receive in `destinationAsset`',
+  })
+  destinationAmount: number;
+
+  @ApiProperty({
+    description: 'Slippage tolerance applied to the quote, in bps',
+  })
+  slippageBps: number;
+
+  @ApiProperty({
+    description:
+      'True when Horizon found a path to convert the escrow asset into the preferred asset',
+  })
+  conversionAvailable: boolean;
+
+  @ApiProperty({
+    description: 'Intermediate assets in the path, encoded as CODE:ISSUER',
+    type: [String],
+  })
+  path: string[];
 }
 
 export class PayoutStatsDto {

@@ -36,6 +36,14 @@ export class UserResponseDto {
   role: UserRole;
 
   @ApiProperty({
+    description: 'Preferred payout asset (null when the escrow asset is used)',
+    example: 'USDC',
+    required: false,
+    nullable: true,
+  })
+  preferredPayoutAsset?: string | null;
+
+  @ApiProperty({
     description: 'User XP points',
     example: 1500,
   })

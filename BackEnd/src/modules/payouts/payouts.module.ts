@@ -7,6 +7,7 @@ import { PayoutsService } from './payouts.service';
 import { Payout } from './entities/payout.entity';
 import { PayoutOutbox } from './entities/payout-outbox.entity';
 import { IdempotencyKey } from './entities/idempotency-key.entity';
+import { User } from '../users/entities/user.entity';
 import { IdempotencyService } from './services/idempotency.service';
 import { IdempotencyInterceptor } from './interceptors/idempotency.interceptor';
 import { FraudRiskRulesService } from './services/fraud-risk-rules.service';
@@ -17,7 +18,7 @@ import { StellarModule } from '../stellar/stellar.module';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Payout, PayoutOutbox, IdempotencyKey]),
+    TypeOrmModule.forFeature([Payout, PayoutOutbox, IdempotencyKey, User]),
     ScheduleModule.forRoot(),
     EventEmitterModule,
     QuotaModule,

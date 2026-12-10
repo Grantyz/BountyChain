@@ -26,6 +26,7 @@ export class UserMapper {
     dto.username = user.username;
     dto.email = user.email;
     dto.role = user.role as unknown as UserRole;
+    dto.preferredPayoutAsset = user.preferredPayoutAsset ?? null;
     dto.xp = user.xp;
     dto.level = user.level;
     dto.createdAt = user.createdAt;

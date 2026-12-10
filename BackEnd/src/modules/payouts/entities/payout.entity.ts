@@ -48,6 +48,14 @@ export class Payout {
   @Column({ default: 'XLM' })
   asset: string;
 
+  /** Asset actually delivered after an optional path-payment conversion. */
+  @Column({ type: 'varchar', length: 69, nullable: true })
+  deliveredAsset: string | null;
+
+  /** Amount actually delivered in `deliveredAsset`. */
+  @Column({ type: 'decimal', precision: 18, scale: 7, nullable: true })
+  deliveredAmount: number | null;
+
   @Column({
     type: 'enum',
     enum: PayoutStatus,
